@@ -47,7 +47,7 @@ pins it already hands apps through `CRAFT_VERSIONS_FILE`.
 | --- | --- | --- |
 | Windows | `Software\Policies\ArtCraft\<App>`, in HKLM and HKCU | `Software\Policies\ArtCraft\<App>\Defaults` |
 | macOS | managed preferences for domain `ai.storyteller.<id>`, forced values only | a forced `Defaults` dictionary in the same domain |
-| Linux | `/etc/<id>/policy.json` (`/usr/local/etc/<id>/policy.json` on FreeBSD), a JSON object | a `Defaults` object in the same file |
+| Linux | `/etc/<id>/policy.json` (`/usr/local/etc/<id>/policy.json` on FreeBSD), a JSON object, over a distribution's `/usr/share/<id>/policy.json` | a `Defaults` object in the same files |
 
 - `<App>` is the app's name and `<id>` its id in craft-libs
   `crates/update/src/suite.rs`: `ArtCraft\PdfCraft` and
@@ -147,10 +147,29 @@ same everywhere. The templates and samples in section 8 come from the same
       is itself locked down.
     - A failed check counts as unreadable, so a file a user can write can only
       make policy stricter.
-- **One level.** The file applies to every user on the machine. There is no
+- **A distribution's file.** A package that shipped `/etc/<id>/policy.json`
+  would own the file the administrator edits, so each package update would
+  either overwrite the administrator's changes or leave the package's copy
+  beside it. So the app also reads `/usr/share/<id>/policy.json`
+  (`/usr/local/share/<id>/policy.json` on FreeBSD), which belongs to the
+  package. dreamsgarage raised this on
+  [#82](https://github.com/storytold/craft-contrib/pull/82#issuecomment-7201658023).
+  - `/etc` wins key by key, not file by file: a key the administrator sets
+    replaces the distribution's value for that key, and the distribution's
+    other keys still apply. The same goes for each key under `Defaults`.
+  - A key set to `null` in `/etc` removes the distribution's value for that
+    key, so an administrator can lift a lock the package set.
+  - The distribution's file and its folder get the same ownership check.
+    Each file is checked on its own, and one that fails counts as unreadable
+    (section 5), except for keys that `/etc` sets.
+  - A distribution SHOULD lock only what its packaging needs, such as
+    `DisableUpdateCheck` when the package manager delivers updates. Anything
+    else goes under `Defaults`, so the user can still change it.
+- **One level.** The files apply to every user on the machine. There is no
   per-user policy file, because a file the user can write is not policy.
 - **How an admin deploys it.** Any tool that can place a root-owned file
   works: a configuration-management tool, a system package, or a disk image.
+  An administrator uses `/etc`; a distribution's package uses `/usr/share`.
   Each launcher release ships a sample `policy.json` (section 8).
 
 ### 3. Two layers: locks and defaults
@@ -303,6 +322,8 @@ but not required. For reference:
   - the `policies.toml` parser;
   - the Linux ownership check (section 2). jcl-bit, who proposed it, offered
     to write it.
+  - the distribution's file under `/usr/share` (section 2), as dreamsgarage
+    proposed.
 - PdfCraft uses `Software\Policies\ArtCraft\PdfCraft`. #5054 moved to that key
   in 42cf20af, before shipping, so no admin has to migrate. Its macOS domain
   and Linux path already match.
@@ -391,9 +412,9 @@ for RFC-0029. App PRs follow that file.
   `CFPreferencesAppValueIsForced`; the Foundation page is cited instead. The
   macOS PR in craft-libs cites it before it merges.
 - **Linux, sandboxed packages.** We have not checked whether an app installed
-  as a Flatpak or Snap can read `/etc/<id>/policy.json` from inside its
-  sandbox. The Linux PR in craft-libs checks this for each package format the
-  suite ships.
+  as a Flatpak or Snap can read `/etc/<id>/policy.json` or
+  `/usr/share/<id>/policy.json` from inside its sandbox. The Linux PR in
+  craft-libs checks this for each package format the suite ships.
 - Should values directly under `Software\Policies\ArtCraft`, such as
   `OrganizationName` or `DisableUpdateCheck`, apply to every app, with the
   app's own key winning?
