@@ -171,6 +171,16 @@ cover that app identity. An existing IPIA must not be assumed to cover it.
 
 ## Suite-wide prerequisites
 
+The supported executable setup standard is
+[`tools/configure-storytold-purview-entra.sh`](https://github.com/storytold/pdfcraft/blob/main/tools/configure-storytold-purview-entra.sh)
+in PdfCraft. Run it from that repository with `PURVIEW_*` inputs or answer its prompted
+questions. Its dry-run mode records the proposed home/target tenant boundary before any
+change. The script is idempotent and configures public/native multitenancy, loopback
+redirect, least-privilege delegated MIP permissions, required first-party service
+principals, and admin consent in the home and explicitly requested workforce tenants.
+It deliberately does not automate a client secret, External ID/CIAM tenant, Partner
+Center publisher verification, or the Microsoft MIP IPIA.
+
 | Requirement | Owner | Frequency | Exact procedure | If completed | If skipped |
 |---|---|---|---|---|---|
 | Multitenant public/native Entra app registration | Storytold security + Entra administrator | Once for the suite app identity; update only on permission/redirect/trust-boundary change | Register an app named `Storytold Craft Applications` or another stable approved public name. Set supported account types to multitenant organizational directories. Configure `http://localhost` as a mobile/desktop redirect and allow public client flows. Do not add app secrets or application certificates to the desktop identity. | Apps can request delegated tokens and customer tenants can grant consent. | User sign-in cannot proceed; protected PFILE/IRM opens fail closed with not-configured or sign-in-required state. |
