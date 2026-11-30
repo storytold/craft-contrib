@@ -1,4 +1,4 @@
-# RFC-NNNN: Optional desktop panel compatibility for PhotoCraft
+# RFC-0101: Optional desktop panel compatibility for PhotoCraft
 
 ## Summary
 
