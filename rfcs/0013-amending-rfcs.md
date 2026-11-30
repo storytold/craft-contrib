@@ -25,8 +25,8 @@ soon.
 
 1. **An accepted RFC's text doesn't change,** except as in points 3 and 4.
 2. **A change is a new RFC** that says under its title which RFC it changes:
-   - `Updates: RFC-NNNN` changes part of it; the rest still stands.
-   - `Obsoletes: RFC-NNNN` replaces it entirely.
+   - `Updates: RFC-0102` changes part of it; the rest still stands.
+   - `Obsoletes: RFC-0102` replaces it entirely.
 
    It follows RFC-0000's process, with the comment period the changed RFC
    needed: 7 days if that one is about adding or removing an app or about this

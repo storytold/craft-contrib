@@ -2,7 +2,7 @@
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 
-The rules for code that starts another program, from [RFC-NNNN](../rfcs/NNNN-no-script-hosts.md), in short form. They apply to apps, the launcher, installers (MSI custom actions, package scripts) and helpers in every Craft repository; the shared `AGENTS.md` links this file. They don't apply to CI workflows and test scripts that never ship. A wording fix is an ordinary pull request. Changing a rule needs an RFC that updates RFC-NNNN.
+The rules for code that starts another program, from [RFC-0102](../rfcs/0102-no-script-hosts.md), in short form. They apply to apps, the launcher, installers (MSI custom actions, package scripts) and helpers in every Craft repository; the shared `AGENTS.md` links this file. They don't apply to CI workflows and test scripts that never ship. A wording fix is an ordinary pull request. Changing a rule needs an RFC that updates RFC-0102.
 
 ## Rules
 

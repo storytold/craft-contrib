@@ -1,4 +1,4 @@
-# RFC-NNNN: No script hosts, nothing encoded, and only named programs elevate
+# RFC-0102: No script hosts, nothing encoded, and only named programs elevate
 
 Updates: [RFC-0072](0072-shared-agents-md.md)
 
