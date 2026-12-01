@@ -33,17 +33,19 @@ The strict separation between Observer and Implementer (RFC-0072) is preserved a
   - MUST NOT inspect or extract internal resources, bundled ICC/DCP profiles, proprietary LUTs, recipe files, or tone curves.
   - Generates exports exclusively from permitted inputs using documented, neutral settings (e.g. Neutral/Faithful picture style, disabled noise reduction, disabled lens corrections, as-shot or fixed daylight white balance).
   - Produces a behavior specification document recording exact application version, platform, input file hashes, and all export parameters used.
-- **Implementer Agent:** Writes code and performs mathematical modeling. The implementer:
+- **Implementer Agent:** Writes code and performs mathematical modeling. The observer and implementer are separate agent sessions, as `standards/clean-room.md` already requires; one contributor may own the raws and run both sessions. The implementer:
   - MUST NOT operate the proprietary application or access its installation files.
   - Receives only decoupled input/output pixel pairs or patch statistics and the observer's behavior specification.
   - Fits parameters for *our own* mathematical model.
 
 ### 2. Permitted Inputs
 - The proprietary application MUST only be run with raw image inputs that a contributor owns, has shot personally, or that the project generates.
-- Third-party copyrighted photographs, proprietary vendor sample files, and images containing personal data or non-consenting individuals MUST NOT be used.
+- Third-party copyrighted photographs and proprietary vendor sample files MUST NOT be used.
+- Images containing personal data or non-consenting individuals MUST NOT be committed, published or shared. This limit applies to what leaves the contributor's machine; exports and intermediates run locally stay in `plan/`.
 
 ### 3. Model Independence & Asset Boundaries
 - The parameters fitted MUST belong strictly to our own documented, open mathematical model (for example, standard 3×3 colour matrices mapping camera RGB to CIE XYZ under D50/D65 illuminants).
+- The model MUST be small and documented, with few parameters (3×3 colour matrices, global tone curves, a few parameters per camera). Neural networks and other high-parameter models fitted to an app's output are out of scope for this RFC and need their own decision.
 - The fitting process MUST NOT extract, approximate, or reconstruct proprietary multi-dimensional LUTs, proprietary profile formats, or vendor-specific film simulation recipes.
 - The output of the vendor tool serves solely as an external photometric reference, analogous to photographing a physical reflectance chart.
 
@@ -95,4 +97,4 @@ In `standards/app-agents.md`, update the summary reference to clean-room observa
    - *Legal consideration:* The human owner or maintainer must verify that running the vendor application locally on contributor-owned files to export images does not violate applicable local end-user laws, fair use, or interoperability exemptions.
 2. **Reproducibility verification:**
    - Since intermediate exported TIFFs cannot be committed to the repository, how can independent reviewers verify the numerical optimization?
-   - *Proposed approach:* Require the fitting script to accept standard directory layouts and verify checksums of input raws, so any contributor with access to the black-box application can re-run the optimization and confirm matrix convergence within numerical tolerances.
+   - *Proposed approach:* A fit MAY ship an optional scoring script that others run on their own raws and exports, posting only the scores and no images. AlexChambers' Highlights scorer is one example; this RFC does not promise it will be adopted. Otherwise, require the fitting script to accept standard directory layouts and verify checksums of input raws, so any contributor with access to the black-box application can re-run the optimization and confirm matrix convergence within numerical tolerances.
