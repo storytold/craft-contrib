@@ -4,7 +4,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 
 These rules apply in every Craft repository, with the same restrictions everywhere. `AGENTS.md` carries the short form and links here. Changing a rule needs an RFC.
 
-## Where knowledge comes from
+## 1. Where knowledge comes from
 
 1. You MUST learn only from:
    - public specifications and conformance material;
@@ -20,7 +20,7 @@ These rules apply in every Craft repository, with the same restrictions everywhe
 6. You SHOULD write translations from the meaning of the English text and SHOULD NOT consult another product's localisation. Language data (dictionaries, hyphenation patterns) SHOULD come unchanged from open-licensed upstream files through craft-i18n.
 7. You MAY follow another product's layout, arrangement and conventions. Every icon, control, colour and font MUST be drawn or chosen by us; you MUST NOT trace or sample anything from its screens.
 
-## Observing a proprietary app
+## 2. Observing a proprietary app
 
 Two roles keep what is learned from the app apart from the code. One agent session MUST NOT take both.
 
@@ -35,7 +35,7 @@ Two roles keep what is learned from the app apart from the code. One agent sessi
 3. **Measurements.** Numbers measured from the app's output, such as exports compared with each other or parameters of our own model fitted to them, are not yet covered by these rules and need their own decision. Until then, you MUST NOT start work that uses them; existing work stays as it is.
 4. **Captures.** Screenshots, recordings and observation notes stay in the gitignored `plan/` folder. You SHOULD NOT commit, publish, link, embed or trace them, and SHOULD NOT attach them to issues or pull requests.
 
-## Assets
+## 3. Assets
 
 1. An asset is any non-code material the project includes, ships, embeds, generates for publication or shows in its documentation: images, icons, cursors, logos, screenshots, fonts, colour profiles and LUTs, presets, templates, themes, sounds, samples, music, video, 3D models, sample documents. It includes bytes embedded in code (`include_bytes!`, base64, data URIs) and data hard-coded to reproduce someone else's work (traced point lists).
 2. Every asset MUST be one of:
@@ -47,7 +47,7 @@ Two roles keep what is learned from the app apart from the code. One agent sessi
 6. Art drawn or generated in code, synthesized sound and generated demo content are original work; you SHOULD record them as such.
 7. The ArtCraft name and logos in `docs/brand/` are trademarks, not open source, under `docs/brand/LICENSE-brand.txt` (`LicenseRef-ArtCraft-Trademark`; pdfcraft's records still say `LicenseRef-Storyteller-Trademark` until its move to the shared `AGENTS.md`). You SHOULD use them unmodified and only for the project; forks SHOULD remove them. They are the only asset not under an open licence, and they allow no other company's marks.
 
-## Fixtures and corpus files
+## 4. Fixtures and corpus files
 
 A fixture is a file tests read; a corpus file is a fixture kept in a corpus repository. A fixture MUST be one of:
 
@@ -57,18 +57,18 @@ A fixture is a file tests read; a corpus file is a fixture kept in a corpus repo
 
 You SHOULD NOT ask anyone to make files for the project. You MUST NOT commit a file from anyone's disk that is not one of the three. Every fixture's provenance MUST be recorded in the repository's attribution or manifest file: source (URL and version, or script and inputs, or maker), licence and how it was obtained.
 
-## Attribution
+## 5. Attribution
 
 1. Every asset MUST be recorded in the repository's attribution file (`ATTRIBUTION.md`, or the file `## This repository` names) in the same change that adds it: path, title, author, source with version, licence, and how it was made or changed. Assets bundled through a dependency or fetched at build time get a row too.
 2. You SHOULD keep the licence text next to the asset when the licence requires it, and the required notices in `NOTICE`.
 3. Where the repository has an asset check (`cargo xtask assets`), it SHOULD pass. You SHOULD NOT weaken it to pass; fix the record or remove the asset.
 
-## Screenshots, demo and test media
+## 6. Screenshots, demo and test media
 
 1. Screenshots in a repository SHOULD show our own app, or another open project, with content these rules allow.
 2. Demo and test media SHOULD be generated in code, or be public domain or under a licence on [licences.md](licences.md) with their source recorded. They SHOULD NOT contain photos of people, anything from anyone's disk or screen, or personal details in contents, metadata, layer or file names.
 
-## When something is wrong
+## 7. When something is wrong
 
 1. If an asset's or fixture's origin or licence is unclear, you SHOULD leave it out and draw, generate or compose a replacement, or ask on the pull request.
 2. If you find an asset or fixture that breaks these rules, you SHOULD remove it from the repository and every output (docs, screenshots, generated files) in a pull request, and say on that pull request what it was and where it came from.
