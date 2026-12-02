@@ -1,4 +1,4 @@
-# RFC-NNNN: Add `MIT-0` to the licence allowlist
+# RFC-0103: Add `MIT-0` to the licence allowlist
 
 `dunce`, which `craft-update` and `craft-design-lint` in craft-libs depend
 on, is licensed `CC0-1.0 OR MIT-0 OR Apache-2.0`. `standards/licences.md`
