@@ -31,7 +31,7 @@ The strict separation between Observer and Implementer (RFC-0072) is preserved a
 - **Observer Agent:** Operates the vendor application strictly via clean black-box automation or documented GUI steps. The observer:
   - MUST NOT inspect memory, run debuggers, trace syscalls, decompile, or disassemble application binaries.
   - MUST NOT inspect or extract internal resources, bundled ICC/DCP profiles, proprietary LUTs, recipe files, or tone curves.
-  - Generates exports exclusively from permitted inputs using documented, neutral settings (e.g. Neutral/Faithful picture style, disabled noise reduction, disabled lens corrections, as-shot or fixed daylight white balance).
+  - Generates exports exclusively from permitted inputs using documented settings, neutral except for the control being measured (e.g. Neutral/Faithful picture style, disabled noise reduction, disabled lens corrections, as-shot or fixed daylight white balance; a measured control such as Highlights may be moved while everything else stays neutral).
   - Produces a behavior specification document recording exact application version, platform, input file hashes, and all export parameters used.
 - **Implementer Agent:** Writes code and performs mathematical modeling. The observer and implementer are separate agent sessions, as `standards/clean-room.md` already requires; one contributor may own the raws and run both sessions. The implementer:
   - MUST NOT operate the proprietary application or access its installation files.
