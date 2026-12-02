@@ -31,8 +31,8 @@ Two roles keep what is learned from the app apart from the code. One agent sessi
    - SHOULD NOT capture the user's own documents, account, store, cloud, home or recent-files screens;
    - MUST NOT instrument the app: no tracing, debugging, memory or traffic inspection;
    - MUST NOT read, disassemble, decompile or copy anything inside the app's install or bundle, and MUST NOT copy its fonts, presets, templates, profiles, plug-ins or sample files.
-2. **Implementer.** An agent that writes code. It MUST NOT operate the app or read its install. It works from behaviour specifications and their screenshots, public documentation and published format specifications.
-3. **Measurements.** You MAY measure the app's output and use the results to tune your own work. What you commit or publish MUST NOT contain the app's output. You SHOULD state how tuned values were obtained.
+2. **Implementer.** An agent that writes code. It MUST NOT operate the app or read its install. It works from behaviour specifications and their screenshots, public documentation and published format specifications. It MAY also work from measurements recorded in behaviour specifications.
+3. **Measurements.** An Observer MAY measure the app's output and record the results in a behaviour specification. You MAY use the results to tune your own work. What you commit or publish MUST NOT contain the measured output (exports, crops, sampled pixels or tables); fixtures allowed under section 4 are unaffected. You SHOULD state how tuned values were obtained. Fitting neural networks or other high-parameter models to the app's output is out of scope and needs its own decision.
 4. **Captures.** Screenshots, recordings, exports and observation notes stay in the gitignored `plan/` folder. You SHOULD NOT commit, publish, link, embed or trace them, and SHOULD NOT attach them to issues or pull requests.
 
 ## 3. Assets
