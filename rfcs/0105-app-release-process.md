@@ -1,4 +1,4 @@
-# RFC-NNNN: App release ownership and approval
+# RFC-0105: App release ownership and approval
 
 Updates: [RFC-0072](0072-shared-agents-md.md)
 

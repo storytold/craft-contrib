@@ -1,6 +1,6 @@
 # Releases
 
-The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174. This standard applies to stable first-party Craft app releases, including Launcher. See the [app release ownership RFC](../rfcs/NNNN-app-release-process.md) and [pull requests](pull-requests.md).
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174. This standard applies to stable first-party Craft app releases, including Launcher. See the [app release ownership RFC](../rfcs/0105-app-release-process.md) and [pull requests](pull-requests.md).
 
 ## Prepare (app lead)
 

@@ -1,6 +1,6 @@
 # RFC-0072: One shared AGENTS.md
 
-Updated by: [RFC-NNNN](NNNN-app-release-process.md)
+Updated by: [RFC-0105](0105-app-release-process.md)
 
 Obsoletes: [RFC-0006](0006-coding-agents.md), [RFC-0040](0040-shared-library-first-guidance.md)
 
