@@ -1,4 +1,4 @@
-# RFC-NNNN: Record the allowed alternative elected in an SPDX expression
+# RFC-0106: Record the allowed alternative elected in an SPDX expression
 
 Updates: [RFC-0072](0072-shared-agents-md.md)
 
