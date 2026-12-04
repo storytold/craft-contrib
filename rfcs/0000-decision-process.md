@@ -22,6 +22,7 @@ Changes to this repo, and decisions that affect several apps, are made through p
 
 ## 4. Decision
 
-1. After the period, the pull request merges with approval from a maintainer other than the author, if no maintainer's objection is unresolved.
+1. After the period, the pull request merges with approval from a maintainer other than the author, if no maintainer's objection is unresolved. A change to the meaning cancels earlier approvals.
 2. An objection gives a reason and says what would resolve it.
 3. An owner can decide an objection, or merge or close a pull request early, and says why on it.
+4. If the author stops responding, a maintainer can take the pull request over or replace it with a new one.
