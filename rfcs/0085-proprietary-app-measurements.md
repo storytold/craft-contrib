@@ -18,7 +18,7 @@ This RFC settles item 3, "Measurements", of `standards/clean-room.md` § 2 "Obse
 In `standards/clean-room.md` § 2, replace item 3 with the following. It links to the roles by letting the Observer record measurements in a behaviour specification.
 
 ```markdown
-3. **Measurements.** An Observer MAY measure the app's output and record the results in a behaviour specification. You MAY use the results to tune your own work. What you commit or publish MUST NOT contain the measured output (exports, crops, sampled pixels or tables); fixtures allowed under section 4 are unaffected. You SHOULD state how tuned values were obtained. Fitting neural networks or other high-parameter models to the app's output is out of scope and needs its own decision.
+3. **Measurements.** An Observer MAY measure the app's output and record the results in a behaviour specification. You MAY use the results to tune your own work. What you commit or publish MUST NOT contain the measured output; fixtures allowed under section 4 are unaffected. You SHOULD state how tuned values were obtained. Fitting neural networks or other high-parameter models to the app's output is out of scope and needs its own decision.
 ```
 
 in item 2, "Implementer", add the last sentence:
