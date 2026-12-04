@@ -118,7 +118,7 @@ that changes, so the fragment is the item, not the change.
 - Point xtask at the new table targets, and add the check to CI.
 - Tell agents, in `AGENTS.md`, that an item change is a change to that
   item's file, and remove any instruction to edit a doc's status line or
-  add a revision-history row for an item change ([RFC-0006](0006-coding-agents.md)).
+  add a revision-history row for an item change ([RFC-0006](https://github.com/storytold/craft-contrib/blob/716548260dbc716d2e8734ed80e575a0365424fc/rfcs/0006-coding-agents.md)).
 
 ## Rollout acceptance tests
 
@@ -140,7 +140,7 @@ Before any app rollout, the shared joiner and app checks demonstrate:
 - Open-PR table and progress-log edits survive conversion; ambiguity fails
   visibly rather than being overwritten on the next nightly join.
 
-Under [RFC-0013](0013-amending-rfcs.md), the only change this PR makes to
+Under [RFC-0013](https://github.com/storytold/craft-contrib/blob/716548260dbc716d2e8734ed80e575a0365424fc/rfcs/0013-amending-rfcs.md), the only change this PR makes to
 accepted RFC-0017 is the `Updated by:` back-link under its title; the
 open-PR migration requirement above is stated here, not in RFC-0017. The
 back-link lands only together with an accepted RFC-0044. The comments
