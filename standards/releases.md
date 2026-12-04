@@ -1,67 +1,79 @@
 # Releases
 
-The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174. This standard applies to stable first-party Craft app releases, including Launcher. See the [app release ownership RFC](../rfcs/0105-app-release-process.md) and [pull requests](pull-requests.md).
+Use this checklist on the release PR or in a linked release record. It applies to stable first-party Craft app releases, including Launcher. Routine hotfixes use the same gate. Focus hands-on testing on the fix and workflows it could affect. Nightlies keep their existing process.
 
-## Prepare (app lead)
+See the [app release ownership RFC](../rfcs/0105-app-release-process.md) for reviewer eligibility, required testing, safe staging, and the emergency exception. The existing operator-approval and repository permission rules still apply.
 
-Assess readiness regularly, aiming for weekly release opportunities. Review changes since the last stable version, known regressions, required CI, recent packaging dry runs and app-specific risks. Exercise core workflows on an identified candidate. Use the app's established versioning process to update workspace metadata and lockfile entries; keep unrelated fixes in separate PRs. Prepare user-facing release notes using the app's existing mechanism. Open a ready PR with explicit sign-off and request one authorised release reviewer. Record which checks ran and which did not.
+## How to run the release
 
-## Review and cut (release reviewer)
+Aim for a response within one business day: accept the review or hand it off to another eligible reviewer. That’s a response target, not a deadline to publish. If the lead and reviewer disagree, document the concern. A primary maintainer can clarify policy or arrange a new review. The new reviewer must test independently.
 
-Accept ownership on the PR. If you cannot complete the release, hand it off to another authorised reviewer. The role does not grant release permissions or replace operator approval. Independently test a build traceable to the candidate; record commit, platform, artifact or run link, workflows exercised and outcome. For an ordinary release, aim for a short smoke test (roughly 10–15 minutes of active testing, not a cap): launch, create/open, edit, save/reopen and export where applicable. Include changed high-risk paths and use the app lead's guidance. Verify required CI and resolve blockers. Do not claim tests on platforms not tested.
+### Test the candidate
 
-Approve and merge through the normal repository rules. Before promoting source, check what the release workflow exposes. Use a staged path that keeps stable distribution off until verification. Then promote the exact approved source to the existing release mechanism, normally the release branch. Do not blindly promote the newest main head. Verify the resulting tree and relevant build inputs; if they differ materially from the approved candidate, return for affected validation and renewed sign-off. Coordinate with the app lead if a release is superseded. Avoid a blanket main freeze.
+- Together, the lead and reviewer must test the candidate across **Windows, macOS, and Linux** wherever the app ships, plus any additional targets that require hands-on testing under the app’s release matrix.
+- The release matrix lists each supported OS and distribution path and specifies what evidence each requires: hands-on testing, final-package smoke checks, and downstream delivery verification, as applicable.
+- The reviewer must perform their own hands-on testing.
+- Both must record the OS, build, workflows tested, and results.
+- **Minimum workflows:** Launch, open/create, edit, save/reopen, export (where relevant), and any changed high-risk paths.
+- Skipped tests or documented limitations do **not** count as coverage.
 
-## Verify and publish (release reviewer)
+### Check the final packages
 
-Confirm required build jobs succeeded, required platform artifacts are present, versions match, applicable signatures/checksums and package checks pass, and the release notes are accurate. Smoke-test an actual final installable artifact on an available representative platform and targeted platform-specific changes where needed; record any manual coverage limits. Nightly dry runs do not prove macOS signing or final installer behavior. Check expected artifact names/targets, not just asset count.
+- Install or unpack and launch the **actual final packages** on hosted runners for every supported desktop OS. Use the release matrix to identify which package to smoke-test on each OS.
+- Verify build identity, version, signatures/checksums, and the expected artifact list, then link the run results on the release PR.
+- Use the shared required smoke job once available. During rollout, a manually triggered hosted run is acceptable if it checks the same artifacts and criteria.
+- Representative packages are acceptable only if the release matrix specifies separate checks for the other supported distribution paths and those checks pass.
+- Source tests, unsigned rebuilds, and nightly dry runs do **not** count.
 
-Keep stable distribution gated until validation is complete. A GitHub draft does not hold back a stable OCI tag or a web deployment. If the workflow cannot stage a required channel safely, resolve that gap before shipping. Publish the draft or invoke the app's authorised equivalent, then verify release visibility and applicable update catalog, launcher, website and other supported channels. Record outcomes and follow up on failed downstream delivery rather than declaring it successful. Never bypass a required check or silently drop a required platform to ship.
+### Pin and stage the release
 
-If a blocker appears, hold the release and link the fix. For a serious published regression, coordinate containment (such as stopping a rollout where supported), notify the relevant maintainers and prepare a corrected version. Do not overwrite published binaries or reuse a released version. Security issues follow private advisory handling.
+- Record the exact source commit/tree, workflow run, and artifact hashes in the staged candidate’s manifest. The lead’s initial readiness statement starts the handoff. Before publication, both the lead and reviewer must explicitly sign off on the candidate identified by that same manifest.
+- If executable source, dependencies, build inputs, packaging, or release config change, update the manifest, rerun affected checks, and renew both sign-offs before promotion.
+- Never promote “whatever is currently on `main`” and never rebuild at promotion time. After publication, verify that the delivered artifacts match the tested artifacts.
 
-## Release PR template
+Once the version-bump PR passes required checks and normal PR review, the release reviewer coordinates merging it through a path that keeps stable distribution off. Stage the final signed artifacts from the pinned source away from stable users, then promote those exact artifacts only after both release sign-offs and all checks pass.
 
-Use this template in addition to applicable ordinary PR rules. The app lead's explicit sign-off and reviewer's GitHub approval are the two human gates; checkboxes document evidence, not substitutes for approval.
+> **Note:** A GitHub Draft Release only gates GitHub. An OCI stable tag, a web deployment, and a Launcher feed each need their own publication controls.
 
-```markdown
-## Release: AppName vX.Y.Z
+Until an app can stage every affected channel safely, use a non-public artifact store or a genuinely isolated candidate channel that never points stable users at the build. If neither option can safely stage the exact final artifacts, hold the release. Do not silently skip a supported channel.
 
-App lead: @
-Requested release reviewer: @
-Previous stable version:
-Candidate source commit / build link:
-Release notes (or link):
+### Verify publication
 
-### Readiness (app lead)
-- [ ] Version metadata updated; unrelated fixes are separate.
-- [ ] Required CI and available release dry runs reviewed.
-- [ ] Core workflows and relevant changes tested.
-- [ ] Known blockers resolved; non-blocking issues recorded below.
+- The reviewer verifies GitHub and every applicable downstream channel, records what is live, and follows up on anything missing. The reviewer keeps this responsibility when someone else publishes.
+- The **app lead** owns app regressions. The **reviewer** coordinates containment and a corrected release.
+- Never overwrite public artifacts or reuse a released version number.
 
-Tests performed (platform, build, result):
-Checks not run / limitations:
-Known issues or linked blockers:
+### During rollout
 
-App lead sign-off: I have tested this candidate and consider it ready for release.
+Record the evidence on the release PR or a linked checklist while the shared workflow rolls out. Keep the same checks. Track time from readiness to publication and why releases are held for the first month.
 
-### Independent validation (release reviewer)
-Reviewer accepting ownership:
-Tested commit / artifact / platform:
-Smoke test results and coverage limitations:
-- [ ] Candidate independently tested and required CI checked.
-- [ ] PR approved and merged through normal rules.
-- [ ] Approved source promoted; release workflow/run linked.
+## Release checklist
 
-### Publication (release reviewer)
-Release commit / workflow URL:
-- [ ] Required artifacts, versions, signing and packaging verified.
-- [ ] Final installable artifact smoke-tested; limits recorded.
-- [ ] Release notes checked and stable distribution authorised.
-- [ ] Release published and downstream channels checked.
+### 1. Readiness *(App lead, or Skylar/Martin if no lead)*
+- [ ] Open a narrow version-bump PR containing:
+  - Release notes and previous stable version
+  - Exact candidate commit and tested build
+  - Supported platform and distribution matrix, with required checks for each target
+  - Tests run and any known blockers
+- [ ] Post *“I tested this candidate and consider it ready for review.”*
+- [ ] Request a different eligible reviewer.
 
-Published release URL:
-Distribution status / outstanding follow-up:
-```
+### 2. Review & Staging *(Release reviewer)*
+- [ ] Accept ownership on the PR.
+- [ ] Independently test the candidate and record OS, build, core/changed workflows, and results.
+- [ ] Confirm your evidence and the lead’s evidence together cover the full supported OS matrix and any additional required hands-on targets.
+- [ ] Once required PR checks and normal PR review pass, coordinate the merge through the normal repository rules using a path that keeps stable distribution off.
+- [ ] Stage the final artifacts from the pinned source with stable distribution turned off.
+- [ ] Link hosted smoke runs on every supported desktop OS using the actual final packages. Confirm the other required pre-publication checks in the matrix passed, and record the source, workflow run, package versions, signing status, expected outputs, and hashes in the manifest.
+- [ ] Record the lead’s readiness sign-off and your explicit release approval against the same staged manifest. Ordinary code review approval does not authorise publication.
+- [ ] If you lack publish permissions, name the authorised person who will publish.
 
-A release reviewer MAY update the checklist in a comment or linked record after merge. Hotfixes use the same template with a smaller, risk-based test scope. Nightlies do not require this template.
+### 3. Publish & Verify
+- [ ] The reviewer or named authorised publisher promotes the exact tested artifacts once the applicable release gates pass.
+- [ ] The reviewer verifies GitHub and each applicable downstream channel, then records the published version, hashes, release URL, channel status, and any unresolved delivery or containment work.
+
+### Emergency exception only
+
+- [ ] Before publication, record both primary maintainer approvals, why it cannot wait, what was tested or skipped, and who owns rollout, containment, and remaining checks.
+- [ ] Keep all applicable signature, integrity, and authorised publication requirements in place.
+- [ ] After publication, link the post-incident review. Cover why it shipped early, follow-up test results, and what will prevent a repeat.
