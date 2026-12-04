@@ -6,7 +6,7 @@ These rules apply to every dependency, asset, font and piece of vendored code in
 
 ## The allowlist
 
-Dependencies and assets use SPDX identifiers. A licence expression is allowed when every identifier in it is on this list. A licence not on it MUST NOT be used until an RFC adds it.
+Dependencies and assets use SPDX identifiers. The full expression MUST be valid SPDX syntax. At each OR, a repository MAY elect one alternative permitted by its applicable licence policy. Every term joined by AND in the elected alternative MUST be permitted, and a WITH exception MUST be evaluated together with its licence. For each election, record the item, its full declared expression and its elected terms in the repository licence records. A licence not on it MUST NOT be used until an RFC adds it.
 
 - `ISC`
 - `MIT`
