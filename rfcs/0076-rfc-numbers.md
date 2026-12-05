@@ -1,5 +1,7 @@
 # RFC-0076: An RFC's number is its pull request's number
 
+Merged into [RFC-0000](0000-decision-process.md).
+
 Updates: [RFC-0000](0000-decision-process.md)
 
 ## Summary

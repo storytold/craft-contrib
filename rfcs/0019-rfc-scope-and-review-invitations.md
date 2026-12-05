@@ -1,5 +1,7 @@
 # RFC-0019: RFC scope and affected-app review invitations
 
+Merged into [RFC-0000](0000-decision-process.md).
+
 Updates: [RFC-0000](0000-decision-process.md)
 
 ## Summary
