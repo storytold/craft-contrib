@@ -53,7 +53,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 
 ## Pull requests
 
-33. You SHOULD run the checks `## This repository` lists for the crates you changed, and say in the PR what ran and what did not; you MUST NOT report a check that did not run as passed.
+33. You SHOULD run checks and follow instructions `## This repository` lists for the task, and say in the PR what ran and what did not; you MUST NOT report a check that did not run as passed.
 34. You SHOULD NOT open a duplicate of an equal or better PR (standards/claims.md). Before writing the description: read standards/pull-requests.md.
 35. You SHOULD NOT commit scratch files or your agent tool's own files (`.claude/`, `.cursor/`), or pass `--no-verify`.
 36. If two different fixes for the same failing check have not worked, you SHOULD leave the PR a draft, say what fails and what you tried, and stop. A failure that also happens on `main` is not yours to fix; link the `main` run.
