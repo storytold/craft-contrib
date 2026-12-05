@@ -1,5 +1,7 @@
 # RFC-0072: One shared AGENTS.md
 
+Updated by: [RFC-0110](0110-repository-specific-agent-instructions.md)
+
 Obsoletes: [RFC-0006](0006-coding-agents.md), [RFC-0040](0040-shared-library-first-guidance.md)
 
 Updates: [RFC-0003](0003-claiming-issues.md), [RFC-0014](0014-accessibility.md)
@@ -57,13 +59,6 @@ one review cover them, and makes a rule change one pull request.
    that project: layout, commands, paths and conventions, including the
    modules where `unsafe` is allowed. Text there works for every reader: no
    notes about one machine, no links readers cannot open.
-   The section can state code conventions and verification procedures or
-   explicitly designate a tracked file or section in the same repository to
-   follow for that purpose. Anyone can propose these instructions in a PR.
-   They take effect after maintainer review and merge to the default branch.
-   Use the section and any designated text from the same default-branch
-   revision. Run the checks that cover the change in the environment the
-   repository specifies. A check assigned to CI runs there.
 5. **Integrity check.** The copy sits between
    `<!-- craft-agents:start source=<full merged commit SHA> sha256=<digest> -->`
    and `<!-- craft-agents:end -->`. A check in `craft-common-actions` compares
@@ -103,12 +98,7 @@ one review cover them, and makes a rule change one pull request.
     [craft-contrib#33](https://github.com/storytold/craft-contrib/pull/33)
     (house-rule exceptions and contributor credits) is not carried as a
     whole: rule 20 allows contributor credits a person consented to, and
-    the shared rules take precedence over repository instructions. For
-    rule 3, a file or section designated under point 4 counts as part of
-    `## This repository` for its stated purpose. Links inside it grant no
-    further authority. Repository instructions cannot require secrets,
-    authorize publishing or installing system packages, or direct external
-    network access beyond fetching locked dependencies.
+    `## This repository` holds no rules of its own.
 11. **Changes to accepted RFCs.**
     - RFC-0003: any open pull request that says `Fixes #N` or `Part of #N`
       counts as a claim, and `claims.md` adds the rules for two pull requests
