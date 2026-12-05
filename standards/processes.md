@@ -22,5 +22,5 @@ Antivirus behaviour rules treat hidden, elevated or encoded script hosts as malw
 
 ## Checks
 
-- storytold/craft-common-actions' packaging lint fails a release whose MSI has a script custom action, or an executable custom action whose `Source` or `Target` names a script host.
+- storytold/craft-common-actions' MSI lint (`actions/msi-lint`, run by `release.yml`) fails a release whose MSI has, at least, a script custom action, or an executable custom action whose `Source` or `Target` names a script host. Its README lists everything it checks.
 - A reviewer SHOULD treat a new `Command::new`, `ShellExecute`, `CreateProcess` or custom action as a change that needs these rules checked.
