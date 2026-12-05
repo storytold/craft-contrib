@@ -29,7 +29,7 @@ No written rule covered it. Rule 13 limits `unsafe` in Rust, so pdfcraft#1125 pa
 2. **Three rules use MUST or MUST NOT:**
    - shipped code doesn't start a script host;
    - a command line carries no encoded command;
-   - only `msiexec.exe`, `winget.exe` (signature checked, not from `PATH`) and a signed helper named in `## This repository` run elevated, and an app or launcher never elevates itself.
+   - on Windows, only `msiexec.exe`, `winget.exe` (signature checked, not from `PATH`) and a signed helper named in `## This repository` run elevated; on every platform, an app or launcher never elevates itself.
 3. **Shared `AGENTS.md`:** rule 20 gains one sentence, so agents meet the rule on every task:
 
    > Shipped code MUST NOT start a script host, pass an encoded command or elevate itself; before starting a process, read standards/processes.md.
@@ -56,5 +56,9 @@ The Claude Desktop restart (craft-launcher#1673) and PdfCraft's custom action (p
 
 ## Open questions
 
-1. **Size budget.** Does RFC-0072 §8's "8 KB" mean 8,000 or 8,192 bytes? If 8,192, state it in a wording fix to §8; this RFC then fits, and the shorter sentence "Before starting a process, read standards/processes.md" (+57 bytes) leaves room for RFC-0090. If 8,000, the shared file needs trimming before any RFC adds to it.
-2. **macOS and Linux.** Rule 1 covers `osascript` and `sh -c` with a command built at run time. The launcher quits Claude Desktop on macOS with a fixed AppleScript constant. Allow fixed, compiled-in scripts on macOS, or replace them too?
+1. **Size budget.** Does RFC-0072 §8's "8 KB" mean 8,000 or 8,192 bytes? If 8,192, state it in a wording fix to §8; this RFC then fits, and the shorter sentence "Before starting a process, read standards/processes.md" (+56 bytes) leaves room for RFC-0090. If 8,000, the shared file needs trimming before any RFC adds to it.
+2. **macOS and Linux.** Rule 1 covers `osascript` and `sh -c` with a command built at run time, and rule 3's list of elevated programs is Windows only. The launcher uses fixed, compiled-in scripts on both:
+   - it quits Claude Desktop on macOS with a fixed AppleScript constant (`process.rs`, `osascript`);
+   - on Linux it runs fixed `/bin/sh -c` scripts as root through `pkexec` to copy and remove system-wide installs (`install.rs` `run_as_root`, `root_record.rs`).
+
+   Allow fixed, compiled-in scripts and `pkexec` with a fixed command, or replace them and name an allowed elevation route per platform? Until this is settled they aren't breaches, and they join "Existing code that breaks the rules" if the answer is to replace them.
