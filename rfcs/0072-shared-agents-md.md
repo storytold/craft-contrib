@@ -2,7 +2,7 @@
 
 Obsoletes: [RFC-0006](0006-coding-agents.md), [RFC-0040](0040-shared-library-first-guidance.md)
 
-Updated by: [RFC-NNNN](NNNN-user-installed-copyleft-programs.md)
+Updated by: [RFC-0111](0111-user-installed-copyleft-programs.md)
 
 Updates: [RFC-0003](0003-claiming-issues.md), [RFC-0014](0014-accessibility.md)
 

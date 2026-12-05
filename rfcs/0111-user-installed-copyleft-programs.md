@@ -1,4 +1,4 @@
-# RFC-NNNN: Running a copyleft program the user installed
+# RFC-0111: Running a copyleft program the user installed
 
 Updates: [RFC-0072](0072-shared-agents-md.md)
 
@@ -96,7 +96,7 @@ program under its own licence, and where its project publishes it.
 
 `standards/clean-room.md` §1.4 gains a sentence after the one about tests:
 
-> An app MAY also start a copyleft program the user installed and chose, as a separate process, under [RFC-NNNN](../rfcs/NNNN-user-installed-copyleft-programs.md).
+> An app MAY also start a copyleft program the user installed and chose, as a separate process, under [RFC-0111](../rfcs/0111-user-installed-copyleft-programs.md).
 
 `app-agents.md` is unchanged: rule 23 forbids reading copyleft source, which still holds, and links
 `clean-room.md` for the detail.
