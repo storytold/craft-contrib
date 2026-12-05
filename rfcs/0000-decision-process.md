@@ -18,7 +18,7 @@ Changes to this repo, and decisions that affect several apps, are made through p
 
 1. A maintainer starts the comment period by commenting its end date: 7 days for adding or removing an app or changing this process, 3 days for everything else.
 2. In the same comment they request reviews from the maintainers of the affected apps and name them, or request a review from `craft-app-team` when every app is affected.
-3. A change to the meaning during the period restarts it.
+3. A change to the meaning before merge restarts the comment period, and a maintainer comments the new end date.
 
 ## 4. Decision
 
