@@ -2,7 +2,7 @@
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 
-The rules for names that belong to other companies, from [RFC-0029](../rfcs/0029-other-companies-names.md), in short form. They apply in every Craft repository; the shared `AGENTS.md` links this file. A wording fix or a new row in the names list is an ordinary pull request. Changing a rule needs an RFC that updates RFC-0029.
+The rules for names that belong to other companies, from [RFC-0029](../rfcs/0029-other-companies-names.md), in short form. They apply in every Craft repository; the shared `AGENTS.md` links this file. A wording fix or a new row in the names list is an ordinary pull request. Changing a rule follows [RFC-0000](../rfcs/0000-decision-process.md) §1.2.
 
 This is a naming policy, not legal advice or trademark clearance.
 
