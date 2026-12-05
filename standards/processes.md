@@ -12,11 +12,15 @@ The rules for code that starts another program, from [RFC-0102](../rfcs/0102-no-
 4. **Programs by full path.** A system program SHOULD be started by the path from the system directory API, not by name through `PATH`.
 5. **Windows without a window.** A console program MAY be started without a console window (`CREATE_NO_WINDOW`) when the user sees its result in our UI. A window hidden on purpose is never a reason to break rules 1–3.
 
+## Existing code
+
+Code on `main` when RFC-0102 merged that breaks rules 1–3 MAY stay while it has an open issue listed in RFC-0102 ("Existing code that breaks the rules"). New code MUST follow the rules.
+
 ## Why
 
 Antivirus behaviour rules treat hidden, elevated or encoded script hosts as malware, whatever the script does. Users see a security alert and the install fails. This happened twice: the launcher's elevated PowerShell in October 2026, and PdfCraft 0.23.0's MSI custom action in November 2026. The unsafe-code rule didn't catch the second, because the risk was in an installer string, not in Rust.
 
 ## Checks
 
-- storytold/craft-common-actions' packaging lint fails a release whose MSI has a custom action that names a script host.
+- storytold/craft-common-actions' packaging lint fails a release whose MSI has a script custom action, or an executable custom action whose `Source` or `Target` names a script host.
 - A reviewer SHOULD treat a new `Command::new`, `ShellExecute`, `CreateProcess` or custom action as a change that needs these rules checked.

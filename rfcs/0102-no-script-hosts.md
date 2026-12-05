@@ -35,15 +35,17 @@ No written rule covered it. Rule 13 limits `unsafe` in Rust, so pdfcraft#1125 pa
    > Shipped code MUST NOT start a script host, pass an encoded command or elevate itself; before starting a process, read standards/processes.md.
 
    Rules keep their numbers, so references to them elsewhere stay valid.
-4. **Enforcement:** storytold/craft-common-actions' packaging lint fails a release whose MSI has a custom action naming a script host. That lands in its own PR there.
+4. **Enforcement:** storytold/craft-common-actions' packaging lint fails a release whose MSI has a script custom action, or an executable custom action whose executable (`Source`) or arguments (`Target`) name a script host. That lands in its own PR there.
+5. **Transition:** the rules apply to new code from the day this RFC merges. Code already on `main` that breaks them MAY stay while it has an open issue in its repository, listed under "Existing code that breaks the rules" below; the issue closes when the replacement ships. Nothing new joins that list after merge.
 
 **Size budget (RFC-0072 §8):** `standards/app-agents.md` grows from 7,993 to 8,135 bytes (+142), under 8 KiB (8,192 bytes). With RFC-0090's +114 it would be 8,249, over 8 KiB. See Open questions.
 
 ## Existing code that breaks the rules
 
-Each item gets an issue in its repository when this RFC merges:
+Each item gets an issue in its repository when this RFC merges, and may stay until that issue closes (Proposal point 5):
 
-- craft-launcher: the all-users downgrade route (`install.rs` → `msi_batch.rs`); self-elevation of the launcher exe (`msi_session.rs`); the Claude Desktop restart (`process.rs`, PowerShell with `-ExecutionPolicy Bypass`); the nightly signature check (`nightly_signing.rs`, PowerShell). The first two are replaced under craft-launcher#1737's plan.
+- craft-launcher: the all-users downgrade route (`install.rs` → `msi_batch.rs`); self-elevation of the launcher exe (`msi_session.rs`); the nightly signature check (`nightly_signing.rs`, PowerShell). All three are replaced under craft-launcher#1737's plan (steps 5 and 6).
+- craft-launcher: the Claude Desktop restart (`process.rs`, PowerShell with `-ExecutionPolicy Bypass`): fixed by craft-launcher#1673.
 - PdfCraft: fixed by pdfcraft#8791.
 
 ## Alternatives
