@@ -1,6 +1,6 @@
 # RFC-0072: One shared AGENTS.md
 
-Obsoletes: [RFC-0006](0006-coding-agents.md), [RFC-0040](0040-shared-library-first-guidance.md)
+Obsoletes: RFC-0006 ([#7](https://github.com/storytold/craft-contrib/pull/7)), RFC-0040 ([#62](https://github.com/storytold/craft-contrib/pull/62))
 
 Updates: [RFC-0003](0003-claiming-issues.md), [RFC-0014](0014-accessibility.md)
 
@@ -30,10 +30,8 @@ one review cover them, and makes a rule change one pull request.
 
 1. **The shared file.** `standards/app-agents.md` in this repository holds the
    shared rules. It is for the Craft app and library repositories; this
-   repository's own `AGENTS.md` is a short note for work here and is not copied. It is the living document for this RFC (RFC-0013 point 5):
-   wording fixes are ordinary pull requests; adding, removing or changing a
-   rule needs an RFC that updates this one and changes the file in the same
-   pull request. Whoever runs an agent answers for what it opens and for its
+   repository's own `AGENTS.md` is a short note for work here and is not copied. It is the living document for this RFC, and changes to it
+   follow RFC-0000 §1.2. Whoever runs an agent answers for what it opens and for its
    review comments.
 2. **Keywords.** The file uses the key words of RFC 2119 and RFC 8174. MUST and
    MUST NOT are for legal and safety limits (clean room, licences, secrets,
