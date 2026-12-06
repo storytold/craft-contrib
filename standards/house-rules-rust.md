@@ -15,6 +15,7 @@ Dependencies and assets use SPDX identifiers. An expression is allowed when ever
 
 - `ISC`
 - `MIT`
+- `MIT-0`
 - `BSD-2-Clause`
 - `BSD-3-Clause`
 - `Apache-2.0`
