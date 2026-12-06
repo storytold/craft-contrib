@@ -70,9 +70,9 @@ one review cover them, and makes a rule change one pull request.
    markers.
 7. **Claude Code.** Where `CLAUDE.md` exists, it contains `@AGENTS.md`, and
    nothing else except rules specific to that tool.
-8. **Size.** The shared part stays under 8 KB, and `## This repository` under
-   4 KB, measured in bytes. A rule that only some tasks need goes to a
-   standard first.
+8. **Size.** The shared part and `## This repository` stay minimal: only what
+   an agent needs on every task, stated briefly. A rule that only some tasks
+   need goes to a standard first.
 9. **Retired.** `standards/house-rules-core.md`, `house-rules-rust.md` and
    `house-rules-accessibility.md` are deleted once every repository carries
    the shared copy.
