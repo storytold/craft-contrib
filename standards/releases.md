@@ -2,17 +2,17 @@
 
 Use this checklist on the release PR or in a linked release record. It applies to stable first-party Craft app releases, including Launcher. Routine hotfixes use the same gate. Focus hands-on testing on the fix and workflows it could affect. Nightlies keep their existing process.
 
-See the [app release ownership RFC](../rfcs/0105-app-release-process.md) for reviewer eligibility, required testing, safe staging, and the emergency exception. The existing operator-approval and repository permission rules still apply.
+See the [app release ownership RFC](../rfcs/0105-app-release-process.md) for release manager eligibility, required testing, safe staging, and the emergency exception. The existing operator-approval and repository permission rules still apply.
 
 ## How to run the release
 
-Aim for a response within one business day: accept the review or hand it off to another eligible reviewer. That’s a response target, not a deadline to publish. If the lead and reviewer disagree, document the concern. A primary maintainer can clarify policy or arrange a new review. The new reviewer must test independently.
+Aim for a response within one business day: accept the handoff as release manager or pass it to another eligible person. That’s a response target, not a deadline to publish. If the app lead and release manager disagree, document the concern. A primary maintainer can clarify policy or arrange a new review. The replacement release manager must test independently.
 
 ### Test the candidate
 
-- Together, the lead and reviewer must test the candidate across **Windows, macOS, and Linux** wherever the app ships, plus any additional targets that require hands-on testing under the app’s release matrix.
+- Together, the app lead and release manager must test the candidate across **Windows, macOS, and Linux** wherever the app ships, plus any additional targets that require hands-on testing under the app’s release matrix.
 - The release matrix lists each supported OS and distribution path and specifies what evidence each requires: hands-on testing, final-package smoke checks, and downstream delivery verification, as applicable.
-- The reviewer must perform their own hands-on testing.
+- The release manager must perform their own hands-on testing.
 - Both must record the OS, build, workflows tested, and results.
 - **Minimum workflows:** Launch, open/create, edit, save/reopen, export (where relevant), and any changed high-risk paths.
 - Skipped tests or documented limitations do **not** count as coverage.
@@ -27,11 +27,11 @@ Aim for a response within one business day: accept the review or hand it off to 
 
 ### Pin and stage the release
 
-- Record the exact source commit/tree, workflow run, and artifact hashes in the staged candidate’s manifest. The lead’s initial readiness statement starts the handoff. Before publication, both the lead and reviewer must explicitly sign off on the candidate identified by that same manifest.
+- Record the exact source commit/tree, workflow run, and artifact hashes in the staged candidate’s manifest. The lead’s initial readiness statement starts the handoff. Before publication, both the app lead and release manager must explicitly sign off on the candidate identified by that same manifest.
 - If executable source, dependencies, build inputs, packaging, or release config change, update the manifest, rerun affected checks, and renew both sign-offs before promotion.
 - Never promote “whatever is currently on `main`” and never rebuild at promotion time. After publication, verify that the delivered artifacts match the tested artifacts.
 
-Once the version-bump PR passes required checks and normal PR review, the release reviewer coordinates merging it through a path that keeps stable distribution off. Stage the final signed artifacts from the pinned source away from stable users, then promote those exact artifacts only after both release sign-offs and all checks pass.
+Once the version-bump PR passes required checks and normal PR review, the release manager coordinates merging it through a path that keeps stable distribution off. Stage the final signed artifacts from the pinned source away from stable users, then promote those exact artifacts only after both release sign-offs and all checks pass.
 
 > **Note:** A GitHub Draft Release only gates GitHub. An OCI stable tag, a web deployment, and a Launcher feed each need their own publication controls.
 
@@ -39,8 +39,8 @@ Until an app can stage every affected channel safely, use a non-public artifact 
 
 ### Verify publication
 
-- The reviewer verifies GitHub and every applicable downstream channel, records what is live, and follows up on anything missing. The reviewer keeps this responsibility when someone else publishes.
-- The **app lead** owns app regressions. The **reviewer** coordinates containment and a corrected release.
+- The release manager verifies GitHub and every applicable downstream channel, records what is live, and follows up on anything missing. The release manager keeps this responsibility when someone else publishes.
+- The **app lead** owns app regressions. The **release manager** coordinates containment and a corrected release.
 - Never overwrite public artifacts or reuse a released version number.
 
 ### During rollout
@@ -56,9 +56,9 @@ Record the evidence on the release PR or a linked checklist while the shared wor
   - Supported platform and distribution matrix, with required checks for each target
   - Tests run and any known blockers
 - [ ] Post *“I tested this candidate and consider it ready for review.”*
-- [ ] Request a different eligible reviewer.
+- [ ] Ask a different eligible person to act as release manager.
 
-### 2. Review & Staging *(Release reviewer)*
+### 2. Review & Staging *(Release manager)*
 - [ ] Accept ownership on the PR.
 - [ ] Independently test the candidate and record OS, build, core/changed workflows, and results.
 - [ ] Confirm your evidence and the lead’s evidence together cover the full supported OS matrix and any additional required hands-on targets.
@@ -69,8 +69,8 @@ Record the evidence on the release PR or a linked checklist while the shared wor
 - [ ] If you lack publish permissions, name the authorised person who will publish.
 
 ### 3. Publish & Verify
-- [ ] The reviewer or named authorised publisher promotes the exact tested artifacts once the applicable release gates pass.
-- [ ] The reviewer verifies GitHub and each applicable downstream channel, then records the published version, hashes, release URL, channel status, and any unresolved delivery or containment work.
+- [ ] The release manager or named authorised publisher promotes the exact tested artifacts once the applicable release gates pass.
+- [ ] The release manager verifies GitHub and each applicable downstream channel, then records the published version, hashes, release URL, channel status, and any unresolved delivery or containment work.
 
 ### Emergency exception only
 

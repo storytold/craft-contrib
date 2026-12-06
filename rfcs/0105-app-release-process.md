@@ -9,20 +9,20 @@ It applies to stable first-party Craft apps, including Launcher. Routine hotfixe
 ## Who owns a release
 
 - The **app lead or delegate** decides when the app is ready, identifies the candidate, and records what was tested and what’s still broken.
-- A **different human release reviewer** independently tests the candidate and owns the release through publication and verification. They must be able to test on the app’s supported desktop OSes and either publish or hand publication to a named authorised person. Backups meet the same bar.
+- The **release manager** must be a different person from the one signing off for the app. They independently test the candidate and own the release through publication and verification. They must be able to test on the app’s supported desktop OSes and either publish or hand publication to a named authorised person. Backups meet the same bar.
 - The **GitHub release team** stays as it is, as backup for urgent releases. This policy changes who’s accountable, not who has access. Team membership, ordinary PR approval, CI, and AI-prepared evidence don’t replace either human sign-off or operator approval.
 
-App leads should check readiness roughly weekly. If an app has no lead, Skylar or Martin checks it weekly instead. If it’s ready, whoever checks it tests the candidate and starts the handoff. They can publish if authorised, after they and a different eligible reviewer sign off and all checks pass. If it isn’t ready, skip that week.
+App leads should check readiness roughly weekly. If an app has no lead, Skylar or Martin checks it weekly instead. If it’s ready, whoever checks it tests the candidate and starts the handoff. They can publish if authorised, after they and a different eligible release manager sign off and all checks pass. If it isn’t ready, skip that week.
 
 ## What has to pass
 
 1. **Two human sign-offs** on the same staged candidate, before any stable channel goes live.
-2. **Hands-on testing** that covers every supported desktop OS. The lead and reviewer cover them together, and the reviewer does their own testing. A skipped test is not coverage.
+2. **Hands-on testing** that covers every supported desktop OS. The app lead and release manager cover them together, and the release manager does their own testing. A skipped test is not coverage.
 3. **Hosted smoke tests** on the actual final packages for every supported desktop OS. The app’s release matrix defines any additional checks for supported distribution paths.
 
-Stage the release away from stable users, then publish the exact tested artifacts without rebuilding. Recheck any material changes and renew both sign-offs. The reviewer verifies what actually went live across all applicable channels.
+Stage the release away from stable users, then publish the exact tested artifacts without rebuilding. Recheck any material changes and renew both sign-offs. The release manager verifies what actually went live across all applicable channels.
 
-Hold for credible data loss, security regressions, startup failures, broken core workflows, failed required checks, or broken supported distribution paths. Known non-blocking issues may ship with disclosure where appropriate. Missing translations alone don’t block a release. If the lead and reviewer disagree, hold the release. A primary maintainer can arrange another independent review but can’t waive a failed gate.
+Hold for credible data loss, security regressions, startup failures, broken core workflows, failed required checks, or broken supported distribution paths. Known non-blocking issues may ship with disclosure where appropriate. Missing translations alone don’t block a release. If the app lead and release manager disagree, hold the release. A primary maintainer can arrange another independent review but can’t waive a failed gate.
 
 ## Emergencies
 
