@@ -25,7 +25,7 @@ No written rule covered it. Rule 13 limits `unsafe` in Rust, so pdfcraft#1125 pa
 
 ## Proposal
 
-1. **Adopt `standards/processes.md`**, added by this RFC's pull request, as the rules for starting processes and elevating. It is a living document under RFC-0013 point 5. Wording fixes are ordinary PRs. Adding, removing or changing a rule needs an RFC that updates this one.
+1. **Adopt `standards/processes.md`**, added by this RFC's pull request, as the rules for starting processes and elevating. It is a living document under RFC-0000 §1.2: a pull request that changes what it decides edits it in place and is decided as an RFC is.
 2. **Three rules use MUST or MUST NOT:**
    - shipped code doesn't start a script host;
    - a command line carries no encoded command;
@@ -37,8 +37,6 @@ No written rule covered it. Rule 13 limits `unsafe` in Rust, so pdfcraft#1125 pa
    Rule 20 is the shared file's security rule, and the sentence joins it instead of a new rule 23 so rules keep their numbers and references to them elsewhere stay valid.
 4. **Enforcement:** storytold/craft-common-actions' MSI lint, run by its release workflow, fails a release whose MSI has, at least, a script custom action, or an executable custom action whose executable (`Source`) or arguments (`Target`) name a script host. It lands in its own PR there (storytold/craft-common-actions#485), which also checks property values, searches, script files and `%ComSpec%`.
 5. **Transition:** the rules apply to new code from the day this RFC merges. Code already on `main` that breaks them MAY stay while it has an open issue in its repository, listed under "Existing code that breaks the rules" below; the issue closes when the replacement ships. Nothing new joins that list after merge.
-
-**Size budget (RFC-0072 §8):** `standards/app-agents.md` grows from 7,993 to 8,135 bytes (+142). RFC-0072 says "under 8 KB, measured in bytes" without saying whether KB is 1,000 or 1,024 bytes. Read as 8,192 bytes, this fits; read as 8,000, the file is already within 7 bytes of the limit, so any addition goes over. Other open PRs that edit the file (RFC-0090 at +114, and #105, #108 and #110) meet the same question. See Open questions.
 
 ## Existing code that breaks the rules
 
@@ -52,11 +50,11 @@ The Claude Desktop restart (craft-launcher#1673) and PdfCraft's custom action (p
 
 - **A note in each repository's `## This repository`.** That is where the October lesson lived, and it didn't spread.
 - **Only the CI lint.** It catches MSI custom actions, but not process calls in Rust code, which an agent reads AGENTS.md before writing.
-- **A full rule in `app-agents.md`.** It wouldn't fit the size budget, and RFC-0072 §8 sends rules that only some tasks need to a standard.
+- **A full rule in `app-agents.md`.** RFC-0072 §8 keeps the shared file minimal and sends rules that only some tasks need to a standard.
 
 ## Open questions
 
-1. **Size budget.** Does RFC-0072 §8's "8 KB" mean 8,000 or 8,192 bytes? If 8,192, state it in a wording fix to §8; this RFC then fits, and the shorter sentence "Before starting a process, read standards/processes.md" (+56 bytes) leaves room for RFC-0090. If 8,000, the shared file needs trimming before any RFC adds to it.
+1. **Size budget.** Settled: RFC-0072 §8 now asks for a minimal shared file instead of a byte limit (#108).
 2. **macOS and Linux.** Rule 1 covers `osascript` and `sh -c` with a command built at run time, and rule 3's list of elevated programs is Windows only. The launcher uses fixed, compiled-in scripts on both:
    - it quits Claude Desktop on macOS with a fixed AppleScript constant (`process.rs`, `osascript`);
    - on Linux it runs fixed `/bin/sh -c` scripts as root through `pkexec` to copy and remove system-wide installs (`install.rs` `run_as_root`, `root_record.rs`), and the system package manager (`apt-get`, `dnf`, `zypper`, `rpm`, `pacman`, `dpkg`) as root the same way.
