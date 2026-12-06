@@ -1,5 +1,7 @@
 # RFC-0013: Amending an accepted RFC
 
+Merged into [RFC-0000](0000-decision-process.md).
+
 Updates: [RFC-0000](0000-decision-process.md)
 
 ## Summary
