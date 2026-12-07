@@ -1,4 +1,4 @@
-# RFC-NNNN: Add GuitarCRAFT to the Craft apps
+# RFC-0115: Add GuitarCRAFT to the Craft apps
 
 Affects: adds one app; no change for the existing apps or shared libraries.
 
