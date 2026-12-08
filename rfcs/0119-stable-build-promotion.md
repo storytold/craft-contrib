@@ -1,4 +1,4 @@
-# RFC-NNNN: Stable build and promotion
+# RFC-0119: Stable build and promotion
 
 ## 1. Why a draft is not enough
 
