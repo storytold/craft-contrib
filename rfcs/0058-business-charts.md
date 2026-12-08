@@ -1,4 +1,4 @@
-# RFC-0037: Business charts in DeckCraft and GridCraft
+# RFC-0058: Business charts in DeckCraft and GridCraft
 
 ## Summary
 
