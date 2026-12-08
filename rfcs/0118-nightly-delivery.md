@@ -1,4 +1,4 @@
-# RFC-NNNN: Nightly delivery
+# RFC-0118: Nightly delivery
 
 ## 1. Why nightlies miss
 
