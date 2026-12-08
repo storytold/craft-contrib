@@ -24,7 +24,6 @@ The most important documents:
 - [App agents](standards/app-agents.md) — the shared rules for agents in every Craft repository ([RFC-0072](rfcs/0072-shared-agents-md.md))
 - [Claims](standards/claims.md) — claiming issues and duplicate pull requests
 - [Pull requests](standards/pull-requests.md) — shape, description and review
-- [Releases](standards/releases.md) — stable release handoff, checks and PR template
 - [Testing](standards/testing.md) — the test rules ([RFC-0071](rfcs/0071-test-rules.md))
 - [Clean room](standards/clean-room.md) — where knowledge, assets and fixtures may come from
 - [Licences](standards/licences.md) — the licence allowlist, fonts and vendored code
