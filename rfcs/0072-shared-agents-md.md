@@ -1,8 +1,8 @@
 # RFC-0072: One shared AGENTS.md
 
-Updated by: [RFC-0085](0085-proprietary-app-measurements.md)
+Updated by: [RFC-0085](0085-proprietary-app-measurements.md), [RFC-0102](0102-no-script-hosts.md)
 
-Obsoletes: [RFC-0006](0006-coding-agents.md), [RFC-0040](0040-shared-library-first-guidance.md)
+Obsoletes: RFC-0006 ([#7](https://github.com/storytold/craft-contrib/pull/7)), RFC-0040 ([#62](https://github.com/storytold/craft-contrib/pull/62))
 
 Updates: [RFC-0003](0003-claiming-issues.md), [RFC-0014](0014-accessibility.md)
 
@@ -32,10 +32,8 @@ one review cover them, and makes a rule change one pull request.
 
 1. **The shared file.** `standards/app-agents.md` in this repository holds the
    shared rules. It is for the Craft app and library repositories; this
-   repository's own `AGENTS.md` is a short note for work here and is not copied. It is the living document for this RFC (RFC-0013 point 5):
-   wording fixes are ordinary pull requests; adding, removing or changing a
-   rule needs an RFC that updates this one and changes the file in the same
-   pull request. Whoever runs an agent answers for what it opens and for its
+   repository's own `AGENTS.md` is a short note for work here and is not copied. It is the living document for this RFC, and changes to it
+   follow RFC-0000 §1.2. Whoever runs an agent answers for what it opens and for its
    review comments.
 2. **Keywords.** The file uses the key words of RFC 2119 and RFC 8174. MUST and
    MUST NOT are for legal and safety limits (clean room, licences, secrets,
@@ -72,9 +70,9 @@ one review cover them, and makes a rule change one pull request.
    markers.
 7. **Claude Code.** Where `CLAUDE.md` exists, it contains `@AGENTS.md`, and
    nothing else except rules specific to that tool.
-8. **Size.** The shared part stays under 8 KB, and `## This repository` under
-   4 KB, measured in bytes. A rule that only some tasks need goes to a
-   standard first.
+8. **Size.** The shared part and `## This repository` stay minimal: only what
+   an agent needs on every task, stated briefly. A rule that only some tasks
+   need goes to a standard first.
 9. **Retired.** `standards/house-rules-core.md`, `house-rules-rust.md` and
    `house-rules-accessibility.md` are deleted once every repository carries
    the shared copy.

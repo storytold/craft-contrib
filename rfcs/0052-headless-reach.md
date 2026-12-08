@@ -131,7 +131,7 @@ should be easy to find, so it can move into the engine.
   matching command. An app whose rows name no command ids starts by adding
   them, and leaves the rows `unknown` until then.
 - Tell agents about the column in `AGENTS.md`
-  ([RFC-0006](0006-coding-agents.md)).
+  ([RFC-0006](https://github.com/storytold/craft-contrib/blob/716548260dbc716d2e8734ed80e575a0365424fc/rfcs/0006-coding-agents.md)).
 
 ## Not in this RFC
 
