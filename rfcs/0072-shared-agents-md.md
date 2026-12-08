@@ -1,6 +1,6 @@
 # RFC-0072: One shared AGENTS.md
 
-Updated by: [RFC-0102](0102-no-script-hosts.md), [RFC-NNNN](NNNN-app-release-process.md)
+Updated by: [RFC-0102](0102-no-script-hosts.md), [RFC-0117](0117-app-release-process.md)
 
 Obsoletes: RFC-0006 ([#7](https://github.com/storytold/craft-contrib/pull/7)), RFC-0040 ([#62](https://github.com/storytold/craft-contrib/pull/62))
 

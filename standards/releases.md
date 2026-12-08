@@ -2,7 +2,7 @@
 
 Use this checklist on the release PR or in a linked release record. It applies to stable first-party Craft app releases, including Launcher. Routine hotfixes use the same gate. Focus hands-on testing on the fix and workflows it could affect. Nightlies keep their existing process.
 
-See the [app release ownership RFC](../rfcs/NNNN-app-release-process.md) for release manager eligibility, required testing, safe staging, and the emergency exception. The existing operator-approval and repository permission rules still apply.
+See the [app release ownership RFC](../rfcs/0117-app-release-process.md) for release manager eligibility, required testing, safe staging, and the emergency exception. The existing operator-approval and repository permission rules still apply.
 
 ## How to run the release
 
