@@ -1,0 +1,167 @@
+# RFC-0120: Thesaurus data is Language data
+
+Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
+
+## 1. Summary
+
+1. craft-i18n's Language data gains a third kind, the **thesaurus**, beside spelling dictionaries
+   and hyphenation patterns. Upstream thesauri are MyThes `.dat` files, pinned and checked like the
+   rest and shipped in Language packs. A locale with no usable upstream thesaurus can have one
+   **written here**, in the same format, under the repository's own licence.
+2. craft-proof in craft-libs reads it. Apps look synonyms up by the text's language, as they
+   already check spelling, and stop carrying their own word lists.
+
+## 2. Motivation
+
+1. The thesauri in the suite are placeholders. WordCraft's `review.thesaurus` is a hardcoded list
+   of 29 English words with exact matching only (wordcraft#5278). DeckCraft has its own built-in
+   English list (deckcraft#549). Neither follows the language of the text, so every other
+   language gets nothing.
+2. RFC-0011 left the thesaurus out, and named it the likeliest item to bring back. It also listed
+   what that takes: a format, its licences and a reader in craft-libs. This RFC answers those three.
+3. The data exists for many languages. At the LibreOffice/dictionaries commit the manifest
+   already pins (`4f1df64b`), there are 31 MyThes files. They cover among others ar, bg, ca,
+   cs, da, de, en, es, fr, hu, id, it, mr, ne, nb, pl, pt-br, pt-pt, ro, ru, sk, sl, sv and uk.
+   Most are 0.1–18.6 MB, and the largest (de) is 31.7 MB, within craft-proof's 64 MiB file
+   limit. Two (lv, nn) are near-empty stubs of under 1.1 KB.
+4. Some languages users ask for have no usable open thesaurus. For Hindi and Gujarati (§5)
+   every source found is non-commercial, behind an agreement, or has no licence. Without the
+   rule in §3.4, those languages would stay without a thesaurus for good.
+
+## 3. Proposal
+
+### 3.1 Scope
+
+1. Language data is spelling dictionaries, hyphenation patterns, **thesauri** and the suite word
+   list. In RFC-0011's Decision, the first point reads "spelling dictionaries (Hunspell
+   `.aff`/`.dic`), hyphenation patterns (TeX), thesauri (MyThes `.dat`) and the suite word list",
+   and "Thesaurus" is removed from its "Not in this RFC".
+2. The craft-i18n PR that implements this updates its `GLOSSARY.md` (Language data; a new
+   **Thesaurus** entry) and adds an amendment to ADR 0005, as ADR 0002 has.
+3. Grammar, autocorrect and the shared User word store stay outside, as in RFC-0011.
+4. This RFC updates RFC-0011, so its PR adds `Updated by: RFC-0120` to RFC-0011.
+
+### 3.2 Format
+
+1. A thesaurus is a MyThes `.dat` file, published unchanged under the fixed name
+   `thesaurus.dat`. The first line names its encoding. Each entry is a `word|count` line followed
+   by `count` meaning lines of the form `(part of speech)|synonym|synonym…`.
+2. The `.idx` index is not shipped. It is derived from the `.dat`, and the reader builds its own
+   index when it loads the file, so only one file per locale has to be pinned and checked.
+3. The manifest's `kind` gains `thesaurus`. A pack may have a thesaurus without spelling or
+   hyphenation, and the other way round.
+4. `index.json` gains `"thesaurus": true|false` per pack, next to `spelling` and `hyphenation`.
+   This is additive to format 1. `pack.toml` lists the file in its `[[source]]` entries as
+   usual.
+
+### 3.3 Licences
+
+1. craft-i18n ADR 0004 applies unchanged. Each thesaurus file is classed in the manifest, with
+   its licence quoted when the evidence is weak. Many MyThes files are LGPL or GPL, so most will
+   be Download-only. Non-commercial, research-only and unlicensed data is Excluded.
+2. No thesaurus outside English is embedded by default, as with spelling. A Language build may
+   embed an Embeddable one.
+
+### 3.4 Thesauri written here
+
+1. When a locale has no usable upstream thesaurus, or one that lacks common words, a thesaurus
+   may be written in this repository, at `language-data/<locale>/thesaurus.dat`, in the §3.2 format. It is under the
+   repository's licence and goes in that locale's Language pack, not in the default embedded set.
+   This follows ADR 0005's rule for `<locale>/words.txt`: written here, committed, and shipped in
+   the pack.
+2. When a locale has both an upstream thesaurus and one written here, the reader merges them.
+   Words written here add to an upstream entry's meanings and never remove them. Corrections to
+   upstream data go upstream or into this file, never into the upstream file (ADR 0004).
+3. Lists are written from the writer's own knowledge of the language. They are never copied or
+   converted from another thesaurus, dictionary or wordnet. This is the clean-room rule
+   translations already follow.
+4. `ATTRIBUTION.md` records each list as it records translations: who wrote it, any AI
+   assistance, and whether a native speaker reviewed it. A list starts small and grows through
+   ordinary PRs.
+
+### 3.5 Checks
+
+1. CI checks a `thesaurus` entry like any other manifest entry (pin, size, licence, class).
+2. `checks/<locale>.toml` gains an optional `thesaurus` array of at least three common words.
+   Each must have at least one meaning, either in the upstream file or in the one written here.
+   With `CRAFT_I18N_FETCH=1`, the load-and-check test loads each published thesaurus through
+   craft-proof's reader and checks those words. A thesaurus that fails is left out of its pack,
+   with a `reason`, and the rest of the pack still ships.
+3. A file written here is checked offline on every CI run: it parses, its first line is `UTF-8`,
+   its text is NFC, and every headword has at least one meaning.
+
+### 3.6 Reader
+
+1. craft-proof gains a thesaurus reader. It reads both UTF-8 and the legacy 8-bit encodings
+   MyThes files declare, and builds its index when it loads a file.
+2. Lookup follows the text's language, with the same fallbacks as spelling: the user's chosen
+   folder, then an installed pack, then a system MyThes file where one exists.
+3. Lookup works on NFC text and folds case only in scripts that have case. When a word is not a
+   headword, the reader tries its base forms from that locale's spelling dictionary (affix
+   stripping), so inflected forms find their entry.
+4. A result groups synonyms by meaning and part of speech, and says which of three states
+   applies: no thesaurus for this language, no entry for this word, or meanings found. Apps show
+   the first two differently ([app-agents.md](../standards/app-agents.md) rule 15).
+5. Apps reach the thesaurus only through craft-proof and add no thesaurus data of their own.
+   WordCraft (wordcraft#5278) and DeckCraft move their built-in lists out in the same two-PR order as
+   RFC-0011: the craft-i18n data first, then the app.
+
+### 3.7 Downloads and consent
+
+Thesauri come in the locale's existing Language pack, through the same font-store download
+and the same single opt-in. A new file kind needs no new prompt or setting.
+
+## 4. What this asks of each app
+
+1. Look synonyms up through craft-proof, by the text's language.
+2. Drop built-in thesaurus lists once craft-proof's reader and the English data land.
+3. Show "no thesaurus for this language" and "no synonyms for this word" as different states,
+   in the GUI and in automation results.
+
+## 5. Hindi and Gujarati: why §3.4 is needed
+
+Sources checked on 2026-12-09. None can be published under ADR 0004:
+
+| Source | Terms found | Class |
+|---|---|---|
+| Hindi WordNet (CFILT, IIT Bombay) | GPL-3.0 for the code and GNU FDL for the lexicon on the project page, but commercial use needs a countersigned agreement and the download is behind a registration form; LDC distributes it under its own agreement (LDC2008L02) | Excluded (commercial-use condition; no pinnable file) |
+| IWN-En (cfiltnlp/IWN-En) | CC BY-NC-SA 4.0 | Excluded (non-commercial) |
+| IndoWordNet, the only Gujarati wordnet | No licence stated; browse online only | Excluded |
+| pyiwn | CC BY-SA 4.0 on the package, but it bundles IndoWordNet data whose upstream terms are non-commercial | Excluded (contradictory) |
+| LibreOffice/dictionaries `hi_IN`, `gu_IN` | Spelling only, no thesaurus | — |
+
+Marathi (`mr_IN/th_mr_IN_v2.dat`) and Nepali (`ne_NP/th_ne_NP_v2.dat`) do have upstream
+thesauri, so Devanagari text is covered by §3.6 either way. Hindi and Gujarati would be the
+first locales with thesauri written here, by native speakers, following §3.4.
+
+## 6. Alternatives
+
+1. **Keep thesauri in each app** (status quo). This is the drift RFC-0011 ended for spelling.
+   Two apps already have two different English lists.
+2. **A separate thesaurus repository.** This means a second data repository with its own pins,
+   checks and release. Packs, licences and checks already exist in craft-i18n.
+3. **Convert wordnets (Open English WordNet, Open Multilingual Wordnet) into MyThes here.** This
+   publishes derived files, which ADR 0004 doesn't allow, and adds a build step to the data
+   repository. It could come back as an amendment if no Embeddable English source is found
+   (§7.1).
+4. **Upstream files only, without §3.4.** Simpler, but Hindi, Gujarati and every other language
+   with no open thesaurus would get none.
+
+## 7. Open
+
+1. **English out of the box.** wordcraft#5278 asks for an English thesaurus without a download.
+   That needs an Embeddable English source. `en/th_en_US_v2.dat`'s licence is to be audited.
+   Open English WordNet (CC BY 4.0) is Embeddable, but it is not published as MyThes (§6.3).
+2. **Antonyms and related words.** MyThes has no antonym field beyond what upstream writes into
+   meaning lines. Whether to extend the format for files written here is left open.
+3. **Size.** The largest file (de, 31.7 MB) makes a large pack. Whether a locale's thesaurus
+   should be a separate download from its spelling pack is to be decided with craft-libs#223.
+4. **Web build.** As with spelling, the web build is English-only until the font store works
+   there.
+
+## 8. References
+
+- RFC-0011, RFC-0093; craft-i18n ADR 0002, 0004, 0005, `docs/language-data-format.md`,
+  `GLOSSARY.md`; craft-i18n#513
+- wordcraft#5278, #3583, #993; deckcraft#549
+- LibreOffice/dictionaries at `4f1df64b2e8e14751aa7c2205d170ca016071315`
