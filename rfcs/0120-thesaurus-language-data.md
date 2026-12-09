@@ -1,4 +1,4 @@
-# RFC-NNNN: Thesaurus data is Language data
+# RFC-0120: Thesaurus data is Language data
 
 Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 
@@ -39,7 +39,7 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 2. The craft-i18n PR that implements this updates its `GLOSSARY.md` (Language data; a new
    **Thesaurus** entry) and adds an amendment to ADR 0005, as ADR 0002 has.
 3. Grammar, autocorrect and the shared User word store stay outside, as in RFC-0011.
-4. This RFC updates RFC-0011, so its PR adds `Updated by: RFC-NNNN` to RFC-0011.
+4. This RFC updates RFC-0011, so its PR adds `Updated by: RFC-0120` to RFC-0011.
 
 ### 3.2 Format
 

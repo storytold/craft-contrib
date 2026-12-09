@@ -1,6 +1,6 @@
 # RFC-0011: Language data comes from craft-i18n
 
-Updated by: [RFC-0093](0093-hyphenation-through-craft-proof.md), [RFC-NNNN](NNNN-thesaurus-language-data.md)
+Updated by: [RFC-0093](0093-hyphenation-through-craft-proof.md), [RFC-0120](0120-thesaurus-language-data.md)
 
 Spelling and hyphenation work for English and little else, and each app
 does it differently. WordCraft and DesignCraft embed Moby, PhotoCraft
