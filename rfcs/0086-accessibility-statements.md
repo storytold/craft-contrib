@@ -73,9 +73,13 @@ visual design, and solve actual user needs rather than naive rule readings.
    repositories:
    `anicraft`, `artcraft`, `cadcraft`, `craft-anything`, `craft-launcher`, `deckcraft`,
    `designcraft`, `effectcraft`, `figcraft`, `filmcraft`, `gridcraft`,
-   `lightcraft`, `materialcraft`, `pdfcraft`, `photocraft`, `soundcraft`,
+   `lightcraft`, `materialcraft`, `pdfcraft`, `photocraft`, `soundcraft`, `stencilcraft`,
    `texturecraft`, `vectorcraft`, and `wordcraft`. New Craft applications added
-   to the suite include `ACCESSIBILITY.md` when created. The shared desktop description applies to egui interfaces; apps with a different UI stack document the distinction in their local section. Web accessibility is a known limitation unless a verified app-specific adapter is documented.
+   to the suite include `ACCESSIBILITY.md` when created. The shared desktop description applies to egui interfaces; apps with a
+   different UI stack document the distinction in their local section. Web
+   accessibility is a known limitation unless a verified app-specific adapter
+   is documented. Retired apps and independently maintained community listings
+   are outside this rollout.
 4. **Repository file layout and integrity stamp.** Once this RFC merges, each
    application repository's root `ACCESSIBILITY.md` carries the normalized
    contents of `standards/app-accessibility.md` between HTML comment markers:
@@ -115,6 +119,7 @@ visual design, and solve actual user needs rather than naive rule readings.
 3. Stamp the rollout pull requests across all 20 application repositories from the
    merged `craft-contrib` `main` commit SHA and mark them ready for review:
    - [storytold/anicraft#602](https://github.com/storytold/anicraft/pull/602)
+   - [storytold/artcraft#3076](https://github.com/storytold/artcraft/pull/3076)
    - [storytold/cadcraft#3430](https://github.com/storytold/cadcraft/pull/3430)
    - [storytold/craft-anything#2377](https://github.com/storytold/craft-anything/pull/2377)
    - [storytold/craft-launcher#1598](https://github.com/storytold/craft-launcher/pull/1598)
@@ -129,6 +134,7 @@ visual design, and solve actual user needs rather than naive rule readings.
    - [storytold/pdfcraft#8184](https://github.com/storytold/pdfcraft/pull/8184)
    - [storytold/photocraft#16614](https://github.com/storytold/photocraft/pull/16614)
    - [storytold/soundcraft#1731](https://github.com/storytold/soundcraft/pull/1731)
+   - [storytold/stencilcraft#251](https://github.com/storytold/stencilcraft/pull/251)
    - [storytold/texturecraft#793](https://github.com/storytold/texturecraft/pull/793)
    - [storytold/vectorcraft#9208](https://github.com/storytold/vectorcraft/pull/9208)
    - [storytold/wordcraft#7710](https://github.com/storytold/wordcraft/pull/7710)
