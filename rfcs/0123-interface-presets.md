@@ -1,4 +1,4 @@
-# RFC-XXXX: Interface presets over the command registry
+# RFC-0123: Interface presets over the command registry
 
 Related: storytold/soundcraft#2162 (shared egui UI layer), storytold/soundcraft#2080 (rebindable shortcuts), storytold/soundcraft#2164 (default keymap review), [RFC-0029](0029-other-companies-names.md) (descriptive names), [RFC-0052](0052-headless-reach.md) (headless reach).
 
