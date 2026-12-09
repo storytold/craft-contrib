@@ -13,7 +13,7 @@ These rules apply to every pull request in the Craft repositories, by a person o
 3. Title and commits SHOULD follow the style of the last commits on `main`.
 4. A pull request that waits for another SHOULD link it in its description.
 5. A pull request that needs newer craft-libs code SHOULD NOT move the craft-libs `rev` itself. A pull request of its own moves every craft-libs crate to the new `rev`, and the feature pull request waits for it.
-6. A file-format parser, codec, protocol or widget that another app could use SHOULD be added or fixed in the craft-libs crate that owns it, not in an app copy (`AGENTS.md` rule 9). The app part (calling the crate, settings, UI) is its own pull request in the app. A reviewer who finds such code in an app pull request SHOULD name the crate it belongs in.
+6. A file-format parser, codec, protocol or widget that another app could use SHOULD be added or fixed in the craft-libs crate that owns it, not in an app copy (`AGENTS.md` rule 9). If no crate owns it yet, its craft-libs pull request SHOULD propose a new one. The app part (calling the crate, settings, UI) is its own pull request in the app. A reviewer who finds such code in an app pull request SHOULD name the crate it belongs in, or say it needs a new one.
 
 ## Description
 
