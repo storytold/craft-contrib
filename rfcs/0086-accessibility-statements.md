@@ -14,7 +14,7 @@ in an **Accessibility** tab on the repository overview and in the **About**
 sidebar. Keeping one canonical source in `craft-contrib`—following the same
 shared-prefix and integrity-stamp model as [RFC-0072](0072-shared-agents-md.md)
 (`standards/app-agents.md`)—gives users a predictable, plain-language home for
-workarounds and barrier reporting without letting 18 copies drift apart, while
+workarounds and barrier reporting without letting application copies drift apart, while
 explicitly guarding against coding agents treating `ACCESSIBILITY.md` as a
 mandate to overbuild or restyle controls.
 
@@ -27,8 +27,7 @@ repository's `AGENTS.md` summarizes them. However, a user who arrives at an
 application repository after hitting a keyboard, screen-reader, magnifier, or
 contrast barrier has no surfaced user-facing statement telling them:
 
-- how the apps expose accessibility (`egui` + `AccessKit` across desktop and
-  web) and what is still early-alpha work in progress;
+- how the apps expose accessibility (`egui` + `AccessKit` on native desktop) and what is still early-alpha work in progress;
 - known suite-wide gaps and practical workarounds (including `<app>-cli`
   headless workflows where available);
 - how to report a barrier without disclosing a disability or recording
@@ -38,7 +37,7 @@ GitHub now highlights `ACCESSIBILITY.md` directly on repository overview pages
 ([GitHub Blog announcement](https://github.blog/open-source/maintainers/accessibility-statements-now-have-a-home-on-github/)).
 Inheriting a single organization-wide file from `storytold/.github` would also
 attach an application accessibility statement to forks, test-corpus
-repositories, fonts, and non-UI crates where it does not fit. Maintaining 18
+repositories, fonts, and non-UI crates where it does not fit. Maintaining
 independent hand-written files would drift as shared `AccessKit` and `craft-libs`
 capabilities improve. A single reference document in `craft-contrib`, copied
 into the application repositories with a small per-app tail, avoids both
@@ -70,13 +69,13 @@ visual design, and solve actual user needs rather than naive rule readings.
    directing agents not to overbuild, restyle shared theme tokens to chase naive
    interpretations of standards, or widen unrelated pull requests.
 3. **Scope.** Every public `storytold` Craft repository that publishes
-   application builds carries a root `ACCESSIBILITY.md`. Today those 18
-   repositories are:
-   `anicraft`, `cadcraft`, `craft-anything`, `craft-launcher`, `deckcraft`,
+   application builds carries a root `ACCESSIBILITY.md`. The initial rollout covers these 20
+   repositories:
+   `anicraft`, `artcraft`, `cadcraft`, `craft-anything`, `craft-launcher`, `deckcraft`,
    `designcraft`, `effectcraft`, `figcraft`, `filmcraft`, `gridcraft`,
    `lightcraft`, `materialcraft`, `pdfcraft`, `photocraft`, `soundcraft`,
    `texturecraft`, `vectorcraft`, and `wordcraft`. New Craft applications added
-   to the suite include `ACCESSIBILITY.md` when created.
+   to the suite include `ACCESSIBILITY.md` when created. The shared desktop description applies to egui interfaces; apps with a different UI stack document the distinction in their local section. Web accessibility is a known limitation unless a verified app-specific adapter is documented.
 4. **Repository file layout and integrity stamp.** Once this RFC merges, each
    application repository's root `ACCESSIBILITY.md` carries the normalized
    contents of `standards/app-accessibility.md` between HTML comment markers:
@@ -108,7 +107,12 @@ visual design, and solve actual user needs rather than naive rule readings.
 ## Rollout
 
 1. Merge `standards/app-accessibility.md` and this RFC in `craft-contrib`.
-2. Stamp the draft pull requests across all 18 application repositories from the
+2. Ensure every rollout repository has both GitHub labels: `accessibility`
+   (description: “Barrier affecting people with disabilities”) and
+   `needs screen reader test` (description: “Awaiting assistive-technology verification”).
+   Create missing labels before merging application statements; preserve existing
+   labels and do not change the non-blocking verification policy in RFC-0014.
+3. Stamp the rollout pull requests across all 20 application repositories from the
    merged `craft-contrib` `main` commit SHA and mark them ready for review:
    - [storytold/anicraft#602](https://github.com/storytold/anicraft/pull/602)
    - [storytold/cadcraft#3430](https://github.com/storytold/cadcraft/pull/3430)
@@ -128,7 +132,7 @@ visual design, and solve actual user needs rather than naive rule readings.
    - [storytold/texturecraft#793](https://github.com/storytold/texturecraft/pull/793)
    - [storytold/vectorcraft#9208](https://github.com/storytold/vectorcraft/pull/9208)
    - [storytold/wordcraft#7710](https://github.com/storytold/wordcraft/pull/7710)
-3. Add `craft-accessibility` block generation and checking in
+4. Add `craft-accessibility` block generation and checking in
    `storytold/craft-common-actions`.
 
 ## Alternatives
@@ -140,7 +144,7 @@ visual design, and solve actual user needs rather than naive rule readings.
   issue links could not appear in the page.
 - **Maintain independent `ACCESSIBILITY.md` files per repository.** Suite-wide
   facts (`AccessKit` platform support, `craft-libs#437` limitations, triage and
-  label practices) would quickly drift across 18 repositories.
+  label practices) would quickly drift across application repositories.
 - **Put only a one-line redirect stub in each repository.** People reading an
   accessibility statement have often just hit a barrier; forcing an extra jump
   to another repository before showing workarounds or how to report the issue
