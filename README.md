@@ -20,8 +20,7 @@ The Craft apps are a suite of independent creative applications for desktop and 
 
 The most important documents:
 
-- [RFC-0000: How we make decisions](rfcs/0000-decision-process.md) — the decision process itself
-- [RFC-0013: Amending an accepted RFC](rfcs/0013-amending-rfcs.md) — how accepted decisions are changed
+- [RFC-0000: How we make decisions](rfcs/0000-decision-process.md) — the decision process itself, including how accepted decisions are changed
 - [App agents](standards/app-agents.md) — the shared rules for agents in every Craft repository ([RFC-0072](rfcs/0072-shared-agents-md.md))
 - [Claims](standards/claims.md) — claiming issues and duplicate pull requests
 - [Pull requests](standards/pull-requests.md) — shape, description and review
@@ -31,15 +30,16 @@ The most important documents:
 - [Accessibility](standards/accessibility.md) — the full accessibility standard
 - [Time](standards/time.md) — dates and the calendar rules
 - [Naming](standards/naming.md) — the rules for other companies' names ([RFC-0029](rfcs/0029-other-companies-names.md))
+- [Processes](standards/processes.md) — starting programs and elevating ([RFC-0102](rfcs/0102-no-script-hosts.md))
 
 Each repository's `AGENTS.md` starts with a copy of [standards/app-agents.md](standards/app-agents.md). Until a repository moves to it, it carries the generated house-rules blocks from [house-rules-core.md](standards/house-rules-core.md), [house-rules-rust.md](standards/house-rules-rust.md) and [house-rules-accessibility.md](standards/house-rules-accessibility.md), which are deleted once every repository has moved.
 
 ## How a decision is made (the short version)
 
-1. Anyone opens a pull request that adds a file like `rfcs/NNNN-short-title.md`. This is called an **RFC** (Request for Comments).
+1. Anyone opens a pull request that adds a file like `rfcs/NNNN-short-title.md`, called an **RFC** (Request for Comments), or that edits an accepted RFC or standard, called an **amendment**.
 2. A maintainer starts a **comment period** by posting its end date on the pull request: usually **3 days**, or **7 days** for big decisions (adding or removing an app, or changing the process itself).
 3. Everyone comments. This is where the real work happens.
-4. After the period, the RFC merges when a maintainer (not the author) approves it and no maintainer's objection is left unresolved.
+4. After the period, the pull request merges when a maintainer (not the author) approves it and no maintainer's objection is left unresolved.
 
 The full text is in [RFC-0000](rfcs/0000-decision-process.md).
 
@@ -57,7 +57,9 @@ See the [open pull requests](https://github.com/storytold/craft-contrib/pulls) f
 
 Questions are comments too. If an RFC is hard to understand, saying so is valuable — it means the text needs work.
 
-**Open an RFC.** If you want to change a rule or decision, add `rfcs/NNNN-short-title.md` in a pull request. Its number is the pull request's number ([RFC-0076](rfcs/0076-rfc-numbers.md)): once the PR is open, rename the file and set `RFC-NNNN` in its heading and the PR title. Describe the problem first and the solution second, and say which apps it affects. An accepted RFC is not edited to change its meaning: add `Updates: RFC-NNNN` or `Obsoletes: RFC-NNNN` below the new RFC's title, as described in [RFC-0013](rfcs/0013-amending-rfcs.md).
+**Open an RFC.** If you want to make a new decision, add `rfcs/NNNN-short-title.md` in a pull request. Its number is the pull request's number: once the PR is open, rename the file and set `RFC-NNNN` in its heading and the PR title. If the author doesn't, the maintainer who merges it does. Describe the problem first and the solution second, say which apps it affects, and number the sections and paragraphs as [RFC-0000](rfcs/0000-decision-process.md) does.
+
+**Amend an RFC or standard.** To change an accepted rule, edit its RFC or standard in place in a pull request, and say in the description what changes and why. It is decided the same way as an RFC ([RFC-0000](rfcs/0000-decision-process.md) §1.2).
 
 **Fix small things.** Typos, broken links and wording clarifications that do not change a rule's meaning can be ordinary pull requests. They still need a maintainer's approval.
 
@@ -66,6 +68,7 @@ Questions are comments too. If an RFC is hard to understand, saying so is valuab
 | Term | Meaning |
 | --- | --- |
 | **RFC** | A proposal discussed on its pull request until a decision is made. |
+| **Amendment** | A pull request that edits an accepted RFC or standard in place. It is decided the same way as an RFC. |
 | **Comment period** | The days when a proposal is open for comments. A maintainer starts it by posting the end date. |
 | **Maintainer** | A member of the `craft-app-team` GitHub team. Maintainers review and merge RFCs. |
 | **Owner** | An admin of the storytold organisation who can decide objections. |

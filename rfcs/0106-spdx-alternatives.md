@@ -4,10 +4,12 @@ Updates: [RFC-0072](0072-shared-agents-md.md)
 
 ## Proposal
 
-A project may use a dependency or asset offered under alternative licences when one complete alternative satisfies its applicable licence policy. At each OR, elect one permitted option. At each AND, meet both terms. Evaluate a WITH exception together with its licence. The full declared expression must be valid SPDX syntax.
+An expression with OR is also allowed when one of its alternatives is allowed, that is, when every identifier in that alternative is on the allowlist. The base rule stays: an expression is allowed when every identifier in it is on the list. Record the declared expression and the alternative used in `ATTRIBUTION.md`.
 
-For each election, record the item, its declared expression and the selected terms in the repository licence records, and retain the notices those terms require. For example, an app using self_cell 1.3 would record its declaration, `Apache-2.0 OR GPL-2.0-only`, and its election, `Apache-2.0`. Under `Apache-2.0 AND GPL-2.0-only`, both terms would have to be permitted.
+For example, an app using self_cell 1.3 records its declaration, `Apache-2.0 OR GPL-2.0-only`, and the alternative used, `Apache-2.0`. An expression joined by AND still needs every term on the list.
+
+The same sentence goes into `standards/licences.md` and, until it is deleted, `standards/house-rules-rust.md`, so the two don't disagree.
 
 ## Motivation
 
-[Issue #83](https://github.com/storytold/craft-contrib/issues/83) identifies different readings of the current every-identifier rule. This proposal makes the choice explicit and auditable. Existing restrictions on individual licences and repository-specific shorter lists continue to apply.
+[Issue #83](https://github.com/storytold/craft-contrib/issues/83) identifies different readings of the current every-identifier rule. cargo-deny reads an OR expression this way, and craft-anything and anicraft already work this way. This proposal writes it down. [RFC-0103](0103-allow-mit-0.md) left the question open.

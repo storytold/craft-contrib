@@ -2,14 +2,15 @@
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 
-These rules apply to every dependency, asset, font and piece of vendored code in the Craft repositories. `AGENTS.md` carries the short form and links here. Adding an identifier needs an RFC, and only when a dependency or asset uses it.
+These rules apply to every dependency, asset, font and piece of vendored code in the Craft repositories. `AGENTS.md` carries the short form and links here. An identifier is added by an amendment ([RFC-0000](../rfcs/0000-decision-process.md) §1.2), and only when a dependency or asset uses it.
 
 ## The allowlist
 
-Dependencies and assets use SPDX identifiers. The full expression MUST be valid SPDX syntax. At each OR, a repository MAY elect one alternative permitted by its applicable licence policy. Every term joined by AND in the elected alternative MUST be permitted, and a WITH exception MUST be evaluated together with its licence. For each election, record the item, its full declared expression and its elected terms in the repository licence records. A licence not on it MUST NOT be used until an RFC adds it.
+Dependencies and assets use SPDX identifiers. A licence expression is allowed when every identifier in it is on this list. An expression with OR is also allowed when one of its alternatives passes that test; record the declared expression and the alternative used in `ATTRIBUTION.md`. A licence not on this list MUST NOT be used until it is added here.
 
 - `ISC`
 - `MIT`
+- `MIT-0`
 - `BSD-2-Clause`
 - `BSD-3-Clause`
 - `Apache-2.0`

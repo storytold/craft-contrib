@@ -256,9 +256,8 @@ requirements pass.
 
 ## Open questions
 
-- *Closed.* The rules stay inline. [RFC-0013](0013-amending-rfcs.md) is accepted:
-  an accepted RFC isn't edited, and a change to these rules is a new RFC that says
-  `Updates: RFC-0018`. A later RFC may move them to a living document.
+- *Closed.* The rules stay inline. Changes to them follow
+  [RFC-0000](0000-decision-process.md) §1.2.
 - Should `string-error` warn rather than fail for an app that still has
   existing hits, so it can be turned on before the cleanup is finished? Fifteen
   of the nineteen CLI crates have hits. Where the setting lives is open too: an

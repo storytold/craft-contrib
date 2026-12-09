@@ -11,10 +11,11 @@ These apply to native Craft apps and to shared Rust libraries. Select them by re
 
 ## Licence allowlist
 
-Dependencies and assets use SPDX identifiers. An expression is allowed when every identifier is in this list. A repository may name a shorter list. It may not add an identifier here by editing its own copy of these rules.
+Dependencies and assets use SPDX identifiers. An expression is allowed when every identifier is in this list. An expression with OR is also allowed when one of its alternatives passes that test; record the declared expression and the alternative used in `ATTRIBUTION.md`. A repository may name a shorter list. It may not add an identifier here by editing its own copy of these rules.
 
 - `ISC`
 - `MIT`
+- `MIT-0`
 - `BSD-2-Clause`
 - `BSD-3-Clause`
 - `Apache-2.0`
