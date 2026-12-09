@@ -63,6 +63,14 @@ Questions are comments too. If an RFC is hard to understand, saying so is valuab
 
 **Fix small things.** Typos, broken links and wording clarifications that do not change a rule's meaning can be ordinary pull requests. They still need a maintainer's approval.
 
+## Related projects
+
+Projects outside the Craft suite that follow parts of its rules. They are not Craft apps: they share no code with the suite, and the maintainers take on no work for them.
+
+| Project | What it is |
+| --- | --- |
+| [GuitarCRAFT](https://github.com/walterfr/GuitarCraft) | Guitar tablature and score editor and player for Android and Windows, written in Kotlin with Compose Multiplatform. Opens .gp3–.gp5, .gpx, .gp and MusicXML files. Discussed in [#115](https://github.com/storytold/craft-contrib/pull/115). |
+
 ## Glossary
 
 | Term | Meaning |
