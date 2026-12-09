@@ -14,6 +14,5 @@ so every PR opens with the same short prompts.
 - This PR adds the template, so merging the RFC adopts it.
 - The template is for RFC pull requests in this repository. Pull requests
   in the app repositories follow [pull-requests.md](../standards/pull-requests.md).
-- The template is a living document under [RFC-0013](0013-amending-rfcs.md)
-  point 5: wording fixes are ordinary pull requests; adding, removing or
-  changing a prompt needs an RFC that updates this one.
+- The template is a living document. Changes to it follow
+  [RFC-0000](0000-decision-process.md) §1.2.
