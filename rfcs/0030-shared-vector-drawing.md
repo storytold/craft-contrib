@@ -1,6 +1,6 @@
 # RFC-0030: A shared vector drawing layer
 
-A shared 2D geometry kernel already exists as wdunn001/craft-libs branch `shared-geometry-crates` (commit 799a7d8, "Promote shared geometry crates into craft-libs"), ported from VectorCraft. It has never landed on craft-libs main. No app has cut over to it. This RFC gives that work the suite-level decision it needs, per the admission gates proposed in RFC-0009 (storytold/craft-contrib#10).
+A shared 2D geometry kernel already exists as wdunn001/craft-libs branch `shared-geometry-crates` (commit 799a7d8, "Promote shared geometry crates into craft-libs"), ported from VectorCraft. It has never landed on craft-libs main. No app has cut over to it. This RFC gives that work the suite-level decision it needs, per the admission gates of RFC-0010 (storytold/craft-contrib#10).
 
 ## Summary
 
@@ -26,7 +26,7 @@ One of those commits is a hostile-input limit. storytold/vectorcraft@b12ee928f b
 
 ## Why a shared layer
 
-Every drawing app in the suite needs the same math: an editable bezier path model, booleans, offsetting, hit testing, snapping. Each app growing its own copy reproduces the same algorithms with drift, as the affinity fork already demonstrates. The kernel is pure algorithms and data over kurbo, with no UI, no I/O and no app types. RFC-0009 admits this shape by name: reusable data models, algorithms and contracts. The kernel also satisfies RFC-0009's default threshold with room to spare: three apps consume or reimplement it today.
+Every drawing app in the suite needs the same math: an editable bezier path model, booleans, offsetting, hit testing, snapping. Each app growing its own copy reproduces the same algorithms with drift, as the affinity fork already demonstrates. The kernel is pure algorithms and data over kurbo, with no UI, no I/O and no app types. RFC-0010 admits this shape by name: reusable data models, algorithms and contracts. The kernel also satisfies RFC-0010's default threshold with room to spare: three apps consume or reimplement it today.
 
 ## Architectural boundaries
 
@@ -80,6 +80,6 @@ A shared interactive tool layer, a shared canvas or viewport crate, a shared vec
 
 ## Open questions
 
-How suite apps pin craft-libs revs is unresolved. LaserCraft's release CI already checks a `pins.toml` that the geometry branch does not carry. The pin mechanism therefore needs one documented home before step 4. RFC-0009 is still open; this RFC conforms to its draft gates and does not depend on its merge order. Whether `craft-trace` lands in step 1 or follows separately is left to the landing PR's review. It is the largest crate with the least consumer overlap today. Its re-sync is also the biggest of the four. How much of VectorCraft's current `testkit` comes across with the `geom` feature is for the landing PR to settle with RFC-0035's author, since the rest of that crate is RFC-0035's scope.
+How suite apps pin craft-libs revs is unresolved. LaserCraft's release CI already checks a `pins.toml` that the geometry branch does not carry. The pin mechanism therefore needs one documented home before step 4. RFC-0010 is accepted; this RFC conforms to its gates and does not depend on it. Whether `craft-trace` lands in step 1 or follows separately is left to the landing PR's review. It is the largest crate with the least consumer overlap today. Its re-sync is also the biggest of the four. How much of VectorCraft's current `testkit` comes across with the `geom` feature is for the landing PR to settle with RFC-0035's author, since the rest of that crate is RFC-0035's scope.
 
-Related to wdunn001/craft-libs@799a7d8 (the kernel branch). Context: storytold/craft-contrib#10 (RFC-0009), storytold/craft-contrib#38 (RFC-0022, the shared-layer precedent this follows), storytold/craft-contrib#55 (RFC-0035, the other RFC that names `craft-testkit`).
+Related to wdunn001/craft-libs@799a7d8 (the kernel branch). Context: storytold/craft-contrib#10 (RFC-0010), storytold/craft-contrib#38 (RFC-0022, the shared-layer precedent this follows), storytold/craft-contrib#55 (RFC-0035, the other RFC that names `craft-testkit`).

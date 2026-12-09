@@ -2,7 +2,7 @@
 
 Renumbered twice, apologies for the churn. The draft's 0001 was taken by #2 and #12. The interim 0018 collided with #30. 0024 is free.
 
-A note on RFC-0009 (storytold/craft-contrib#10). That RFC is not accepted yet. This RFC does not depend on it. The draft asked for RFC-0009's exception. This revision states the criterion inline. This RFC therefore stands on its own whatever happens to #10.
+A note on RFC-0010 (storytold/craft-contrib#10), which is now accepted. This RFC does not depend on it. The draft asked for RFC-0010's exception. This revision states the criterion inline, so this RFC stands on its own.
 
 ## Summary
 
