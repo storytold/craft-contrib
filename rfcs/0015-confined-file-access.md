@@ -1,7 +1,8 @@
 # RFC-0015: Confined file access for agents
 
-Related: RFC-0009 (shared infrastructure, "security boundaries") and RFC-0004 (duplicate PRs), both still
-proposals; RFC-0018 (command-line conventions), accepted; storytold/effectcraft#2131 (audit F-11).
+Related: RFC-0010 (shared infrastructure, "security boundaries"), RFC-0003 (claiming issues) and
+standards/claims.md (duplicate pull requests), all accepted; RFC-0018 (command-line conventions), accepted;
+storytold/effectcraft#2131 (audit F-11).
 
 ## Summary
 
@@ -139,10 +140,8 @@ available while file access is confined".
 
 ### 4. One shared crate
 
-Under RFC-0009's "security boundaries" exception, `craft-libs` gets a
-`confine` crate. RFC-0009 is still a proposal. If that exception changes,
-the crate still belongs in `craft-libs`, and the maintainers name the rule
-that lets shared security code land. The crate has:
+Under RFC-0010's "security boundaries" exception, `craft-libs` gets a
+`confine` crate. The crate has:
 
 - `Confinement { read, write }`, built from the parsed flags. Building it
   for an agent entry point fails if either root is unset.
@@ -254,10 +253,9 @@ this is not optional for an app that says it does.
    the shared tests before and after the move, so behaviour only changes where
    an app had a gap.
 3. For CADCraft, FilmCraft, GridCraft and LightCraft, the open PRs adopt the
-   crate instead of their own checks. As RFC-0004 proposes, one PR per app goes
-   ahead and the others are closed in its favour. RFC-0004 is still a
-   proposal (#5). If it changes, this step is still one shared crate, and the
-   maintainers choose which pull request proceeds.
+   crate instead of their own checks. As standards/claims.md (RFC-0003) says for
+   duplicate pull requests, one PR per app goes ahead and the others are
+   closed in its favour. The maintainers choose which pull request proceeds.
 4. An app's README says "follows RFC-0015" once it passes.
 
 ## Alternatives

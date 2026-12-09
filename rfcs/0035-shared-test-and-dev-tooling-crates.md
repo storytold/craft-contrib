@@ -481,7 +481,7 @@ craft-common-actions keeps runner setup, caching, nextest installation, the lock
   the apps. `craft-xtask` takes `serde_json` and, through `fetch`, `sha2`, which the apps' `xtask`
   manifests already name. The allowlist is the one RFC-0027 (storytold/craft-contrib#41) sets.
 - **Admission.** Each module's README row names at least two Craft applications that consume it, as
-  craft-libs `AGENTS.md:61` requires and as open RFC-0009 (storytold/craft-contrib#10) proposes. Each
+  craft-libs `AGENTS.md:61` requires and as RFC-0010 (storytold/craft-contrib#10) sets. Each
   crate's README has an Origin table (source repository, path and SHA of each module's code) and a
   Migration table (each consumer and the state of its switch), and names a responsible maintainer or
   team, agreed in the review of its first craft-libs pull request.
