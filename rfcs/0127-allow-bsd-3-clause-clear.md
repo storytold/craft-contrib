@@ -105,7 +105,8 @@ recorded in the pull request. This RFC states what the texts say; it does not st
 2. libaom, dav1d or any other AOM-licensed library. Each needs its own RFC, even under the same licence.
 3. The build policy for C libraries (vendored source, built per target in CI, never a prebuilt library
    downloaded at build time) and the `unsafe` exception for the SVT crates: those are decided by the
-   RFC-0031 amendment that lets the video helper host software encoders, and in craft-libs' `AGENTS.md`.
+   RFC-0031 amendment that lets the video helper host software encoders
+   ([storytold/craft-contrib#128](https://github.com/storytold/craft-contrib/pull/128)), and in craft-libs' `AGENTS.md`.
 
 ## 8. Alternatives
 
