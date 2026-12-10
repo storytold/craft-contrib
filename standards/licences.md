@@ -41,7 +41,7 @@ A repository MAY enforce a shorter list in its configuration (`deny.toml`); its 
 
 An identifier in this list MAY be used only where its entry says. It MUST NOT be used anywhere else until an RFC widens its scope.
 
-- `BSD-3-Clause-Clear` ([RFC-NNNN](../rfcs/NNNN-allow-bsd-3-clause-clear.md)): SVT-AV1 vendored in storytold/craft-libs, the crates that build and wrap it, and the programs and apps that link it (the video helper, FilmCraft's `filmcraft-platform`). Its patent licence is recorded as `LicenseRef-AOM-Patent-License-1.0`, which is a notice, not an allowed licence. It travels with the code and appears in `ATTRIBUTION.md`, `NOTICE` and the shipped legal notices as RFC-NNNN §4 says.
+- `BSD-3-Clause-Clear` ([RFC-0127](../rfcs/0127-allow-bsd-3-clause-clear.md)): SVT-AV1 vendored in storytold/craft-libs, the crates that build and wrap it, and the programs and apps that link it (the video helper, FilmCraft's `filmcraft-platform`). Its patent licence is recorded as `LicenseRef-AOM-Patent-License-1.0`, which is a notice, not an allowed licence. It travels with the code and appears in `ATTRIBUTION.md`, `NOTICE` and the shipped legal notices as RFC-0127 §4 says.
 
 ## MPL-2.0
 

@@ -1,4 +1,4 @@
-# RFC-NNNN: Allow `BSD-3-Clause-Clear` for SVT-AV1, and record the AOM patent licence
+# RFC-0127: Allow `BSD-3-Clause-Clear` for SVT-AV1, and record the AOM patent licence
 
 The maintainers decided on 2026-12-10 to use SVT-AV1, the Alliance for Open Media's AV1 encoder, for
 fast AV1 exports: in the video helper (EffectCraft, [RFC-0031](0031-hardware-video-helper.md)) and
