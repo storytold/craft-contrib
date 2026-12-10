@@ -14,6 +14,12 @@ stops with a clear error and never replaces an existing file (D5). Decoding fall
 the decoder's state (D6). Each GPU vendor's API and the choice between two GPUs are named (D7).
 The plan has pass/fail gates, and the open questions are split into decided and still open.
 
+**Amendment: software encoders (2026-12-10).** The helper may also run software encoders written in
+C, starting with SVT-AV1, for the same reason: they are native code the app must not load (A1-A7 in
+[Software encoders in the helper](#software-encoders-in-the-helper)). Open questions 1 and 2 are
+answered, the app/helper compatibility policy D2 asked for is written down, and the packaging is
+settled. Hardware Encoding stays off by default, and the helper stays optional.
+
 ## In short
 
 - Video exports are slow because all video decoding and encoding runs on the CPU. The GPU's
@@ -81,6 +87,7 @@ prove the helper will be as fast. Phase 1 measures that (see Plan).
   - The app still uses the GPU for compositing, so a GPU reset or a system-wide driver failure
     can still affect it.
   - A separate process is not a security sandbox.
+  - The helper also runs software encoders built from native code (A1).
 - **D2 The user decides when it runs, and only the right program runs.**
   - Nothing starts the helper unless the user asks, the same consent effect helpers need today.
     Opening a project that has Hardware Encoding set to Auto does not start it. Agents confined to
@@ -137,6 +144,97 @@ prove the helper will be as fast. Phase 1 measures that (see Plan).
   investigating [storytold/filmcraft#4083]).
 - **D9 Encoding first.** Exports spend the most CPU on encoding, and it is the simplest to
   connect: frames go one way and there is no seeking.
+
+## Software encoders in the helper
+
+### Why
+
+- AV1 exports in EffectCraft use craft-video's own AV1 encoder. SVT-AV1 encodes 1080p footage at about
+  118 frames per second on the test Mac, where an EffectCraft AV1 export runs at about 3.4 (both
+  measured; the export figure includes rendering, so the end-to-end gain is still to be measured). At
+  equal quality it uses about 9 % fewer bits, and 4-17 % fewer on motion graphics and screen content
+  with its screen-content mode (measured).
+- SVT-AV1 is C and assembly. EffectCraft keeps `unsafe_code = "forbid"` and does not load native
+  libraries in process, as D1 says for drivers. A crash in an encoder is as uncatchable as a crash in a
+  driver.
+- The helper already has most of what is needed: consent before it starts, discovery only in the
+  install folder, a version check, per-frame timeouts, cancellation and a crash limit
+  ([storytold/effectcraft#4189]). The staging file, so a failed export never replaces a finished one,
+  is in review in [storytold/effectcraft#4240].
+- The maintainers approved SVT-AV1 on 2026-12-10, together with [RFC-0127](0127-allow-bsd-3-clause-clear.md),
+  which adds `BSD-3-Clause-Clear` for it.
+
+### Decision
+
+- **A1 Software encoders in the helper.** D1 is widened: the helper makes all hardware video calls
+  **and** runs software encoders built from native code. The first is SVT-AV1 (pinned version, built
+  from vendored source). Adding another software encoder needs its licence on the allowlist and a note
+  in the protocol document; it needs no new RFC unless it changes these rules. Encoders written in Rust
+  without `unsafe` keep running in the app.
+- **A2 Same consent, same defaults.** A software engine in the helper follows D2: nothing starts the
+  helper unless the user turned the option on. The new option (for example "AV1: fast encoder") is
+  **off by default**. Making any helper engine the default needs its own decision. Exports whose bytes
+  are pinned by tests always use the built-in encoders.
+- **A3 One process per software job.** Each export that uses a software engine gets its own helper
+  process, which exits when the job ends. A crash or out-of-memory in the encoder ends that export only
+  (D5: clear error, existing file untouched), and the operating system frees every thread and buffer the
+  encoder made. Hardware jobs may keep sharing one process.
+- **A4 Crash limit per engine.** The 3-crash limit of D5 counts per engine. Three crashes of a software
+  engine turn that engine off until the user retries in Settings; hardware engines stay available, and
+  the other way round.
+- **A5 A CPU budget.** Software encoders use many cores (SVT-AV1 about 7.5-8 at its default speed,
+  measured). The app gives each job a thread budget, and the helper must not use more worker threads
+  than that budget, so rendering and the user interface keep their share. The helper runs at lowered
+  priority. The output must not depend on the budget (true for SVT-AV1: measured byte-identical at 1 and
+  10 threads; tested again in CI).
+- **A6 Capabilities say what is software.** `hello` lists software engines separately from devices,
+  with their version, codecs, bit depths and options, and says that they run one process per job. The
+  render log names the engine and its version.
+- **A7 Licences travel with the helper.** The helper's package and the app's legal notices include the
+  licences of every encoder in it (for SVT-AV1: the BSD-3-Clause-Clear text and the AOM Patent License
+  1.0, as [RFC-0127](0127-allow-bsd-3-clause-clear.md) says).
+
+### Packaging
+
+On macOS a file added to a signed app bundle after signing breaks the bundle's signature. A helper that
+lives in the app's install folder (D2) therefore ships **inside** the bundle, signed before the app is
+signed, rather than as a separate download added later. "Optional" means it is off by default and
+starts only with consent (A2), not that it is installed separately. On Windows and Linux it ships in the
+`helpers` folder next to the app. Shipping it as a separate download on any platform needs its own
+decision.
+
+### What does not change
+
+- Hardware Encoding is **off by default**, and nothing starts the helper without the user's consent.
+- The helper is optional: without it, every export works as today, with the built-in encoders; the web
+  build has no helper.
+- EffectCraft keeps `unsafe_code = "forbid"` and loads no native encoder or driver in process.
+- FilmCraft's in-process `filmcraft-platform` is unaffected. Whether FilmCraft runs SVT-AV1 in process
+  (behind a cargo feature) or through this helper is FilmCraft's maintainers' choice.
+- A failed export still fails cleanly (D5): no silent switch of encoder mid-export, no mixed output, the
+  existing file stays.
+- The frame format (D3) gains 10-bit when the protocol adds it; nothing here changes the 8-bit format.
+
+### Costs and trade-offs
+
+- **A C build in CI.** cmake on every platform, nasm on x86_64, cached per version and target. App
+  builds don't need it: the helper is built in craft-libs and FilmCraft's feature is off by default.
+- **A process start per software export,** plus the per-frame copy this RFC already accepts. Both are
+  small next to an AV1 encode, but they are measured before any default changes.
+- **More memory per job.** An SVT-AV1 job at 4K uses more memory than the built-in encoder; it is
+  measured as peak footprint before release, and the budget caps parallel jobs.
+- **Output differs by CPU architecture** (Arm and x86 builds of SVT-AV1 produce different bytes, as for
+  any SIMD encoder). Tests pin bytes per architecture; exports that must be byte-identical use the
+  built-in encoders.
+
+### Other options considered
+
+| Option | Why not |
+| --- | --- |
+| SVT-AV1 in the EffectCraft process | Declined for the same reason as [storytold/effectcraft#819]: a crash can't be caught and the user loses work |
+| One long-lived helper for software jobs too | A crash or leak in one job would end or slow every later job in that process; per-job processes cost one start each |
+| A Rust wrapper crate that downloads a prebuilt SVT-AV1 | Violates the build policy (no prebuilt download at build time) and pins another party's binary |
+| The user installs `SvtAv1EncApp` | No control over options, threads or look-ahead, and an install step on users |
 
 ## Plan
 
@@ -217,20 +315,40 @@ prove the helper will be as fast. Phase 1 measures that (see Plan).
 - Hardware Encoding **Off by default**.
 - In phase 1 a failed hardware export ends with a clear error (D5).
 - The helper is a **separately versioned, optional** program with an app/helper compatibility
-  check (D2), not part of the default install at first.
+  check (D2). (Amended 2026-12-10: it ships inside the app, off by default; see
+  [Packaging](#packaging) and [App and helper compatibility](#app-and-helper-compatibility).)
 - It reuses FilmCraft's backend; it does not fork it.
 - The helper is **not distributed until an owner is named** to build, sign and release it, and the
   app/helper compatibility policy (D2) is written down.
 
-## Still open
+## Open questions
 
-1. Who builds, signs and releases the helper? Until someone is named, the helper is not
-   distributed.
-2. Where does its code live (FilmCraft, craft-libs or its own repository)? To be decided with
-   FilmCraft's maintainers.
-3. What fixed rule should Auto use to pick between two GPUs (D7)?
-4. How does this work together with [storytold/effectcraft#1840]? Its author is to be contacted
-   before any settings or CLI work is duplicated.
+1. **Who builds, signs and releases the helper?** The author of the software-encoder amendment has
+   offered to own it; **to be confirmed** in that amendment's review. Until an owner is confirmed, the
+   helper is not distributed. The owner runs the release per platform: build, sign (Developer ID with
+   hardened runtime on macOS, the suite's Windows signing profile), notarize on macOS, and publish with
+   the app.
+2. **Where does its code live?** In craft-libs: the protocol types, client and server loop in a shared
+   crate, the native encoder crates (`craft-svt-av1-sys`, `craft-svt-av1`, and later the hardware crate)
+   as allow-`unsafe` craft-libs crates, and a thin helper program. Native build steps (cmake, nasm) run in
+   a reusable craft-common-actions workflow. FilmCraft and other apps can use the same helper.
+3. Still open: what fixed rule should Auto use to pick between two GPUs (D7)?
+4. Still open: how does this work together with [storytold/effectcraft#1840]? Its author is to be
+   contacted before any settings or CLI work is duplicated.
+
+## App and helper compatibility
+
+The policy D2 asked to write down:
+
+1. The protocol has a version. The helper reports the protocol version, its own version, the oldest app
+   version it supports (`app_min`), and its engines with their versions.
+2. An app uses a helper only if it speaks that protocol version and is not older than `app_min`;
+   otherwise it doesn't start any job and says which helper version to install.
+3. Within a protocol version, new fields are optional and unknown fields are ignored, so an older helper
+   never receives a field it must act on unless it advertised the capability (for example per-frame
+   key requests).
+4. A release of the app is tested against the helper version it ships with. A helper shipped with an
+   app is that app's helper and is not shared between installed apps.
 
 [effectcraft-adr]: https://github.com/storytold/effectcraft/blob/main/docs/adr/0001-external-effect-helpers.md
 [filmcraft-adr]: https://github.com/storytold/filmcraft/blob/main/docs/adr/0001-platform-ffi.md
@@ -240,6 +358,8 @@ prove the helper will be as fast. Phase 1 measures that (see Plan).
 [storytold/effectcraft#819]: https://github.com/storytold/effectcraft/pull/819
 [storytold/effectcraft#1840]: https://github.com/storytold/effectcraft/pull/1840
 [storytold/effectcraft#2240]: https://github.com/storytold/effectcraft/issues/2240
+[storytold/effectcraft#4189]: https://github.com/storytold/effectcraft/pull/4189
+[storytold/effectcraft#4240]: https://github.com/storytold/effectcraft/pull/4240
 [storytold/effectcraft#3426]: https://github.com/storytold/effectcraft/issues/3426
 [storytold/effectcraft#3624]: https://github.com/storytold/effectcraft/issues/3624
 [storytold/effectcraft#3648]: https://github.com/storytold/effectcraft/pull/3648
