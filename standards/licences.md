@@ -37,6 +37,12 @@ Language data in storytold/craft-i18n under `LicenseRef-SCOWL`, `LicenseRef-BSD-
 
 A repository MAY enforce a shorter list in its configuration (`deny.toml`); its `## This repository` section states that. A repository SHOULD NOT add an identifier.
 
+## Scoped identifiers
+
+An identifier in this list MAY be used only where its entry says. It MUST NOT be used anywhere else until an RFC widens its scope.
+
+- `BSD-3-Clause-Clear` ([RFC-0127](../rfcs/0127-allow-bsd-3-clause-clear.md)): SVT-AV1 vendored in storytold/craft-libs, the crates that build and wrap it, and the programs and apps that link it (the video helper, FilmCraft's `filmcraft-platform`). Its patent licence is recorded as `LicenseRef-AOM-Patent-License-1.0`, which is a notice, not an allowed licence. It travels with the code and appears in `ATTRIBUTION.md`, `NOTICE` and the shipped legal notices as RFC-0127 §4 says.
+
 ## MPL-2.0
 
 `MPL-2.0` is allowed for third-party dependencies used unmodified. `MPL-2.0+` counts as `MPL-2.0`. Its copyleft applies file by file:
