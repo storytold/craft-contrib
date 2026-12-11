@@ -1,0 +1,22 @@
+# RFC-0119: Stable build and promotion
+
+## 1. Why a draft is not enough
+
+1. The shared [release workflow](https://github.com/storytold/craft-common-actions/blob/5a2488a00469f7a48851b1eaf2ada30668d4ca14/.github/workflows/release.yml#L897-L964) has pushed public Flatpak tags before the GitHub draft was published. The [draft upload](https://github.com/storytold/craft-common-actions/blob/5a2488a00469f7a48851b1eaf2ada30668d4ca14/actions/draft-release/action.yml#L99-L114) could overwrite an existing file. Users should get the same files the release reviewers tested.
+
+## 2. Build once and seal the candidate
+
+1. A release manager picks a commit on a protected source ref. Each app records the ruleset and who can select the ref before adopting this process. Refs used by signing can't be silently moved, and signing runs only reviewed workflow code. The build can sign and write to staging, but can't publish to production. Promotion can publish but has no signing keys.
+2. Finish all signing, including macOS notarization and stapling where applicable, before sealing the candidate. Record the source commit, workflow run ID and attempt, final files and SHA-256 digests, OCI manifest digests, and detached signatures. Keep the files and manifest unchanged. If any approved file or the manifest changes, or the candidate expires before promotion, make a new candidate and collect fresh evidence and approvals.
+3. Store production candidates where the release team and designated testers can download them, but the public cannot. For the private pilot, keep Actions artifacts in access-controlled staging for 30 days. Keep the approved manifest, its digest, sign-offs, test links, and promotion record with the release even after temporary files expire. Don't overwrite an upload under the same candidate identity.
+
+## 3. Review and promote those exact files
+
+1. Every new Stable candidate must have a passing Sonar quality gate on the exact commit it was built from. This includes routine hotfixes and emergency releases. A failed, missing, cancelled, or unavailable result blocks publication. For an ordinary stable release or routine hotfix, verify both [#117](https://github.com/storytold/craft-contrib/pull/117) sign-offs against the same manifest digest and verify the required final-package checks. A hotfix records the manifest it promoted. The protected publishing job checks that evidence itself; a GitHub Environment approval alone isn't two sign-offs.
+2. A [#117 emergency release](https://github.com/storytold/craft-contrib/pull/117) can use its documented exception for tests that cannot wait, but still requires the two emergency approvals, signing, a sealed manifest, and promotion of the same bytes. Nightlies are handled separately in [#118](https://github.com/storytold/craft-contrib/pull/118).
+3. The release manager or a named authorized publisher runs promotion. Publish and verify the versioned downloads first, including GitHub assets and OCI version tags. Prepare the website catalog next only if that doesn't change what users see as Stable. Move Stable aliases and discovery or update pointers last, including GitHub Latest where applicable. Read back the bytes or OCI manifest digest from each destination. Don't rebuild, repackage, re-sign, or overwrite a different release.
+4. If a channel fails, report which destinations moved and which didn't. Keep unadvanced Stable pointers on the previous build. The release manager owns the decision to retry the same manifest, restore pointers to the last verified build where possible, or pull a broken release. A retry skips destinations already serving the right digest and stops on an unexpected digest. Don't swap in another build under the same version. If a bad release is already live, pause further rollout. Where the channel supports it, point new installs back to the last verified release and check that the change survives a catalog refresh. Document recovery separately for people who already updated, including any data the older version can't open.
+
+## 4. Pilot
+
+1. Start with AniCraft's [Flatpak staging support](https://github.com/storytold/craft-common-actions/pull/480) on a private shadow remote. Verify both architecture digests against the signed manifest, install and launch on clean clients, reject mismatched content, and test a promotion interrupted between destinations. Keep production tags and feeds unchanged. Keep app-by-app caller opt-in and any shared removal of draft overwrites separate from adopting this RFC.
