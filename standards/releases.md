@@ -10,16 +10,17 @@ Aim for a response within one business day: accept the handoff as release manage
 
 ### Test the candidate
 
-- Together, the app lead and release manager must test the candidate on **macOS, Linux, and Windows**. For this OS requirement, one supported architecture per OS is enough, and a virtual machine counts. The app’s release matrix still applies to any additional checks.
+- Together, the app lead and release manager must test the candidate on **macOS, Linux, and Windows**. For this OS requirement, one supported architecture per OS is enough. VMs and remote desktops count if they use the same candidate and meet the same test requirements. The app’s release matrix still applies to any additional checks.
 - The release matrix lists each supported OS and distribution path and specifies what evidence each requires: hands-on testing, final-package smoke checks, and downstream delivery verification, as applicable.
 - The release manager must perform their own hands-on testing.
 - Both must record the OS, build, workflows tested, and results.
-- **Minimum workflows:** Launch, open/create, edit, save/reopen, export (where relevant), and any changed high-risk paths.
+- **Minimum workflows:** Launch, open/create, edit, save/reopen, export (where relevant), and any changed high-risk paths. You don’t have to test every feature. Required OS coverage and both sign-offs still apply.
 - Skipped tests or documented limitations do **not** count as coverage.
 
 ### Check the final packages
 
 - Install or unpack and launch the **actual final packages** on hosted runners for **macOS, Linux, and Windows**. A VM and one supported architecture per OS are sufficient for this OS requirement. Use the release matrix to identify which package to smoke-test on each OS.
+- If Launcher offers a stable FreeBSD build, install the actual final FreeBSD package on one supported architecture and confirm the app opens and responds. A VM counts. Record the result before publishing.
 - Verify build identity, version, signatures/checksums, and the expected artifact list, then link the run results on the release PR.
 - Use the shared required smoke job once available. During rollout, a manually triggered hosted run is acceptable if it checks the same artifacts and criteria.
 - Representative packages are acceptable only if the release matrix specifies separate checks for the other supported distribution paths and those checks pass.
@@ -65,6 +66,7 @@ Record the evidence on the release PR or a linked checklist while the shared wor
 - [ ] Once required PR checks and normal PR review pass, coordinate the merge through the normal repository rules using a path that keeps stable distribution off.
 - [ ] Stage the final artifacts from the pinned source with stable distribution turned off.
 - [ ] Link hosted smoke runs on macOS, Linux, and Windows using the actual final packages. Confirm the other required pre-publication checks in the matrix passed, and record the source, workflow run, package versions, signing status, expected outputs, and hashes in the manifest.
+- [ ] If Launcher offers a stable FreeBSD build, record a successful install and launch of the final FreeBSD package before publication.
 - [ ] Record the lead’s readiness sign-off and your explicit release approval against the same staged manifest. Ordinary code review approval does not authorise publication.
 - [ ] If you lack publish permissions, name the authorised person who will publish.
 

@@ -19,8 +19,11 @@ App leads should check readiness roughly weekly. If an app has no lead, Skylar o
 1. **Two human sign-offs** on the same staged candidate, before any stable channel goes live.
 2. **Hands-on testing** on macOS, Linux, and Windows. The app lead and release manager cover those three systems together, and the release manager does their own testing. A skipped test is not coverage.
 3. **Hosted smoke tests** on the actual final packages for macOS, Linux, and Windows. The app’s release matrix defines any additional checks for supported distribution paths.
+4. **FreeBSD launch check for builds offered through Launcher.** If Launcher offers a stable FreeBSD build, install the actual final FreeBSD package and confirm the app opens and responds before publishing. Record the result. A full FreeBSD feature pass is not required.
 
-For the required OS coverage, one supported architecture per OS is enough. Virtual machines count; physical machines are not required. The same candidate, workflows, and final-package requirements apply in a VM.
+Test the core workflows and what changed. You don’t have to test every feature. That doesn’t make required OS coverage or either sign-off optional.
+
+For the required OS coverage, one supported architecture per OS is enough. VMs and remote desktops count if they use the same candidate and meet the same test requirements. Physical machines are not required.
 
 Stage the release away from stable users, then publish the exact tested artifacts without rebuilding. Recheck any material changes and renew both sign-offs. The release manager verifies what actually went live across all applicable channels.
 
