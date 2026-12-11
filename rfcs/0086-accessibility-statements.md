@@ -46,9 +46,10 @@ problems.
 At the same time, coding agents routinely read root markdown files when working
 in a repository. Sweeping normative slogans or simplified WCAG checklists in a
 root `ACCESSIBILITY.md` cause models to overbuild—for example, restyling a flat
-button's resting background to hit a 3:1 contrast ratio when its label and focus
-ring already satisfy the user need, or bolting bespoke accessibility scaffolding
-onto unrelated pull requests. `standards/app-accessibility.md` therefore uses
+button's decorative background when its resting state is already identifiable,
+or bolting bespoke accessibility scaffolding onto unrelated pull requests.
+The [non-text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+still applies to cues that identify a control or its state. `standards/app-accessibility.md` therefore uses
 calm, descriptive user-facing language, omits duplicate engineering checklists,
 and carries an explicit guardrail instructing coding agents to defer to
 `AGENTS.md` and `standards/accessibility.md`, preserve shared theme tokens and
