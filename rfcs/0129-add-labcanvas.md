@@ -32,11 +32,13 @@ cross-platform build workflow builds it on Windows, macOS and Linux.
 
 ## 2. Assets and licences
 
-2.1. Icons: 147 from Bioicons (`CC0-1.0`), 36 from the Reactome Icon Library
-(`CC-BY-4.0`) and 58 from the DBCLS Togo Picture Gallery (`CC-BY-4.0`). All
-three identifiers are on `standards/licences.md`. Every icon has a row in
-`ATTRIBUTION.md`, and the CC BY notices are in `NOTICE` and in the app's Image
-credits dialog.
+2.1. Icons: 148 from Bioicons (147 `CC0-1.0`, 1 `CC-BY-4.0`), 36 from the
+Reactome Icon Library (`CC-BY-4.0`) and 57 from the DBCLS Togo Picture Gallery
+(`CC-BY-4.0`). All three identifiers are on `standards/licences.md`. Every icon
+has a row in `ATTRIBUTION.md`, pinned to the upstream revision it was checked
+against (a git commit for Bioicons and Reactome; the archive date and SHA-256
+for the Togo archive, which has no revisions). The CC BY notices are in
+`NOTICE` and in the app's Image credits dialog.
 
 2.2. Font: Inter (`OFL-1.1`) is embedded today. Inter is already in
 storytold/craft-fonts (`fonts/inter/`); LabCanvas will read it through
@@ -66,9 +68,6 @@ sachinmitwpu/labcanvas, keeping its authorship.
 - put user-facing text through the translation system, English only;
 - accessibility: keyboard reach, accessible names and roles, contrast checks;
 - switch workflows to storytold/craft-common-actions;
-- pin the upstream revision of each icon source in `ATTRIBUTION.md`, and fix
-  the catalogue script, which records a Bioicons category as the author for 97
-  of its 147 entries;
 - relicense as `MIT OR Apache-2.0` to match the other apps, if maintainers want
   that.
 
