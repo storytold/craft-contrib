@@ -1,4 +1,4 @@
-# RFC-NNNN: Add LabCanvas, a life-science figure editor, to the Craft apps
+# RFC-0129: Add LabCanvas, a life-science figure editor, to the Craft apps
 
 Researchers, students and teachers draw the same kinds of figures again and
 again: cells, organs, molecules and lab equipment, joined by arrows and
