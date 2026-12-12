@@ -1,4 +1,4 @@
-# RFC-0133: Pilot an Active Development channel
+# RFC-0134: Pilot an Active Development channel
 
 ## 1. Decision and audience
 
