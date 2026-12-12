@@ -1,4 +1,4 @@
-# RFC-NNNN: crafthub, a workspace for contributors, and craft-skills, the shared agent skills
+# RFC-0130: crafthub, a workspace for contributors, and craft-skills, the shared agent skills
 
 Related: storytold/crafthub, storytold/craft-skills, RFC-0072 (shared `AGENTS.md`), RFC-0110 (repository instructions), RFC-0010 (ownership), storytold/craft-contrib#19.
 
