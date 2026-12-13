@@ -26,7 +26,7 @@ Related: storytold/crafthub, storytold/craft-skills, RFC-0072 (shared `AGENTS.md
    - `sync` copies the issues and pull requests of the cloned repositories into a local SQLite database with full-text search (`.cache/items.db`, ignored by git). It stores number, kind, state, title, body, labels, author, and the issues a pull request closes. After the first run it fetches only what changed since the last one.
    - `search` serves the searches of `AGENTS.md` rule 5 and `claims.md` "Before you start" points 1–2 from the index, which avoids repeated API calls (rule 7).
    - Claims are always checked live (the issue's comments, and open pull requests that name `#N`), never from the index, because a claim's status changes within 24 hours (`claims.md` "Live claims").
-5. **Language.** The commands are Node scripts (Node 24, the same as AutoCraft) with no npm dependencies, using the built-in `node:sqlite`. crafthub is not an app, so `AGENTS.md` rule 11 does not apply. Node is already needed for the `skills` CLI (§3.4).
+5. **Language.** The commands are TypeScript run by Bun, with no npm dependencies, using the built-in `bun:sqlite` (FTS5 included). Bun also runs the `skills` CLI (§3.4), so it is the only tool a contributor installs besides git and `gh`. crafthub is not an app, so `AGENTS.md` rule 11 does not apply.
 6. **Existing issues.** crafthub's three open issues (#1 SSO, #2 multi-account, #3 FileCraft) are app and suite proposals. A maintainer moves them to craft-contrib or the app concerned. After that, crafthub's issues are about the workspace.
 
 ## 3. craft-skills
@@ -38,8 +38,8 @@ Related: storytold/crafthub, storytold/craft-skills, RFC-0072 (shared `AGENTS.md
    - A skill never adds a rule. Changing what a skill requires starts with an amendment to the standard (RFC-0000 §1.2), and the skill follows once it merges.
    - A skill that only carries out existing rules is an ordinary pull request (RFC-0000 §1.3).
 4. **Installing.**
-   - Anyone: `npx skills add storytold/craft-skills` (all skills) or `--skill <name>` (one skill).
-   - crafthub commits `skills-lock.json`, and `npx skills install` restores the pinned versions.
+   - Anyone: `bunx skills add storytold/craft-skills` (all skills) or `--skill <name>` (one skill).
+   - crafthub commits `skills-lock.json`, and `bunx skills install` restores the pinned versions.
    - The `skills` CLI (vercel-labs/skills, MIT) is a development tool on the contributor's machine, not a dependency of any app. crafthub's instructions set `DO_NOT_TRACK=1`, which turns off its telemetry.
 5. **First skills.**
    - `craft-start`: reads the repository's `AGENTS.md`, `CONTRIBUTING.md` and `ROADMAP.md`, then creates a branch from `upstream/main` (`AGENTS.md` rules 5 and 8).
