@@ -43,15 +43,20 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 
 ### 3.2 Format
 
-1. A thesaurus is a MyThes `.dat` file, published unchanged under the fixed name
-   `thesaurus.dat`. The first line names its encoding. Each entry is a `word|count` line followed
-   by `count` meaning lines of the form `(part of speech)|synonym|synonym…`.
+1. An upstream thesaurus is a MyThes `.dat` file, published unchanged under the fixed name
+   `thesaurus.dat`. A thesaurus written in this repository (§3.4) is published beside it under
+   the distinct name `thesaurus-local.dat`. The first line of either file names its encoding. Each
+   entry is a `word|count` line followed by `count` meaning lines of the form
+   `(part of speech)|synonym|synonym…`.
 2. The `.idx` index is not shipped. It is derived from the `.dat`, and the reader builds its own
-   index when it loads the file, so only one file per locale has to be pinned and checked.
-3. The manifest's `kind` gains `thesaurus`. A pack may have a thesaurus without spelling or
-   hyphenation, and the other way round.
-4. `index.json` gains `"thesaurus": true|false` per pack, next to `spelling` and `hyphenation`.
-   This is additive to format 1. `pack.toml` lists the file in its `[[source]]` entries as
+   index when it loads the file, so only one file per source has to be pinned and checked.
+3. The manifest's `kind` gains `thesaurus` (for the pinned upstream file) and `thesaurus-local`
+   (for a file written in this repository, §3.4). Each `(locale, kind)` pair stays unique, so
+   both inputs can coexist in the same pack and each retains its own licence and hash. A pack may
+   have either or both thesaurus files without spelling or hyphenation, and the other way round.
+4. `index.json` gains `"thesaurus": true|false` per pack, next to `spelling` and `hyphenation`
+   (`true` when the pack includes `thesaurus.dat`, `thesaurus-local.dat`, or both). This is
+   additive to format 1. `pack.toml` lists each file present in its own `[[source]]` entry as
    usual.
 
 ### 3.3 Licences
@@ -65,13 +70,17 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 ### 3.4 Thesauri written here
 
 1. When a locale has no usable upstream thesaurus, or one that lacks common words, a thesaurus
-   may be written in this repository, at `language-data/<locale>/thesaurus.dat`, in the §3.2 format. It is under the
-   repository's licence and goes in that locale's Language pack, not in the default embedded set.
+   may be written in this repository, at `language-data/<locale>/thesaurus-local.dat`, in the
+   §3.2 format. It uses the `thesaurus-local` manifest role, carries its own hash and the
+   repository's licence, and goes in that locale's Language pack, not in the default embedded set.
    This follows ADR 0005's rule for `<locale>/words.txt`: written here, committed, and shipped in
    the pack.
-2. When a locale has both an upstream thesaurus and one written here, the reader merges them.
-   Words written here add to an upstream entry's meanings and never remove them. Corrections to
-   upstream data go upstream or into this file, never into the upstream file (ADR 0004).
+2. When a locale has both an upstream `thesaurus.dat` and a local `thesaurus-local.dat`, the
+   reader loads both, decodes each to UTF-8 NFC, and merges them. When both files have the same
+   headword, upstream meanings come first and local meanings are appended; `thesaurus-local.dat`
+   never removes or replaces upstream meanings. An exact duplicate meaning line (same part of
+   speech and normalized synonym list) is emitted once. Corrections to upstream data go upstream
+   or into `thesaurus-local.dat`, never into the upstream file (ADR 0004).
 3. Lists are written from the writer's own knowledge of the language. They are never copied or
    converted from another thesaurus, dictionary or wordnet. This is the clean-room rule
    translations already follow.
@@ -81,9 +90,11 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 
 ### 3.5 Checks
 
-1. CI checks a `thesaurus` entry like any other manifest entry (pin, size, licence, class).
+1. CI checks a `thesaurus` or `thesaurus-local` entry like any other manifest entry (pin, size,
+   licence, class).
 2. `checks/<locale>.toml` gains an optional `thesaurus` array of at least three common words.
-   Each must have at least one meaning, either in the upstream file or in the one written here.
+   Each must have at least one meaning in `thesaurus.dat`, in `thesaurus-local.dat`, or in their
+   merged result.
    With `CRAFT_I18N_FETCH=1`, the load-and-check test loads each published thesaurus through
    craft-proof's reader and checks those words. A thesaurus that fails is left out of its pack,
    with a `reason`, and the rest of the pack still ships.
@@ -94,8 +105,10 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 
 1. craft-proof gains a thesaurus reader. It reads both UTF-8 and the legacy 8-bit encodings
    MyThes files declare, and builds its index when it loads a file.
-2. Lookup follows the text's language, with the same fallbacks as spelling: the user's chosen
-   folder, then an installed pack, then a system MyThes file where one exists.
+2. Lookup follows the text's language (never script alone), with the same fallbacks as spelling:
+   the user's chosen folder, then an installed pack, then a system MyThes file where one exists.
+   When a pack contains both `thesaurus.dat` and `thesaurus-local.dat`, the reader merges them as
+   specified in §3.4.
 3. Lookup works on NFC text and folds case only in scripts that have case. When a word is not a
    headword, the reader tries its base forms from that locale's spelling dictionary (affix
    stripping), so inflected forms find their entry.
@@ -103,8 +116,9 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    applies: no thesaurus for this language, no entry for this word, or meanings found. Apps show
    the first two differently ([app-agents.md](../standards/app-agents.md) rule 15).
 5. Apps reach the thesaurus only through craft-proof and add no thesaurus data of their own.
-   WordCraft (wordcraft#5278) and DeckCraft move their built-in lists out in the same two-PR order as
-   RFC-0011: the craft-i18n data first, then the app.
+   WordCraft (wordcraft#5278) and DeckCraft keep their built-in English lists until craft-proof's
+   reader and an Embeddable English source (§7.1) land, then move them out in the same two-PR
+   order as RFC-0011: the craft-i18n data first, then the app.
 
 ### 3.7 Downloads and consent
 
@@ -114,7 +128,7 @@ and the same single opt-in. A new file kind needs no new prompt or setting.
 ## 4. What this asks of each app
 
 1. Look synonyms up through craft-proof, by the text's language.
-2. Drop built-in thesaurus lists once craft-proof's reader and the English data land.
+2. Drop built-in thesaurus lists once craft-proof's reader and an Embeddable English source land.
 3. Show "no thesaurus for this language" and "no synonyms for this word" as different states,
    in the GUI and in automation results.
 
@@ -131,8 +145,10 @@ Sources checked on 2026-12-09. None can be published under ADR 0004:
 | LibreOffice/dictionaries `hi_IN`, `gu_IN` | Spelling only, no thesaurus | — |
 
 Marathi (`mr_IN/th_mr_IN_v2.dat`) and Nepali (`ne_NP/th_ne_NP_v2.dat`) do have upstream
-thesauri, so Devanagari text is covered by §3.6 either way. Hindi and Gujarati would be the
-first locales with thesauri written here, by native speakers, following §3.4.
+thesauri, but those cover only Marathi and Nepali; script alone never chooses a thesaurus. For
+example, Hindi returns "no thesaurus for this language" until a Hindi source is installed; it does
+not return Marathi or Nepali synonyms. Hindi and Gujarati would be the first locales with thesauri
+written here, by native speakers, following §3.4.
 
 ## 6. Alternatives
 
