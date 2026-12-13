@@ -12,7 +12,7 @@
    - charts in a deck that stay linked to a range in a workbook.
 2. One new craft-libs crate, `craft-bizchart`, turns a chart specification into a display list: rectangles,
    paths, text runs and connectors, in points. Each app draws that list with its own renderer and keeps it
-   in its own document model. DeckCraft and GridCraft are the two consumers RFC-0009 asks for.
+   in its own document model. DeckCraft and GridCraft are the two consumers RFC-0010 asks for.
 3. Every action is a command, so the CLI, the control port and MCP get all of it. A `deckcraft-cli fill`
    subcommand builds decks from a template plus JSON data.
 4. Beyond the crate, this RFC fixes the few things the two apps must agree on: the chart spec, the link
@@ -66,7 +66,7 @@
 1. Both apps need the same layout maths: bar geometry for each kind, label placement and collision handling,
    decoration geometry, and rounding. A chart made in GridCraft from a range and placed in DeckCraft has to
    mean the same thing in both. Two private copies would drift, which is the problem RFC-0030 describes.
-2. The crate is pure data and algorithms, with no UI, no I/O and no app types. That is the shape RFC-0009
+2. The crate is pure data and algorithms, with no UI, no I/O and no app types. That is the shape RFC-0010
    admits (§3, §4).
 
 ## 5. Architectural boundaries
@@ -123,7 +123,7 @@ These are the cross-app decisions. Each has a test in the crate, and in each app
 ## 7. What this RFC decides
 
 1. **The crate lands in craft-libs** with a README, CI and a root README entry. Named maintainer:
-   psperera, per RFC-0009 §5.
+   psperera, per RFC-0010 §5.
 2. **The first kinds are:**
    - the stacked, clustered and 100% column and bar family;
    - waterfall (stacked and hatched segments, connectors, computed totals);
@@ -148,7 +148,7 @@ These are the cross-app decisions. Each has a test in the crate, and in each app
 
    They are reachable from the CLI, the control port and MCP, as every command already is.
 4. **Template fill.** `deckcraft-cli fill --template T.pptx --data D.json --out O.pptx` fills named
-   charts, tables and text in a template from JSON. The JSON schema is DeckCraft's (RFC-0009 §4), and
+   charts, tables and text in a template from JSON. The JSON schema is DeckCraft's (RFC-0010 §4), and
    the subcommand follows the CLI conventions in RFC-0018.
 5. **Built-in templates and colour schemes are original designs**, recorded in `ATTRIBUTION.md` like every
    asset.
@@ -218,4 +218,4 @@ Each step starts from an issue in the repository it lands in.
   builds on and doesn't duplicate;
 - storytold/deckcraft#2135: Harvey balls and checkboxes, and the generated-element carrier;
 - storytold/deckcraft#263 and storytold/deckcraft#1644, and storytold/gridcraft#777: the control channels the CLI drives;
-- storytold/craft-contrib#10 (RFC-0009), RFC-0020, RFC-0022, RFC-0029 and #46 (RFC-0030).
+- storytold/craft-contrib#10 (RFC-0010), RFC-0020, RFC-0022, RFC-0029 and #46 (RFC-0030).
