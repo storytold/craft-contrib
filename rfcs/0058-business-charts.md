@@ -90,7 +90,7 @@
      the same carrier for Harvey balls and checkboxes, so DeckCraft has one way to store generated elements.
    - In DeckCraft the group is live: changing data or decorations regenerates the shapes.
    - In other presentation software it opens as ordinary grouped shapes that look right but aren't editable
-     as a chart. DeckCraft's file-format docs record how it is written, as house rule 16 asks.
+     as a chart. DeckCraft's file-format docs record how it is written.
    - The data is also saved as an `.xlsx` part inside the `.pptx`, so any spreadsheet can open it.
    - The native `c:chart` model is left alone. It can't express Mekko or the decorations, and this RFC
      doesn't replace it.
@@ -169,7 +169,7 @@ These are the cross-app decisions. Each has a test in the crate, and in each app
    GridCraft, and `every_command_survives_empty_and_hostile_params` and `every_command_id_is_registered_once`
    in DeckCraft.
 4. **Unsupported kinds say so.** A kind a build doesn't support returns a clear error through every
-   interface and isn't listed by `businessChart.templates` (house rule 16).
+   interface and isn't listed by `businessChart.templates` ([app-agents.md](../standards/app-agents.md) rule 15).
 5. **The shared rules have shared tests.** The CAGR and rounding cases run in the crate and in GridCraft, and
    a link hash computed by GridCraft matches DeckCraft's for the same block.
 
