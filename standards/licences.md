@@ -32,8 +32,6 @@ Dependencies and assets use SPDX identifiers. A licence expression is allowed wh
 - `Bitstream-Vera`
 - `LicenseRef-Public-Domain`
 
-`Unicode-DFS-2016` is the earlier text of the Unicode licence that `Unicode-3.0` replaced; it grants the same permissions on the same condition (keep the notice with copies or in the documentation). Crates published under it, such as `unicode-ident` 1.0.12 and earlier, are in lockfiles.
-
 Each keeps its notice: you MUST record it in `ATTRIBUTION.md` and `NOTICE`. For `IJG`, you MUST also state that the software is based in part on the work of the Independent JPEG Group.
 
 Language data in storytold/craft-i18n under `LicenseRef-SCOWL`, `LicenseRef-BSD-Lebedev` and `LicenseRef-hyph-bg` is outside this list until its own RFC decides; it stays as it is until then.
