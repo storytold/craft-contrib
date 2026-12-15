@@ -16,6 +16,7 @@ Dependencies and assets use SPDX identifiers. A licence expression is allowed wh
 - `Apache-2.0`
 - `Apache-2.0 WITH LLVM-exception`
 - `Unicode-3.0`
+- `Unicode-DFS-2016`
 - `Zlib`
 - `BSL-1.0`
 - `0BSD`
@@ -30,6 +31,8 @@ Dependencies and assets use SPDX identifiers. A licence expression is allowed wh
 - `Ubuntu-font-1.0`
 - `Bitstream-Vera`
 - `LicenseRef-Public-Domain`
+
+`Unicode-DFS-2016` is the earlier text of the Unicode licence that `Unicode-3.0` replaced; it grants the same permissions on the same condition (keep the notice with copies or in the documentation). Crates published under it, such as `unicode-ident` 1.0.12 and earlier, are in lockfiles.
 
 Each keeps its notice: you MUST record it in `ATTRIBUTION.md` and `NOTICE`. For `IJG`, you MUST also state that the software is based in part on the work of the Independent JPEG Group.
 
