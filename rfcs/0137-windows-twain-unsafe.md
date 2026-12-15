@@ -2,7 +2,7 @@
 
 ## 1. Where it comes from
 
-1.1 Many Windows multifunction and network scanners, especially office devices configured with SNMPv3 or strict network policies (for example Kyocera ECOSYS MFPs), do not expose WIA or eSCL on Windows and only acquire pages through their vendor-supplied 64-bit TWAIN 2.x driver (`TWAINDSM.dll`).
+1.1 Many Windows multifunction and network scanners, especially office devices configured with SNMPv3 or strict network policies (for example Kyocera ECOSYS MFPs), do not expose WIA or eSCL on Windows and only acquire pages through their vendor-supplied TWAIN 2.x driver (`TWAINDSM.dll`). Some scanners ship native 64-bit TWAIN drivers, while others ship only 32-bit TWAIN drivers (for example certain Brother models), which can only be loaded by a matching 32-bit Windows build because a 64-bit process cannot load a 32-bit driver DLL.
 
 1.2 TWAIN 2.x on Windows is a C ABI DLL interface (`DSM_Entry` function pointer, `#[repr(C, packed(2))]` data structures, Win32 `HGLOBAL` DIB memory handles via `GlobalLock`, `GlobalUnlock`, and `GlobalFree`, and a Win32 STA message loop). Windows ships no built-in CLI for TWAIN, WinRT has no TWAIN API, and there is no maintained safe Rust wrapper crate on crates.io (`twain 0.1.0` from 2021 is unmaintained).
 
@@ -16,8 +16,8 @@
 
 2.2 The module is strictly bounded:
 
-- 2.2.1 It is compiled only on Windows (`cfg(windows)`, with architecture-specific ABI checks matching the target pointer width) and exposes only a safe Rust public API for scanner discovery, page acquisition, cancellation, and typed errors.
-- 2.2.2 It loads `TWAINDSM.dll` exclusively from the executable's own directory or the Windows System directory resolved via `GetSystemDirectoryW`, never from `PATH` or the current working directory, to prevent DLL search-order hijacking. No binary `.dll` files are committed to or redistributed by any Craft repository.
+- 2.2.1 It is compiled only on Windows (`cfg(windows)`, covering both 64-bit and 32-bit Windows builds with architecture-specific ABI checks matching the target pointer width) and exposes only a safe Rust public API for scanner discovery, page acquisition, cancellation, and typed errors.
+- 2.2.2 It loads the architecture-matching TWAIN DSM (`TWAINDSM.dll`, and `twain_32.dll` on 32-bit builds if needed) exclusively from the executable's own directory or the Windows System / Windows directories resolved via `GetSystemDirectoryW` or `GetWindowsDirectoryW`, never from `PATH` or the current working directory, to prevent DLL search-order hijacking. No binary `.dll` files are committed to or redistributed by any Craft repository.
 - 2.2.3 It uses an allowlisted, maintained binding crate (`windows-sys` or `windows`, licensed `MIT OR Apache-2.0`) for Win32 calls where available, limiting manual `#[repr(C, packed(2))]` definitions and the `DSM_Entry` function pointer type strictly to the TWAIN 2.4 C specification because no maintained Rust TWAIN binding crate exists.
 - 2.2.4 Every `unsafe` block carries a `// SAFETY:` comment documenting pointer and handle validity, ownership, and release guarantees (`GlobalUnlock` and `GlobalFree` on every acquired DIB handle, `DSM_MemFree` on capability containers, `MSG_ENDXFER` and `MSG_RESET` on transfer unwind, and balanced `MSG_DISABLEDS`, `MSG_CLOSEDS`, and `MSG_CLOSEDSM` transitions).
 - 2.2.5 All DIB-to-BMP header parsing, pixel-buffer length validation, DPI resolution handling, and PDF creation remain in pure safe Rust outside the `unsafe` FFI functions, and multi-page feeder batches enforce an explicit memory cap.
@@ -51,7 +51,7 @@
 
 ## 5. Alternatives considered
 
-5.1 Rely only on WIA and eSCL on Windows. This fails on network and enterprise multifunction scanners that expose only a 64-bit TWAIN driver on Windows (for example Kyocera ECOSYS devices with SNMPv3 enabled).
+5.1 Rely only on WIA and eSCL on Windows. This fails on network and enterprise multifunction scanners that expose only a 64-bit or 32-bit TWAIN driver on Windows (for example Kyocera ECOSYS devices with SNMPv3 enabled, or Brother models that ship a 32-bit TWAIN driver).
 
 5.2 Call `TWAINDSM.dll` through PowerShell and inline C# (`Add-Type` P/Invoke). While this avoids `unsafe` in Rust, it violates [RFC-0102](0102-no-script-hosts.md), triggers antivirus and EDR detections, fails under AppLocker or Constrained Language Mode, and adds cold-start compiler latency.
 
