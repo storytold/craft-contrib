@@ -20,6 +20,7 @@ Dependencies and assets use SPDX identifiers. An expression is allowed when ever
 - `BSD-3-Clause`
 - `Apache-2.0`
 - `Unicode-3.0`
+- `Unicode-DFS-2016`
 - `OFL-1.1`
 - `Ubuntu-font-1.0`
 - `Bitstream-Vera`

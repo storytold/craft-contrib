@@ -16,6 +16,7 @@ Dependencies and assets use SPDX identifiers. A licence expression is allowed wh
 - `Apache-2.0`
 - `Apache-2.0 WITH LLVM-exception`
 - `Unicode-3.0`
+- `Unicode-DFS-2016`
 - `Zlib`
 - `BSL-1.0`
 - `0BSD`
