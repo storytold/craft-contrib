@@ -255,7 +255,7 @@ this is not optional for an app that says it does.
 3. For CADCraft, FilmCraft, GridCraft and LightCraft, the open PRs adopt the
    crate instead of their own checks. As standards/claims.md (RFC-0003) says for
    duplicate pull requests, one PR per app goes ahead and the others are
-   closed in its favour. The maintainers choose which pull request proceeds.
+   closed in its favour.
 4. An app's README says "follows RFC-0015" once it passes.
 
 ## Alternatives
