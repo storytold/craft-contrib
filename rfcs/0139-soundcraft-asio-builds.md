@@ -1,4 +1,4 @@
-# RFC-NNNN: ASIO in SoundCraft's official Windows builds
+# RFC-0139: ASIO in SoundCraft's official Windows builds
 
 SoundCraft's official Windows builds use WASAPI. Most audio interfaces on Windows are meant to be used through ASIO, and WASAPI's shared mode can't match it for latency or channel count. Without ASIO, SoundCraft can't be used for real recording on Windows. This RFC proposes a narrow exception to the licence rules so that official Windows builds can include ASIO under Steinberg's royalty-free proprietary agreement.
 
