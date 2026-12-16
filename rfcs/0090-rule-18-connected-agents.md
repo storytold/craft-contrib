@@ -43,7 +43,7 @@ Replace Rule 18 in `standards/app-agents.md` with:
 
 This uses RFC 2119 `MUST` throughout (matching RFC-0072 §2 for safety limits) and avoids hardcoding one app's connected-mode flag name.
 
-**Size budget (RFC-0072 §8):** `standards/app-agents.md` grows from 7,993 bytes to 8,107 bytes UTF-8 (+114 bytes), staying under 8 KiB (8,192 bytes). See Open questions below if maintainers interpret "8 KB" strictly as 8,000 decimal bytes.
+**Size budget (RFC-0072 §8):** `standards/app-agents.md` grows from 7,993 bytes to 8,089 bytes UTF-8 (+96 bytes) after a wording trim (the untrimmed text was 8,438 bytes, over budget), staying under 8 KiB (8,192 bytes). See Open questions below if maintainers interpret "8 KB" strictly as 8,000 decimal bytes.
 
 ### 2. Connected and bridged entry-point contract
 
@@ -85,5 +85,5 @@ The runner invokes `<binary> <subcommand>` with ambient `*_AUTOMATION_*_ROOT`, `
 
 ## Open questions
 
-1. **8 KB budget unit in RFC-0072 §8:** With the proposed wording, `standards/app-agents.md` is 8,107 bytes UTF-8 (under 8,192 bytes / 8 KiB, over 8,000 decimal bytes). If maintainers treat the limit as strictly 8,000 bytes, should we move connected-mode details into a short linked standard (`standards/automation-roots.md`) and keep Rule 18 under 168 bytes?
+1. **8 KB budget unit in RFC-0072 §8:** With the proposed wording, `standards/app-agents.md` is 8,089 bytes UTF-8 after the wording trim in this PR (under 8,192 bytes / 8 KiB, over 8,000 decimal bytes). If maintainers treat the limit as strictly 8,000 bytes, should we move connected-mode details into a short linked standard (`standards/automation-roots.md`) and trim further?
 2. **Standard control-channel capability probe:** For apps that verify desktop-side roots over a live control channel rather than refusing connected mode outright, should `craft-libs#2527` specify one shared handshake reply field, or is the unconfined loopback stub check sufficient until `craft-libs#2527` lands?
