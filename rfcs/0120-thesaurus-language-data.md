@@ -6,7 +6,7 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 
 1. craft-i18n's Language data gains a third kind, the **thesaurus**, beside spelling dictionaries
    and hyphenation patterns. Upstream thesauri are MyThes `.dat` files, pinned and checked like the
-   rest and shipped in Language packs. A locale with no usable upstream thesaurus can have one
+   rest and shipped separately from spelling. A locale with no usable upstream thesaurus can have one
    **written here**, in the same format, under the repository's own licence.
 2. craft-proof in craft-libs reads it. Apps look synonyms up by the text's language, as they
    already check spelling, and stop carrying their own word lists.
@@ -55,30 +55,42 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 3. `manifest.toml`'s `kind` gains `thesaurus` for pinned upstream files. A thesaurus written in
    this repository (§3.4) is committed under `language-data/<locale>/thesaurus-local.dat` and
    uses the distinct pack role `thesaurus-local`, so both inputs can coexist in the same pack
-   without colliding on `(locale, kind)` and each retains its own licence and hash. A pack may
-   have either or both thesaurus files without spelling or hyphenation, and the other way round.
-4. `index.json` gains `"thesaurus": true|false` per pack, next to `spelling` and `hyphenation`
-   (`true` when the pack includes `thesaurus.dat`, `thesaurus-local.dat`, or both). This is
-   additive to format 1. `pack.toml` lists each file present in its own `[[source]]` entry:
+   without colliding on `(locale, kind)` and each retains its own licence and hash.
+4. Publish a separate `thesauri.json` index using the format 1 pack fields. Each entry names
+   a `<locale>-thesaurus.tar.zst` archive with its own URL, size and SHA-256, and sets
+   `thesaurus` to true and `spelling` and `hyphenation` to false. A locale needs no entry in
+   the spelling index to appear here. Existing `index.json` entries and archives stay unchanged.
+   Each thesaurus archive contains one or both data files, their licences and a `pack.toml`.
+   Each file has its own `[[source]]` entry:
    upstream files carry their pinned `url`, `commit`, `sha256`, `licence`, and `class`, while a
    committed `thesaurus-local.dat` records its repository path, `sha256`, `licence`, and
    `class` without an upstream `url` or `commit`. A locale that has only `thesaurus-local.dat`
-   (and no upstream manifest entries) omits `index.json`'s `source` and `pack.toml`'s `upstream`.
+   (and no upstream manifest entries) omits `thesauri.json`'s `source` and `pack.toml`'s `upstream`.
 
 ### 3.3 Licences
 
-1. craft-i18n ADR 0004 applies unchanged. Each thesaurus file is classed in the manifest, with
-   its licence quoted when the evidence is weak. Many MyThes files are LGPL or GPL, so most will
-   be Download-only. Non-commercial, research-only and unlicensed data is Excluded.
-2. No thesaurus outside English is embedded by default, as with spelling. A Language build may
-   embed an Embeddable one.
+1. Apply craft-i18n ADR 0004 to each file. Quote the licence when evidence is weak.
+   Many MyThes files are LGPL or GPL and therefore
+   Download-only. Non-commercial, research-only and unlicensed data is Excluded.
+2. At the LibreOffice revision in §8, [the English dictionary configuration][config] selects
+   `en/th_en_US_v2.dat`. The [upstream README][source] identifies the US thesaurus as WordNet.
+   The [bundled licence][notice] is WordNet 2.1 (Princeton University, 2005). It permits use,
+   modification and redistribution for any purpose without royalties. Preserve the full notice,
+   statements and disclaimer with every copy, including embedded copies. Record attribution in
+   `ATTRIBUTION.md` and `NOTICE`. Do not use Princeton's name to advertise or publicise distribution.
+3. Class this source as **Embeddable**. Before shipping it, add [`WordNet`][spdx] by amendment
+   to [the suite allowlist](../standards/licences.md) and craft-i18n ADR 0004, and update
+   craft-i18n's CI allowlist. Use the pinned 2.1 notice in packaging and licence checks.
+   The SPDX example covers WordNet 3.0 (2006).
+4. The shared default build embeds no thesaurus. WordCraft and DeckCraft opt in to English for offline
+   lookup (wordcraft#5278). Other builds may explicitly select Embeddable sources.
 
 ### 3.4 Thesauri written here
 
 1. When a locale has no usable upstream thesaurus, or one that lacks common words, a thesaurus
    may be written in this repository, at `language-data/<locale>/thesaurus-local.dat`, in the
    §3.2 format. It is committed under the repository's licence (`Embeddable`), carries the
-   `thesaurus-local` pack role and its own hash, and goes in that locale's Language pack, not in
+   `thesaurus-local` pack role and its own hash, and goes in that locale's thesaurus pack, not in
    the default embedded set. This follows ADR 0005's rule for `<locale>/words.txt`: written here,
    committed, and shipped in the pack. If a locale has only `thesaurus-local.dat` and no
    upstream manifest entries, `language-packs` still packages it as a pack (with its locale
@@ -107,9 +119,8 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    `thesaurus_hidden = true` and `thesaurus_reason = "..."`. Each word must have at least one
    meaning in `thesaurus.dat`, in `thesaurus-local.dat`, or in their merged result.
    With `CRAFT_I18N_FETCH=1`, the load-and-check test loads each published thesaurus through
-   craft-proof's reader and checks those words. A thesaurus that fails or is marked
-   `thesaurus_hidden = true` is left out of its pack, with its `thesaurus_reason`, and the rest
-   of the pack still ships.
+   craft-proof's reader and checks those words. If the thesaurus fails or is hidden, record
+   `thesaurus_reason` and omit its archive and index entry. Spelling still ships.
 3. A file written here is checked offline on every CI run: it parses, its first line is `UTF-8`,
    its text is NFC, and every headword has at least one meaning.
 
@@ -128,20 +139,29 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    applies: no thesaurus for this language, no entry for this word, or meanings found. Apps show
    the first two differently ([app-agents.md](../standards/app-agents.md) rule 15).
 5. Apps reach the thesaurus only through craft-proof and add no thesaurus data of their own.
-   WordCraft (wordcraft#5278) and DeckCraft keep their built-in English lists until craft-proof's
-   reader and an English source in the default embedded build (§7.1) land, then move them out
-   in the same two-PR order as RFC-0011: the craft-i18n data first, then the app.
+   Roll out support in this order. The current font-store unpacker rejects unknown root files,
+   so adding a thesaurus to an existing archive would break installation of spelling too.
+
+   1. Land both changes in craft-libs first. Teach font-store to read the new index and accept both §3.2
+      filenames in thesaurus packs and craft-proof to read them. Test both files together,
+      existing spelling packs and rejection of unknown files.
+   2. Then publish the checked data and index in craft-i18n after the §3.3 licence updates.
+   3. Finally, apps update their pins together, or pin compatible craft-libs before craft-i18n.
+      WordCraft and DeckCraft remove their built-in lists only once offline English lookup works.
 
 ### 3.7 Downloads and consent
 
-Thesauri come in the locale's existing Language pack, through the same font-store download
-and the same single opt-in. A new file kind needs no new prompt or setting.
+1. The English file is 18,553,257 bytes (18.6 MB) and German is 31.7 MB before compression.
+   Download each locale's thesaurus separately through font-store under the existing Language
+   data consent (craft-libs#223). Show the archive size from §3.2 before download. Installing
+   spelling never fetches a thesaurus. No additional consent prompt or setting is needed.
+2. Store and verify the two packs independently so installing, removing or failing to update
+   either leaves the other usable. Without a spelling dictionary, skip §3.6.3's base-form step.
 
 ## 4. What this asks of each app
 
 1. Look synonyms up through craft-proof, by the text's language.
-2. Drop built-in thesaurus lists once craft-proof's reader and an English source in the
-   default embedded build land.
+2. Follow §3.6.5 when updating pins and retiring built-in lists.
 3. Show "no thesaurus for this language" and "no synonyms for this word" as different states,
    in the GUI and in automation results.
 
@@ -171,21 +191,15 @@ written here, by native speakers, following §3.4.
    checks and release. Packs, licences and checks already exist in craft-i18n.
 3. **Convert wordnets (Open English WordNet, Open Multilingual Wordnet) into MyThes here.** This
    publishes derived files, which ADR 0004 doesn't allow, and adds a build step to the data
-   repository. It could come back as an amendment if no Embeddable English source is found
-   (§7.1).
+   repository. LibreOffice already publishes English in MyThes format (§3.3).
 4. **Upstream files only, without §3.4.** Simpler, but Hindi, Gujarati and every other language
    with no open thesaurus would get none.
 
 ## 7. Open
 
-1. **English out of the box.** wordcraft#5278 asks for an English thesaurus without a download.
-   That needs an Embeddable English source. `en/th_en_US_v2.dat`'s licence is to be audited.
-   Open English WordNet (CC BY 4.0) is Embeddable, but it is not published as MyThes (§6.3).
-2. **Antonyms and related words.** MyThes has no antonym field beyond what upstream writes into
+1. **Antonyms and related words.** MyThes has no antonym field beyond what upstream writes into
    meaning lines. Whether to extend the format for files written here is left open.
-3. **Size.** The largest file (de, 31.7 MB) makes a large pack. Whether a locale's thesaurus
-   should be a separate download from its spelling pack is to be decided with craft-libs#223.
-4. **Web build.** As with spelling, the web build is English-only until the font store works
+2. **Web build.** As with spelling, the web build is English-only until the font store works
    there.
 
 ## 8. References
@@ -194,3 +208,9 @@ written here, by native speakers, following §3.4.
   `GLOSSARY.md`; craft-i18n#513
 - wordcraft#5278, #3583, #993; deckcraft#549
 - LibreOffice/dictionaries at `4f1df64b2e8e14751aa7c2205d170ca016071315`
+  (English SHA-256 `8a3e4637450b7277428da248f0a604b5c92942bc30507220c051181462340f39`).
+
+[config]: https://github.com/LibreOffice/dictionaries/blob/4f1df64b2e8e14751aa7c2205d170ca016071315/en/dictionaries.xcu
+[source]: https://github.com/LibreOffice/dictionaries/blob/4f1df64b2e8e14751aa7c2205d170ca016071315/en/README_en_GB_thes.txt
+[notice]: https://github.com/LibreOffice/dictionaries/blob/4f1df64b2e8e14751aa7c2205d170ca016071315/en/WordNet_license.txt
+[spdx]: https://spdx.org/licenses/WordNet.html
