@@ -22,6 +22,8 @@
 - 2.2.4 Every `unsafe` block carries a `// SAFETY:` comment documenting pointer and handle validity, ownership, and release guarantees (`GlobalUnlock` and `GlobalFree` on every acquired DIB handle, `DSM_MemFree` on capability containers, `MSG_ENDXFER` and `MSG_RESET` on transfer unwind, and balanced `MSG_DISABLEDS`, `MSG_CLOSEDS`, and `MSG_CLOSEDSM` transitions).
 - 2.2.5 All DIB-to-BMP header parsing, pixel-buffer length validation, DPI resolution handling, and PDF creation remain in pure safe Rust outside the `unsafe` FFI functions, and multi-page feeder batches enforce an explicit memory cap.
 - 2.2.6 It contains no other `unsafe` code, starts no script hosts, and performs no privilege elevation.
+- 2.2.7 **On-demand driver loading:** Neither the TWAIN DSM nor any vendor driver is loaded at application startup or during background discovery. The DSM is loaded only when the user explicitly opens TWAIN scanning or chooses to list TWAIN scanners, and a vendor's data source (`MSG_OPENDS`) is opened only once the user picks that scanner.
+- 2.2.8 **Crash guard on vendor drivers:** Because a vendor's `.ds` driver runs inside the application process and can crash the application while documents are open, the caller records a persistent in-flight marker before loading the DSM or opening a vendor driver and clears it once the driver and DSM close cleanly. If the application crashed while a driver (or DSM enumeration) was active, subsequent runs do not load that driver (or re-run TWAIN enumeration) automatically without first telling the user why and asking for explicit confirmation.
 
 2.3 All other crates in `storytold/craft-libs` and all Craft applications (`storytold/pdfcraft` and sibling apps) keep `[lints] workspace = true` with `unsafe_code = "forbid"`.
 
@@ -65,6 +67,7 @@
 - `storytold/craft-libs` `AGENTS.md` (`crates/font-os-windows` precedent).
 - [RFC-0102: No script hosts, nothing encoded, and only named programs elevate](0102-no-script-hosts.md).
 - `storytold/craft-contrib#125` (Windows clipboard `unsafe` module RFC).
+- `storytold/craft-contrib#139` (RFC-0139: ASIO driver loading and crash-guard rules).
 - `storytold/pdfcraft#7366` and `storytold/pdfcraft#8173` (64-bit Windows TWAIN 2.x scanner support).
 - `storytold/craft-libs#7757` (shared scanner acquisition library).
 - TWAIN 2.4 Specification (TWAIN Working Group).
