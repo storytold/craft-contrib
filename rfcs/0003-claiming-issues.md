@@ -64,7 +64,7 @@ causing collisions.
    steps 1 and 2 right before starting each issue, claims before writing code,
    and releases claims it will not finish.
 
-What happens when two PRs exist anyway is covered by RFC-0004.
+What happens when two PRs exist anyway is covered by [standards/claims.md](../standards/claims.md) ("When two pull requests fix the same thing").
 
 The rules go into each repository's contributing guide and PR template, and
 into the shared `AGENTS.md` section (RFC-0006).

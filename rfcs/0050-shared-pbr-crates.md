@@ -217,9 +217,9 @@ here. VectorCraft's switch waits for that RFC.
 5. **MikkTSpace.** The `mikktspace` 0.3.0 crate declares `MIT/Apache-2.0`. `MIT`, `Apache-2.0` and,
    since RFC-0027 (#41), `Zlib` are on the license allowlist in `standards/house-rules-rust.md`, so
    the crate is allowed whether or not its source files carry a Zlib notice.
-6. **Consumers and RFC-0010.** RFC-0010 (#10), still open, sets when code may move into craft-libs,
+6. **Consumers and RFC-0010.** RFC-0010 (#10), now accepted, sets when code may move into craft-libs,
    including its rule that a crate has two consuming apps and its rule that a crate names a responsible
-   maintainer. The moves in this RFC follow whatever #10 decides. Each crate names at least two planned
+   maintainer. The moves in this RFC follow RFC-0010. Each crate names at least two planned
    consumers in its README, but two crates have fewer than two consuming apps at the steps above:
    `craft-raster3d` has only EffectCraft at step 3, and only MaterialCraft depends on `craft-texture`
    on 2026-11-26. With all apps in scope, PdfCraft is a second consumer of `craft-raster3d` and
