@@ -19,11 +19,12 @@ Add this paragraph after point 2 of "When two pull requests fix the same thing"
 in `standards/claims.md`:
 
 > An extension offered on top of someone else's open pull request is not, by
-> itself, a duplicate; the receiving author decides whether to take it. The
-> original pull request SHOULD stay focused on the issue it fixes. Work beyond
-> that issue SHOULD be a separate, focused follow-up pull request after the
-> original merges. Credit the original contributor when their work is carried
-> over, using `Co-authored-by` where appropriate.
+> itself, a duplicate. If it helps fix the same issue, the receiving author
+> decides whether to take it. Anything beyond that issue MUST NOT be added to
+> the original pull request, even if its author agrees: it SHOULD have its own
+> issue and a separate pull request, which links the original if it depends on
+> it. Credit the original contributor when their work is carried over, using
+> `Co-authored-by` where appropriate.
 
 This makes no change to claim priority or to the rules for competing fixes.
 
