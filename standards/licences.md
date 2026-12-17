@@ -6,7 +6,7 @@ These rules apply to every dependency, asset, font and piece of vendored code in
 
 ## The allowlist
 
-Dependencies and assets use SPDX identifiers. A licence expression is allowed when every identifier in it is on this list. A licence not on it MUST NOT be used until it is added here.
+Dependencies and assets use SPDX identifiers. A licence expression is allowed when every identifier in it is on this list. An expression with OR is also allowed when one of its alternatives passes that test; record the declared expression and the alternative used in `ATTRIBUTION.md`. A licence not on this list MUST NOT be used until it is added here.
 
 - `ISC`
 - `MIT`
