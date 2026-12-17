@@ -59,9 +59,17 @@ all of these hold:
 ### 2. Who may choose the program
 
 The setting that names the program is the user's alone. The automation interface, the MCP server,
-scripts and plug-ins MUST NOT set or change it; the app refuses such a change. Running an
-already-configured program from a registered command is an ordinary command, like any other an
-agent may run.
+scripts and plug-ins MUST NOT set or change it; the app refuses such a change.
+
+Automation MAY run an already-configured program through a registered command. The program can
+read and write files outside the folders an agent is confined to, so it must not become a way
+around them. When automation starts the program:
+
+1. Every file argument, input and output, MUST be inside the folders that agent may already use.
+   The app checks this before it starts the program, and refuses the command otherwise.
+2. Automation MUST NOT pass options or free text to the program's command line. The app builds
+   every argument itself; automation supplies only the command's own typed parameters, such as
+   which file to open.
 
 ### 3. Where the interface comes from
 
@@ -120,6 +128,10 @@ An app that adopts this passes:
 4. Cancelling a call, or its time limit passing, stops the program and opens nothing.
 5. A program that exits with an error produces an error that names it, never a success.
 6. The release packages contain no file of the program.
+7. When automation runs the program with a file argument, input or output, outside the folders
+   that agent may use, the app refuses before starting it, and runs nothing.
+8. Automation cannot add an option or free text to the program's command line: any such parameter
+   is refused, and the arguments the program receives are the ones the app built.
 
 ## Alternatives
 
@@ -133,8 +145,6 @@ An app that adopts this passes:
 
 ## Open questions
 
-1. Should agents be able to run an already-configured program at all, or only the user, from the
-   app's own interface?
-2. Should an app check that the chosen file is the program it expects (by its version output, for
+1. Should an app check that the chosen file is the program it expects (by its version output, for
    example), or is the user's choice enough? storytold/photocraft#9471 checks only the file name, to
-   pick the right command line.
+   pick the right command line. Reviewers so far find the user's choice enough.
