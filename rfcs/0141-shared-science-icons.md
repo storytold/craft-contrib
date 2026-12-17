@@ -1,4 +1,4 @@
-# RFC-NNNN: A shared science icon library for VectorCraft and DeckCraft
+# RFC-0141: A shared science icon library for VectorCraft and DeckCraft
 
 People use VectorCraft and DeckCraft to draw diagrams and slides for lessons,
 talks and papers. When those are about biology or lab work, they need the same
