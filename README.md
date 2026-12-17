@@ -24,6 +24,7 @@ The most important documents:
 - [App agents](standards/app-agents.md) — the shared rules for agents in every Craft repository ([RFC-0072](rfcs/0072-shared-agents-md.md))
 - [Claims](standards/claims.md) — claiming issues and duplicate pull requests
 - [Pull requests](standards/pull-requests.md) — shape, description and review
+- [Releases](standards/releases.md) — stable release handoff, checks and PR template
 - [Testing](standards/testing.md) — the test rules ([RFC-0071](rfcs/0071-test-rules.md))
 - [Clean room](standards/clean-room.md) — where knowledge, assets and fixtures may come from
 - [Licences](standards/licences.md) — the licence allowlist, fonts and vendored code
@@ -62,6 +63,14 @@ Questions are comments too. If an RFC is hard to understand, saying so is valuab
 **Amend an RFC or standard.** To change an accepted rule, edit its RFC or standard in place in a pull request, and say in the description what changes and why. It is decided the same way as an RFC ([RFC-0000](rfcs/0000-decision-process.md) §1.2).
 
 **Fix small things.** Typos, broken links and wording clarifications that do not change a rule's meaning can be ordinary pull requests. They still need a maintainer's approval.
+
+## Related projects
+
+Projects outside the Craft suite that follow parts of its rules. They are not Craft apps: they share no code with the suite, and the maintainers take on no work for them.
+
+| Project | What it is |
+| --- | --- |
+| [GuitarCRAFT](https://github.com/walterfr/GuitarCraft) | Guitar tablature and score editor and player for Android and Windows, written in Kotlin with Compose Multiplatform. Opens .gp3–.gp5, .gpx, .gp and MusicXML files. Discussed in [#115](https://github.com/storytold/craft-contrib/pull/115). |
 
 ## Glossary
 
