@@ -37,7 +37,7 @@
    - **GridCraft:**
      - a business chart from a selected range, drawn in the sheet;
      - saved in `.xlsx` as a native chart Excel can display, plus the spec. Excel opens the file cleanly and
-       it round-trips;
+       it round-trips. The prototype still keeps the spec in hidden defined names; §5.3.3 replaces that;
      - an Insert CAGR command;
      - worksheet functions for rounding that preserves totals.
 2. I can open the crate as a draft PR against craft-libs during the comment period, so reviewers can read the
@@ -97,8 +97,12 @@
 3. **GridCraft.**
    - `businessChart.fromRange` builds a spec from a selection, with a link record to that range.
    - The chart floats in the sheet, drawn from the shared display list.
-   - In `.xlsx` it is saved as a native chart that other spreadsheet apps display, plus its spec in a hidden
-     defined name, so GridCraft can bring the business chart back.
+   - In `.xlsx` it is saved as a native chart that other spreadsheet apps display, plus its spec in a custom
+     XML part of the workbook, so GridCraft can bring the business chart back. One hidden defined
+     name would not do: Excel limits its formula to 8,192 characters and a text value inside it to 255, so
+     a larger spec would have to be split over several names. If the part is missing, the native chart
+     stays as an ordinary chart. The link names (§6.2) are still hidden defined names, because they have
+     to move with the cells.
 
 ## 6. What the two apps agree on
 
@@ -164,7 +168,7 @@ These are the cross-app decisions. Each has a test in the crate, and in each app
    limits lays out without panicking and with bounded output.
 2. **Round trips use files generated in code**, as both repositories require. A DeckCraft deck holding each
    kind survives `.pptx` save and reopen with an identical spec. A GridCraft workbook does the same in
-   `.xlsx`.
+   `.xlsx`, including a chart whose spec is longer than 8,192 characters.
 3. **Every new command passes each app's existing command tests:** `every_command_survives_empty_params` in
    GridCraft, and `every_command_survives_empty_and_hostile_params` and `every_command_id_is_registered_once`
    in DeckCraft.
@@ -201,15 +205,13 @@ Each step starts from an issue in the repository it lands in.
 
 ## 11. Open questions
 
-1. **Storing the spec in `.xlsx`.** The prototype keeps it in a hidden defined name beside a native chart.
-   Would reviewers prefer a custom XML part or an extension list?
-2. **Live collaboration (RFC-0020).** Business-chart commands are structured commands: ordered submission
+1. **Live collaboration (RFC-0020).** Business-chart commands are structured commands: ordered submission
    with the chart as the lock scope. Generated labels aren't edited as text, so nothing goes through the
    text CRDT. Does that match how RFC-0020's contracts PR will classify them?
-3. **Editing in GridCraft.** "Edit in GridCraft" with live updates needs GridCraft's control port to push
+2. **Editing in GridCraft.** "Edit in GridCraft" with live updates needs GridCraft's control port to push
    change events, which it doesn't do today. Is that wanted, or is the datasheet plus the `.xlsx` part
    enough?
-4. **Names.** The crate name and the command ids are open to review.
+3. **Names.** The crate name and the command ids are open to review.
 
 ## 12. Context
 
