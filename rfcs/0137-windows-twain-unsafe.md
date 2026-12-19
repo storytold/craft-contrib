@@ -32,6 +32,7 @@
 - 2.4.1 Unit tests verify TWAIN `#[repr(C, packed(2))]` struct sizes against the TWAIN 2.4 ABI for the target architecture, DPI bounds validation, and safe DIB-to-BMP validation (truncated headers, incomplete pixel data, and non-square DPI handling).
 - 2.4.2 A Windows smoke test verifies that device discovery returns `Ok` or a typed `Err` without panicking on CI runners where `TWAINDSM.dll` or hardware may be absent.
 - 2.4.3 Physical Windows hardware verification (enumerate, open, scan, cancel, and clean recovery on a subsequent scan) is recorded on the implementation PR before merge.
+- 2.4.4 Automated validation includes a test with a synthetic pre-seeded stale crash-guard marker on disk (without requiring a real driver crash) verifying that startup and background discovery do not load the TWAIN DSM, that retrying requires explicit user confirmation with an explanation of why, and that the marker clears after a clean cancel or close.
 
 ## 3. What this asks of each repository
 
