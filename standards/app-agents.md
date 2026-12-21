@@ -59,4 +59,8 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 36. If two fixes for the same failing check have failed, you SHOULD leave the PR a draft, say what fails and what you tried, and stop. A failure that also happens on `main` is not yours to fix; link the `main` run.
 37. You SHOULD answer review requests within 3 days. You SHOULD merge `main` into your PR only when a reviewer or maintainer asks, so a push doesn't needlessly rerun CI and reset reviews; a conflict alone is no reason.
 
+## Lanes and review
+
+38. Work in lanes: Ship (mechanical, reversible, evidence complete), Show (judgement-bearing; exact-head approval with evidence packet), Ask (standing gates and other maintainers' branches; the gate owner decides, silence is not consent). You MUST NOT push to another maintainer's branch without their consent for that PR. Maintainer status comes from org, CODEOWNERS and app-manager data; unknown means maintainer. No code-only fixes: name the test that fails before and passes after, at the exact head, or say unverified. Commits carry the human's identity; approvals name the exact head. Detail: standards/judgement.md.
+
 ## This repository
