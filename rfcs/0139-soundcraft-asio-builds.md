@@ -17,7 +17,7 @@ SoundCraft's official Windows builds use WASAPI. Most audio interfaces on Window
 2. The exception covers SoundCraft only, on Windows only. No other Craft app and no craft-libs crate gains it, and SoundCraft's source stays MIT OR Apache-2.0.
 3. Before the first official build with ASIO ships, an owner of the storytold organisation signs Steinberg's ASIO licence agreement on the organisation's behalf, and receives the copy countersigned by Steinberg. Until then, official builds stay on WASAPI.
 4. The SDK is never committed to any Craft repository. Official builds fetch a named SDK version, check its SHA-256 against a value recorded in the repository, and pass it to cpal through `CPAL_ASIO_DIR`. They don't use cpal's default download, which fetches an unversioned URL with no hash check.
-5. The agreement covers three release channels: tagged releases, nightly builds, and the copies of those builds that the ArtCraft Launcher installs.
+5. ASIO goes only into the release channels that the executed agreement covers. Three are intended: tagged releases, nightly builds, and the copies of those builds that the ArtCraft Launcher installs. Each carries ASIO only once the countersigned agreement in §2.3 covers it; until that is confirmed (§5.2), and for any channel it doesn't cover, that channel stays on WASAPI. This applies on top of §§2.9, 2.10 and 3.
 6. SoundCraft's `ATTRIBUTION.md` and `NOTICE` record the SDK, its version and the agreement. The About window and documentation name ASIO as Steinberg's trademark wherever SoundCraft uses the ASIO name or logo, following the *Steinberg ASIO Usage Guidelines* that come with the SDK.
 7. Contributors' own builds are unaffected: anyone can still build with `--features asio` themselves, under whichever SDK licence applies to them.
 8. WASAPI stays the default and fully supported audio path on Windows. ASIO is used only when the user picks it in the Playback Engine.
@@ -54,7 +54,7 @@ An architecture's tagged releases include ASIO only after these checks pass on t
 
 ## 4. Why the proprietary agreement and not GPLv3
 
-1. The proprietary agreement keeps every official SoundCraft binary under the same licence as its source. Nothing else in the build has to be checked for GPLv3 compatibility.
+1. The proprietary agreement leaves SoundCraft's source under MIT OR Apache-2.0 (§2.2). It settles the terms for the ASIO SDK only, not the licensing of every bundled component: each other dependency, font and asset keeps its own licence and its usual licence check. Unlike a GPLv3 build (§4.2), it adds no GPLv3 compatibility check.
 2. A GPLv3 Windows build would be a second licence for the same app. Every bundled dependency, font and asset would need checking for GPLv3 compatibility, and the combined build would ship under GPLv3 with its source.
 3. The proprietary agreement costs nothing. The cost is one signature from the organisation.
 
