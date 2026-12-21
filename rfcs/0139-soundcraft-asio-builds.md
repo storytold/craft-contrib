@@ -21,12 +21,12 @@ SoundCraft's official Windows builds use WASAPI. Most audio interfaces on Window
 6. SoundCraft's `ATTRIBUTION.md` and `NOTICE` record the SDK, its version and the agreement. The About window and documentation name ASIO as Steinberg's trademark wherever SoundCraft uses the ASIO name or logo, following the *Steinberg ASIO Usage Guidelines* that come with the SDK.
 7. Contributors' own builds are unaffected: anyone can still build with `--features asio` themselves, under whichever SDK licence applies to them.
 8. WASAPI stays the default and fully supported audio path on Windows. ASIO is used only when the user picks it in the Playback Engine.
-9. A tagged release ships with ASIO only on an architecture that has passed the validation gate in §3. Each architecture is gated on its own: x64 can ship once it passes, and Arm64 stays on WASAPI until it has passed too. x64 nightlies are the one exception, and only once the agreement is signed: they may carry ASIO before the gate passes, so testers can run it (§2.10).
-10. Nightly builds come first. Once the agreement is signed, x64 nightlies may carry ASIO so testers can run the gate. Tagged releases follow when it passes, with the results recorded in the RFC-0117 release matrix.
+9. A tagged release ships with ASIO only on an architecture that has passed the validation gate in §3. Each architecture is gated on its own: x64 can ship once it passes, and Arm64 stays on WASAPI until it has passed too. x64 nightlies are the one exception, and only once the agreement is signed: they may carry ASIO before the gate passes, so testers can run it (§2.10). "Once the agreement is signed" in this RFC means the countersigned copy in §2.3 has been received, not merely that the organisation has signed its side.
+10. Nightly builds come first. Once the countersigned agreement in §2.3 has been received, x64 nightlies may carry ASIO so testers can run the gate. Tagged releases follow when it passes, with the results recorded in the RFC-0117 release matrix.
 
 ## 3. Validation gate
 
-An architecture's tagged releases include ASIO only after these checks pass on that architecture, with the results posted on this RFC or its tracking issue. x64 nightlies may carry ASIO before then, once the agreement is signed, so these checks can be run on them (§2.10).
+An architecture's tagged releases include ASIO only after these checks pass on that architecture, with the results posted on this RFC or its tracking issue. x64 nightlies may carry ASIO before then, once the countersigned agreement in §2.3 has been received, so these checks can be run on them (§2.10).
 
 **Drivers and devices**
 1. ASIO4ALL, plus at least one native vendor driver.
