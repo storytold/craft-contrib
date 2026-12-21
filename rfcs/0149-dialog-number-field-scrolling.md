@@ -1,4 +1,4 @@
-# RFC-NNNN: Prevent accidental edits when scrolling over numeric dialog fields
+# RFC-0149: Prevent accidental edits when scrolling over numeric dialog fields
 
 ## 1. Problem
 
