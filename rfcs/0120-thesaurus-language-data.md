@@ -6,7 +6,8 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 
 1. craft-i18n's Language data gains a third kind, the **thesaurus**, beside spelling dictionaries
    and hyphenation patterns. Upstream thesauri are MyThes `.dat` files, pinned and checked like the
-   rest and shipped separately from spelling. A locale with no usable upstream thesaurus can have one
+   rest. English is committed, and a build embeds it only by opting in. Every other language is a
+   download, separate from spelling. A locale with no usable upstream thesaurus can have one
    **written here**, in the same format, under the repository's own licence.
 2. craft-proof in craft-libs reads it. Apps look synonyms up by the text's language, as they
    already check spelling, and stop carrying their own word lists.
@@ -33,15 +34,21 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 ### 3.1 Scope
 
 1. Language data is spelling dictionaries, hyphenation patterns, **thesauri** and the suite word
-   list. In RFC-0011's Decision, the first point reads "spelling dictionaries (Hunspell
-   `.aff`/`.dic`), hyphenation patterns (TeX), thesauri (MyThes `.dat`) and the suite word list",
-   "Thesaurus" is removed from its "Not in this RFC", and its thesaurus item under "Open" is
-   closed by this RFC.
+   list.
 2. The craft-i18n PR that implements this updates its `GLOSSARY.md` (Language data; a new
-   **Thesaurus** entry), `docs/language-data-format.md`, `language-data/README.md`, and adds an
-   amendment to ADR 0005, as ADR 0002 has.
+   **Thesaurus** entry), `docs/language-data-format.md` and `language-data/README.md`, and amends
+   ADR 0005 in two places:
+
+   1. "English … is committed and embedded in every build that has `CRAFT_I18N_DIR`" gains an
+      exception: the English thesaurus is committed, but only a build that opts in embeds it
+      (§3.3.4).
+   2. Thesauri for other languages are packs of their own, beside the Language pack (§3.2.4).
+
+   The checker's rule that a manifest entry can't be English ("English is embedded, not a pack")
+   stays as it is.
 3. Grammar, autocorrect and the shared User word store stay outside, as in RFC-0011.
-4. This RFC updates RFC-0011, so its PR adds `Updated by: RFC-0120` to RFC-0011.
+4. This RFC updates RFC-0011, so its PR adds `Updated by: RFC-0120` there and edits RFC-0011's
+   Decision, "Not in this RFC" and "Open" in place to match.
 
 ### 3.2 Format
 
@@ -52,14 +59,16 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    `(part of speech)|synonym|synonym…`.
 2. The `.idx` index is not shipped. It is derived from the `.dat`, and the reader builds its own
    index when it loads the file, so only one file per source has to be pinned and checked.
-3. `manifest.toml`'s `kind` gains `thesaurus` for pinned upstream files. A thesaurus written in
+3. `manifest.toml`'s `kind` gains `thesaurus` for pinned upstream files in every language except
+   English, whose file is committed (§3.3.2) and has no manifest entry. A thesaurus written in
    this repository (§3.4) is committed under `language-data/<locale>/thesaurus-local.dat` and
    uses the distinct pack role `thesaurus-local`, so both inputs can coexist in the same pack
    without colliding on `(locale, kind)` and each retains its own licence and hash.
 4. Publish a separate `thesauri.json` index using the format 1 pack fields. Each entry names
    a `<locale>-thesaurus.tar.zst` archive with its own URL, size and SHA-256, and sets
-   `thesaurus` to true and `spelling` and `hyphenation` to false. A locale needs no entry in
-   the spelling index to appear here. Existing `index.json` entries and archives stay unchanged.
+   `thesaurus` to true and `spelling` and `hyphenation` to false. English has no entry. A locale
+   needs no entry in the spelling index to appear here. Existing `index.json` entries and archives
+   stay unchanged.
    Each thesaurus archive contains one or both data files, their licences and a `pack.toml`.
    Each file has its own `[[source]]` entry:
    upstream files carry their pinned `url`, `commit`, `sha256`, `licence`, and `class`, while a
@@ -74,6 +83,9 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    Download-only. Non-commercial, research-only and unlicensed data is Excluded.
 2. At the LibreOffice revision in §8, [the English dictionary configuration][config] selects
    `en/th_en_US_v2.dat`. The [upstream README][source] identifies the US thesaurus as WordNet.
+   Commit that file unchanged as `language-data/en-us/thesaurus.dat`, as SCOWL is, with the
+   bundled licence beside it as `LICENCE-WordNet.txt`. Its `ATTRIBUTION.md` row records the pinned
+   URL, SHA-256, licence and class. It is 18.6 MB, or about 4 MB compressed in a clone.
    The [bundled licence][notice] is WordNet 2.1 (Princeton University, 2005). It permits use,
    modification and redistribution for any purpose without royalties. Preserve the full notice,
    statements and disclaimer with every copy, including embedded copies. Record attribution in
@@ -82,8 +94,14 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    to [the suite allowlist](../standards/licences.md) and craft-i18n ADR 0004, and update
    craft-i18n's CI allowlist. Use the pinned 2.1 notice in packaging and licence checks.
    The SPDX example covers WordNet 3.0 (2006).
-4. The shared default build embeds no thesaurus. WordCraft and DeckCraft opt in to English for offline
-   lookup (wordcraft#5278). Other builds may explicitly select Embeddable sources.
+4. A build embeds no thesaurus by default, even with `CRAFT_I18N_DIR` set. `CRAFT_PROOF_EMBED`,
+   including `all`, doesn't select one. A build opts in with a separate variable,
+   `CRAFT_PROOF_EMBED_THESAURUS`, a comma-separated list: `en` takes the committed English file,
+   and any other locale must name an Embeddable thesaurus pack that is already downloaded.
+   With `CRAFT_I18N_REQUIRED=1`, a named thesaurus that is missing is an error. WordCraft and
+   DeckCraft set `en` for offline lookup (wordcraft#5278).
+5. English is never downloaded. A build that doesn't opt in has an English thesaurus only from
+   the user's chosen folder or the system (§3.6.2).
 
 ### 3.4 Thesauri written here
 
@@ -91,7 +109,8 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    may be written in this repository, at `language-data/<locale>/thesaurus-local.dat`, in the
    §3.2 format. It is committed under the repository's licence (`Embeddable`), carries the
    `thesaurus-local` pack role and its own hash, and goes in that locale's thesaurus pack, not in
-   the default embedded set. This follows ADR 0005's rule for `<locale>/words.txt`: written here,
+   the default embedded set. An English one has no pack and is embedded with the English
+   thesaurus (§3.3.4). This follows ADR 0005's rule for `<locale>/words.txt`: written here,
    committed, and shipped in the pack. If a locale has only `thesaurus-local.dat` and no
    upstream manifest entries, `language-packs` still packages it as a pack (with its locale
    endonym).
@@ -112,10 +131,14 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 ### 3.5 Checks
 
 1. CI checks an upstream `thesaurus` entry in `manifest.toml` like any other manifest entry (pin,
-   size, licence, class). For a committed `thesaurus-local.dat`, offline CI checks its size
-   (1 byte to 64 MiB), `Embeddable` / repository licence, `ATTRIBUTION.md` record, and §3.5.3.
+   size, licence, class). The committed English file is checked offline on every run: its bytes
+   match the size and SHA-256 recorded in `ATTRIBUTION.md`, it parses, and at least three common
+   words, including a British spelling such as `colour`, have a meaning. Those words live in
+   the test, since `checks/` holds only manifest locales. For a committed `thesaurus-local.dat`,
+   offline CI checks its size (1 byte to 64 MiB), `Embeddable` / repository licence,
+   `ATTRIBUTION.md` record, and §3.5.3.
 2. `checks/<locale>.toml` gains a `thesaurus` array of at least three common words for every
-   locale with a published thesaurus, unless its thesaurus is excluded with
+   locale with a published thesaurus pack, unless its thesaurus is excluded with
    `thesaurus_hidden = true` and `thesaurus_reason = "..."`. Each word must have at least one
    meaning in `thesaurus.dat`, in `thesaurus-local.dat`, or in their merged result.
    With `CRAFT_I18N_FETCH=1`, the load-and-check test loads each published thesaurus through
@@ -128,10 +151,11 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 
 1. craft-proof gains a thesaurus reader. It reads both UTF-8 and the legacy 8-bit encodings
    MyThes files declare, and builds its index when it loads a file.
-2. Lookup follows the text's language (never script alone), with the same fallbacks as spelling:
-   the user's chosen folder, then an installed pack, then a system MyThes file where one exists.
-   When a pack contains both `thesaurus.dat` and `thesaurus-local.dat`, the reader merges them as
-   specified in §3.4.
+2. Lookup follows the text's language (never script alone). It looks in the user's chosen
+   folder, then an installed thesaurus pack, then the thesaurus embedded in the build, then a
+   system MyThes file where one exists. Regional locales fall back as §3.6.6 says.
+   When a pack or the build contains both `thesaurus.dat` and `thesaurus-local.dat`, the reader
+   merges them as specified in §3.4.
 3. Lookup works on NFC text and folds case only in scripts that have case. When a word is not a
    headword, the reader tries its base forms from that locale's spelling dictionary (affix
    stripping), so inflected forms find their entry.
@@ -142,21 +166,45 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    Roll out support in this order. The current font-store unpacker rejects unknown root files,
    so adding a thesaurus to an existing archive would break installation of spelling too.
 
-   1. Land both changes in craft-libs first. Teach font-store to read the new index and accept both §3.2
-      filenames in thesaurus packs and craft-proof to read them. Test both files together,
-      existing spelling packs and rejection of unknown files.
+   1. Land both changes in craft-libs first. Teach font-store to read the new index, accept both
+      §3.2 filenames in thesaurus packs and install them as §3.7.2 says. Teach craft-proof to read
+      them and to embed English on opt-in. Test both files together, existing spelling packs and
+      rejection of unknown files.
    2. Then publish the checked data and index in craft-i18n after the §3.3 licence updates.
    3. Finally, apps update their pins together, or pin compatible craft-libs before craft-i18n.
       WordCraft and DeckCraft remove their built-in lists only once offline English lookup works.
+6. In each place §3.6.2 names, the reader tries the text's own locale, then its regional fallback:
+
+   1. Every English (en-GB, en-CA, en-AU, en-NZ and the rest) falls back to the en-US
+      thesaurus. Upstream does the same: its configuration lists those locales for
+      `th_en_US_v2.dat`, and its README says en_GB uses it. The file has British headwords of its
+      own (`colour`, `organise`, `centre`), so a British word is looked up as written.
+      Base forms (§3.6.3) still come from the text's own English dictionary.
+   2. Any other regional locale falls back to its language, as ADR 0005 says: `de-at` uses `de`.
+      It never falls back to another region: `pt-br` doesn't use `pt-pt`.
 
 ### 3.7 Downloads and consent
 
-1. The English file is 18,553,257 bytes (18.6 MB) and German is 31.7 MB before compression.
-   Download each locale's thesaurus separately through font-store under the existing Language
-   data consent (craft-libs#223). Show the archive size from §3.2 before download. Installing
-   spelling never fetches a thesaurus. No additional consent prompt or setting is needed.
-2. Store and verify the two packs independently so installing, removing or failing to update
-   either leaves the other usable. Without a spelling dictionary, skip §3.6.3's base-form step.
+1. The largest thesaurus, German, is 31.7 MB before compression.
+   Download each locale's thesaurus, other than English (§3.3.5), separately through font-store
+   under the existing Language data consent (craft-libs#223). Show the archive size
+   from §3.2 before download. Installing spelling never fetches a thesaurus. No additional consent prompt or setting is needed.
+2. Store the two packs apart, so that installing, removing or failing to update either leaves the
+   other usable. font-store replaces `language-packs/<locale>/` whole and keys its record by
+   locale, so a thesaurus pack never goes there:
+
+   | | Language pack (unchanged) | Thesaurus pack |
+   |---|---|---|
+   | Folder | `<store>/language-packs/<locale>/` | `<store>/thesaurus-packs/<locale>/` |
+   | Installed record, keyed by locale | `language-packs.json` | `thesaurus-packs.json` |
+   | Cached index | `language-packs.json` | `thesauri.json` |
+
+   A separate root, rather than `language-packs/<locale>-thesaurus/`, keeps the folder name equal
+   to `pack.toml`'s `locale`, which craft-proof requires. It also keeps apps on an older
+   craft-libs that share the store from reporting the folder as a broken pack.
+3. font-store gives the folder as `thesaurus_packs_dir()`, and apps pass it to craft-proof's new
+   `set_thesaurus_packs_dir`, beside `set_packs_dir`. `set_packs_dir` keeps its meaning and never
+   looks for thesauri. Without a spelling dictionary, skip §3.6.3's base-form step.
 
 ## 4. What this asks of each app
 
