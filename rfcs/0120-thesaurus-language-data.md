@@ -21,7 +21,7 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 2. RFC-0011 left the thesaurus out, and named it the likeliest item to bring back. It also listed
    what that takes: a format, its licences and a reader in craft-libs. This RFC answers those three.
 3. The data exists for many languages. At the LibreOffice/dictionaries commit the manifest
-   already pins (`4f1df64b`), there are 31 MyThes files. They cover among others ar, bg, ca,
+   already pins (`4f1df64b`), there are 32 MyThes files. They cover among others ar, bg, ca,
    cs, da, de, en, es, fr, hu, id, it, mr, ne, nb, pl, pt-br, pt-pt, ro, ru, sk, sl, sv and uk.
    Most are 0.1–18.6 MB, and the largest (de) is 31.7 MB, within craft-proof's 64 MiB file
    limit. Two (lv, nn) are near-empty stubs of under 1.1 KB.
@@ -56,7 +56,8 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    `thesaurus.dat`. A thesaurus written in this repository (§3.4) is published beside it under
    the distinct name `thesaurus-local.dat`. The first line of either file names its encoding. Each
    entry is a `word|count` line followed by `count` meaning lines of the form
-   `(part of speech)|synonym|synonym…`.
+   `(part of speech)|synonym|synonym…`. Upstream files vary from that form, and §3.2.5 says how
+   each variant is read.
 2. The `.idx` index is not shipped. It is derived from the `.dat`, and the reader builds its own
    index when it loads the file, so only one file per source has to be pinned and checked.
 3. `manifest.toml`'s `kind` gains `thesaurus` for pinned upstream files in every language except
@@ -75,6 +76,26 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    committed `thesaurus-local.dat` records its repository path, `sha256`, `licence`, and
    `class` without an upstream `url` or `commit`. A locale that has only `thesaurus-local.dat`
    (and no upstream manifest entries) omits `thesauri.json`'s `source` and `pack.toml`'s `upstream`.
+5. The reader accepts the forms the pinned files use, without changing the files:
+
+   | Form | Example | Seen in | Read as |
+   |---|---|---|---|
+   | Bracketed label | `(noun)\|…`, `[n]\|…` | en, it, id | Part of speech, then synonyms |
+   | `-` or empty first field | `-\|…`, `\|…` | de, es, pl, cs, da, sv | Synonyms with no part of speech |
+   | Bare label | `น.\|…`, `prep\|…` | th, ro | Part of speech, then synonyms |
+   | Label joined to a synonym | `(Sinônimo)anexar\|…` | pt-br, uk | The label, then the rest of that field as the first synonym |
+   | No separator | `home` | mr | One synonym with no part of speech |
+
+   1. A byte order mark before the encoding name is ignored (mr, ru), and so is space around a
+      field. Empty fields are dropped, and a synonym repeated in one line is kept once.
+   2. A headword that appears more than once (de has about 5,000) keeps the meanings of every
+      entry, in file order. Exact duplicates are emitted once, as in §3.4.2.
+   3. A `word|count` line starts a new entry even when the previous count promised more lines. A
+      stray line between entries is skipped and counted. Neither fails the file.
+   4. A meaning with no part of speech is a normal result, and apps show it without a label.
+   5. A bracketed part at the start or end of a synonym is a note, returned apart from the
+      synonym's text: `(див.) азбука`, `latschen (ugs., salopp)`, `color (generic term)`. Apps may
+      show the note but insert only the text. A field that is only a note isn't a synonym.
 
 ### 3.3 Licences
 
@@ -143,9 +164,21 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    meaning in `thesaurus.dat`, in `thesaurus-local.dat`, or in their merged result.
    With `CRAFT_I18N_FETCH=1`, the load-and-check test loads each published thesaurus through
    craft-proof's reader and checks those words. If the thesaurus fails or is hidden, record
-   `thesaurus_reason` and omit its archive and index entry. Spelling still ships.
+   `thesaurus_reason` and omit the upstream file. If the locale has a `thesaurus-local.dat` that
+   passes on its own, the pack ships with that file alone; otherwise omit its archive and index
+   entry. Spelling still ships.
 3. A file written here is checked offline on every CI run: it parses, its first line is `UTF-8`,
-   its text is NFC, and every headword has at least one meaning.
+   its text is NFC, and every headword has at least one meaning. Each of its meaning lines starts
+   with `(part of speech)|` or `-|`; it uses no other §3.2.5 form.
+4. craft-proof has an offline test for each §3.2.5 form and rule. The §3.5.2 load-and-check test
+   loads every published upstream file unchanged, reports the lines it skipped, and fails if they
+   are more than 1 in 1,000.
+5. The load-and-check test also checks the language of a thesaurus whose locale isn't written in
+   Latin script. It fails if more than 1% of headwords are in another script or have a synonym
+   that is. Such an upstream file is hidden with `thesaurus_hidden` and a `thesaurus_reason` until
+   upstream fixes it, and a local file can still ship (§3.5.2). The reader
+   doesn't filter it, and the pinned file isn't edited. This check can't see foreign words in the
+   locale's own script.
 
 ### 3.6 Reader
 
@@ -188,7 +221,8 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 1. The largest thesaurus, German, is 31.7 MB before compression.
    Download each locale's thesaurus, other than English (§3.3.5), separately through font-store
    under the existing Language data consent (craft-libs#223). Show the archive size
-   from §3.2 before download. Installing spelling never fetches a thesaurus. No additional consent prompt or setting is needed.
+   from §3.2 before download. Installing spelling never fetches a thesaurus. No additional
+   consent prompt or setting is needed.
 2. Store the two packs apart, so that installing, removing or failing to update either leaves the
    other usable. font-store replaces `language-packs/<locale>/` whole and keys its record by
    locale, so a thesaurus pack never goes there:
@@ -226,9 +260,15 @@ Sources checked on 2026-12-09. None can be published under ADR 0004:
 | LibreOffice/dictionaries `hi_IN`, `gu_IN` | Spelling only, no thesaurus | — |
 
 Marathi (`mr_IN/th_mr_IN_v2.dat`) and Nepali (`ne_NP/th_ne_NP_v2.dat`) do have upstream
-thesauri, but those cover only Marathi and Nepali; script alone never chooses a thesaurus. For
-example, Hindi returns "no thesaurus for this language" until a Hindi source is installed; it does
-not return Marathi or Nepali synonyms. Hindi and Gujarati would be the first locales with thesauri
+thesauri, but those cover only Marathi and Nepali; script alone never chooses a thesaurus. The
+Marathi file mixes in English: 4,387 of its 34,294 headwords are English, and 78% of all its
+headwords have at least one English synonym (`घर` lists `home` and `universe`). It fails §3.5.5, so
+it starts hidden. Until upstream fixes it or a Marathi list is written here (§3.4), Marathi returns
+"no thesaurus for this language" unless the user's folder or the system has one. The Nepali file
+has no such words, and neither do the Arabic, Bulgarian, Russian, Thai and Ukrainian files.
+
+Hindi returns "no thesaurus for this language" until a Hindi source is installed; it does not
+return Marathi or Nepali synonyms. Hindi and Gujarati would be the first locales with thesauri
 written here, by native speakers, following §3.4.
 
 ## 6. Alternatives
