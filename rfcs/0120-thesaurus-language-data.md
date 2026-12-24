@@ -93,9 +93,17 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    3. A `word|count` line starts a new entry even when the previous count promised more lines. A
       stray line between entries is skipped and counted. Neither fails the file.
    4. A meaning with no part of speech is a normal result, and apps show it without a label.
-   5. A bracketed part at the start or end of a synonym is a note, returned apart from the
-      synonym's text: `(див.) азбука`, `latschen (ugs., salopp)`, `color (generic term)`. Apps may
-      show the note but insert only the text. A field that is only a note isn't a synonym.
+   5. Brackets in a synonym stay in its text unless they hold a known note. Position can't tell
+      the two apart: `(nicht) wieder abgeben` needs its `(nicht)`, while the `(див.)` in
+      `(див.) азбука` only means "see". craft-proof keeps a list of note labels for each locale,
+      taken from its pinned file, such as `ugs.` and `salopp` (de), `див.` (uk) and
+      `generic term` and `antonym` (en). A bracket at the start or end of a synonym is a note only
+      when every comma-separated part of it is on that list. The locale's list applies to every
+      source in §3.6.2, including files in the user's folder or on the system.
+   6. A note is returned apart from the synonym's text. Apps may show it but insert only the text,
+      so `latschen (ugs., salopp)` inserts `latschen`. A field that is only a note isn't a synonym.
+      Any other bracket is shown and inserted as written, so a label missing from the list leaves
+      extra text but never changes the meaning.
 
 ### 3.3 Licences
 
@@ -170,9 +178,10 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 3. A file written here is checked offline on every CI run: it parses, its first line is `UTF-8`,
    its text is NFC, and every headword has at least one meaning. Each of its meaning lines starts
    with `(part of speech)|` or `-|`; it uses no other §3.2.5 form.
-4. craft-proof has an offline test for each §3.2.5 form and rule. The §3.5.2 load-and-check test
-   loads every published upstream file unchanged, reports the lines it skipped, and fails if they
-   are more than 1 in 1,000.
+4. craft-proof has an offline test for each §3.2.5 form and rule, including that
+   `(nicht) wieder abgeben` keeps its `(nicht)`. The §3.5.2 load-and-check test loads every
+   published upstream file unchanged, reports the lines it skipped, and fails if they are more
+   than 1 in 1,000.
 5. The load-and-check test also checks the language of a thesaurus whose locale isn't written in
    Latin script. It fails if more than 1% of headwords are in another script or have a synonym
    that is. Such an upstream file is hidden with `thesaurus_hidden` and a `thesaurus_reason` until
