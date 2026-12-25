@@ -104,6 +104,11 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
       so `latschen (ugs., salopp)` inserts `latschen`. A field that is only a note isn't a synonym.
       Any other bracket is shown and inserted as written, so a label missing from the list leaves
       extra text but never changes the meaning.
+   7. An antonym is never returned as a synonym. Each locale's list also says which labels mean
+      antonym. Such a label either follows one word, as in `table d'hote (antonym)` (en, ca, es, is,
+      sk), or labels a whole line, as in `(антоним)|…` (ru) and `[ant]|…` (id). The reader returns
+      those words as antonyms, apart from the synonyms. Only an exact label counts: `(ant Helvecia)`
+      (gl) gives an older name, not an antonym.
 
 ### 3.3 Licences
 
@@ -147,7 +152,7 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    reader loads both, decodes each to UTF-8 NFC, and merges them. When both files have the same
    headword, upstream meanings come first and local meanings are appended; `thesaurus-local.dat`
    never removes or replaces upstream meanings. An exact duplicate meaning line (same part of
-   speech and normalized synonym list) is emitted once. Additions go into `thesaurus-local.dat`;
+   speech, normalized synonym list and normalized antonym list) is emitted once. Additions go into `thesaurus-local.dat`;
    removing or replacing an incorrect upstream meaning must go upstream, never into the upstream
    file in this repository (ADR 0004).
 3. Lists are written from the writer's own knowledge of the language. They are never copied or
@@ -179,9 +184,9 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    its text is NFC, and every headword has at least one meaning. Each of its meaning lines starts
    with `(part of speech)|` or `-|`; it uses no other §3.2.5 form.
 4. craft-proof has an offline test for each §3.2.5 form and rule, including that
-   `(nicht) wieder abgeben` keeps its `(nicht)`. The §3.5.2 load-and-check test loads every
-   published upstream file unchanged, reports the lines it skipped, and fails if they are more
-   than 1 in 1,000.
+   `(nicht) wieder abgeben` keeps its `(nicht)` and that neither antonym form reaches the
+   synonyms. The §3.5.2 load-and-check test loads every published upstream file unchanged, reports
+   the lines it skipped, and fails if they are more than 1 in 1,000.
 5. The load-and-check test also checks the language of a thesaurus whose locale isn't written in
    Latin script. It fails if more than 1% of headwords are in another script or have a synonym
    that is. Such an upstream file is hidden with `thesaurus_hidden` and a `thesaurus_reason` until
@@ -201,9 +206,10 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 3. Lookup works on NFC text and folds case only in scripts that have case. When a word is not a
    headword, the reader tries its base forms from that locale's spelling dictionary (affix
    stripping), so inflected forms find their entry.
-4. A result groups synonyms by meaning and part of speech, and says which of three states
-   applies: no thesaurus for this language, no entry for this word, or meanings found. Apps show
-   the first two differently ([app-agents.md](../standards/app-agents.md) rule 15).
+4. A result groups synonyms by meaning and part of speech, keeps antonyms apart (§3.2.5.7), and says
+   which of three states applies: no thesaurus for this language, no synonyms for this word, or
+   synonyms found. A word with only antonyms is in the second state. Apps show the first two
+   differently ([app-agents.md](../standards/app-agents.md) rule 15).
 5. Apps reach the thesaurus only through craft-proof and add no thesaurus data of their own.
    Roll out support in this order. The current font-store unpacker rejects unknown root files,
    so adding a thesaurus to an existing archive would break installation of spelling too.
@@ -294,8 +300,9 @@ written here, by native speakers, following §3.4.
 
 ## 7. Open
 
-1. **Antonyms and related words.** MyThes has no antonym field beyond what upstream writes into
-   meaning lines. Whether to extend the format for files written here is left open.
+1. **Antonyms and related words.** The reader keeps the antonyms upstream marks out of the synonyms
+   (§3.2.5.7). Whether apps show them, and whether files written here can mark antonyms and related
+   words, is left open.
 2. **Web build.** As with spelling, the web build is English-only until the font store works
    there.
 
