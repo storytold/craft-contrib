@@ -22,6 +22,8 @@ The most important documents:
 
 - [RFC-0000: How we make decisions](rfcs/0000-decision-process.md) — the decision process itself, including how accepted decisions are changed
 - [App agents](standards/app-agents.md) — the shared rules for agents in every Craft repository ([RFC-0072](rfcs/0072-shared-agents-md.md))
+- [Judgement](standards/judgement.md) — lanes (Ship, Show, Ask), holds and evidence for agent work ([RFC-0150](rfcs/0150-judgement-at-agent-speed.md))
+- [Gate registry](standards/gate-registry.md) — class holds, app managers and automation accounts that the judgement rules read
 - [Claims](standards/claims.md) — claiming issues and duplicate pull requests
 - [Pull requests](standards/pull-requests.md) — shape, description and review
 - [Releases](standards/releases.md) — stable release handoff, checks and PR template
