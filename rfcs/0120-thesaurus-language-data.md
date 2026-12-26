@@ -109,6 +109,15 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
       sk), or labels a whole line, as in `(антоним)|…` (ru) and `[ant]|…` (id). The reader returns
       those words as antonyms, apart from the synonyms. Only an exact label counts: `(ant Helvecia)`
       (gl) gives an older name, not an antonym.
+   8. A file may give translations on purpose. The Marathi file does: `सैतान` lists `devil` and
+      `demon` beside its Marathi synonyms, so that a writer also sees the English word. Each
+      locale's list says whether its files do this and in which language. Only `mr` does, with
+      English. For such a locale, a word written only in Latin script is English and any other word,
+      including one that mixes scripts, is in the locale's language. Words in the headword's own
+      language are its synonyms. The rest are returned as translations, apart from the synonyms and
+      once per headword, and a line with nothing else isn't a meaning. So `सैतान` has `devil` as a
+      translation, while the file's English headword `devil` has `demon` as a synonym and `सैतान`
+      as a translation.
 
 ### 3.3 Licences
 
@@ -185,14 +194,19 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
    with `(part of speech)|` or `-|`; it uses no other §3.2.5 form.
 4. craft-proof has an offline test for each §3.2.5 form and rule, including that
    `(nicht) wieder abgeben` keeps its `(nicht)` and that neither antonym form reaches the
-   synonyms. The §3.5.2 load-and-check test loads every published upstream file unchanged, reports
-   the lines it skipped, and fails if they are more than 1 in 1,000.
+   synonyms, nor does a translation in the Marathi file, for a Marathi or an English headword.
+   The §3.5.2 load-and-check test loads every published upstream file unchanged, reports the lines
+   it skipped, and fails if they are more than 1 in 1,000.
 5. The load-and-check test also checks the language of a thesaurus whose locale isn't written in
    Latin script. It fails if more than 1% of headwords are in another script or have a synonym
    that is. Such an upstream file is hidden with `thesaurus_hidden` and a `thesaurus_reason` until
    upstream fixes it, and a local file can still ship (§3.5.2). The reader
    doesn't filter it, and the pinned file isn't edited. This check can't see foreign words in the
    locale's own script.
+   For a locale whose file gives translations on purpose (§3.2.5.8), Latin-script headwords and the
+   translations don't count towards that 1%, but the check also fails if any headword has no word in
+   the locale's own script. A locale joins that list only when the file's author or its
+   documentation says the words are intended, never just to pass this check.
 
 ### 3.6 Reader
 
@@ -206,10 +220,11 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 3. Lookup works on NFC text and folds case only in scripts that have case. When a word is not a
    headword, the reader tries its base forms from that locale's spelling dictionary (affix
    stripping), so inflected forms find their entry.
-4. A result groups synonyms by meaning and part of speech, keeps antonyms apart (§3.2.5.7), and says
-   which of three states applies: no thesaurus for this language, no synonyms for this word, or
-   synonyms found. A word with only antonyms is in the second state. Apps show the first two
-   differently ([app-agents.md](../standards/app-agents.md) rule 15).
+4. A result groups synonyms by meaning and part of speech, keeps antonyms (§3.2.5.7) and
+   translations (§3.2.5.8) apart, and says which of three states applies: no thesaurus for this
+   language, no synonyms for this word, or synonyms found. A word with only antonyms or
+   translations is in the second state. Apps show the first two differently
+   ([app-agents.md](../standards/app-agents.md) rule 15).
 5. Apps reach the thesaurus only through craft-proof and add no thesaurus data of their own.
    Roll out support in this order. The current font-store unpacker rejects unknown root files,
    so adding a thesaurus to an existing archive would break installation of spelling too.
@@ -261,6 +276,8 @@ Updates: [RFC-0011](0011-language-data-in-craft-i18n.md)
 2. Follow §3.6.5 when updating pins and retiring built-in lists.
 3. Show "no thesaurus for this language" and "no synonyms for this word" as different states,
    in the GUI and in automation results.
+4. If you show translations (§3.2.5.8), put them after the synonyms under their language's name, such
+   as "English" or "Marathi", and never among the synonyms.
 
 ## 5. Hindi and Gujarati: why §3.4 is needed
 
@@ -276,10 +293,10 @@ Sources checked on 2026-12-09. None can be published under ADR 0004:
 
 Marathi (`mr_IN/th_mr_IN_v2.dat`) and Nepali (`ne_NP/th_ne_NP_v2.dat`) do have upstream
 thesauri, but those cover only Marathi and Nepali; script alone never chooses a thesaurus. The
-Marathi file mixes in English: 4,387 of its 34,294 headwords are English, and 78% of all its
-headwords have at least one English synonym (`घर` lists `home` and `universe`). It fails §3.5.5, so
-it starts hidden. Until upstream fixes it or a Marathi list is written here (§3.4), Marathi returns
-"no thesaurus for this language" unless the user's folder or the system has one. The Nepali file
+Marathi file also gives English words: 4,387 of its 34,294 headwords are English, and 23,700 of the
+others list at least one English word (`घर` lists `home` and `universe`). Its author
+[added them on purpose][marathi], as translations. Every Marathi headword has Marathi synonyms
+too, so the file ships unchanged and the reader keeps translations apart (§3.2.5.8). The Nepali file
 has no such words, and neither do the Arabic, Bulgarian, Russian, Thai and Ukrainian files.
 
 Hindi returns "no thesaurus for this language" until a Hindi source is installed; it does not
@@ -318,3 +335,4 @@ written here, by native speakers, following §3.4.
 [source]: https://github.com/LibreOffice/dictionaries/blob/4f1df64b2e8e14751aa7c2205d170ca016071315/en/README_en_GB_thes.txt
 [notice]: https://github.com/LibreOffice/dictionaries/blob/4f1df64b2e8e14751aa7c2205d170ca016071315/en/WordNet_license.txt
 [spdx]: https://spdx.org/licenses/WordNet.html
+[marathi]: https://github.com/storytold/craft-contrib/pull/120#issuecomment-8084182919
