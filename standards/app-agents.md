@@ -20,7 +20,7 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 ## Changing code
 
 8. A PR SHOULD cover one issue and change nothing the fix does not need, except refactors; open an issue for other bugs found. Moving code and changing behaviour SHOULD be separate PRs so a move reviews as a move.
-9. Reusable parsers, codecs, protocols and widgets SHOULD live in storytold/craft-libs: extend it, don't add an app copy. A move is its own PR keeping behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
+9. UI SHOULD start from the shared components in storytold/craft-libs. What one app needs SHOULD stay in that app: change the shared component's look, behaviour or content from the app's own code, or build your own from its public pieces (craft-libs docs/craft-framework.md 4.6 lists the ways). Parsers, codecs, protocols and widgets that several apps need SHOULD live in craft-libs: use them, don't add an app copy. When a second app needs what one app has, move it to craft-libs in its own PR keeping behaviour, limits, attribution and tests. When an app can't reach what it needs, the craft-libs change SHOULD be the general hook or piece that is missing, not an option for that one case. An app SHOULD NOT depend on another app's crates.
 10. Git dependencies SHOULD come only from storytold, with every storytold/craft-libs crate at one `rev` merged on its `main`; a `rev` move is its own PR.
 11. Apps SHOULD be Rust only: no handwritten JavaScript or TypeScript, Tauri, Electron or webview.
 12. Calendar dates SHOULD use `chrono`; code SHOULD NOT hand-roll calendar or UTC math.
