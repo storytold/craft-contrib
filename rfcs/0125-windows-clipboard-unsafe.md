@@ -12,7 +12,7 @@
 
 1.4 `AGENTS.md` (rule 13) allows `unsafe` only in modules that "This repository" names, and no Craft repository names one for the clipboard. An agent or a contributor therefore cannot add the call, and a change to that rule is an RFC (rule 2).
 
-1.5 Reading a clipboard format is not specific to one app: any Craft app that pastes a picture from a spreadsheet needs the same call. `AGENTS.md` rule 9 sends reusable code to `storytold/craft-libs`, and RFC-0137 (`storytold/craft-contrib#137`, not yet merged) does the same for scanners: one bounded crate there, with every app keeping `unsafe_code = "forbid"`. A module named in each app would put the same `unsafe` code in several repositories, each reviewed and fixed separately.
+1.5 Reading a clipboard format is not specific to one app: any Craft app that pastes a picture from a spreadsheet needs the same call. `AGENTS.md` rule 9 sends reusable code to `storytold/craft-libs`, and RFC-0137 (`storytold/craft-contrib#137`, merged on 20 December) does the same for scanners: one bounded crate there, with every app keeping `unsafe_code = "forbid"`. A module named in each app would put the same `unsafe` code in several repositories, each reviewed and fixed separately.
 
 ## 2. Decision
 
@@ -26,7 +26,7 @@
 - 2.2.4 The size of what it copies is checked before the allocation, against the limit the caller passes (CADCRAFT passes the limit its metafile reader has: 64 MB). A larger object gives `None`.
 - 2.2.5 It has no other `unsafe` use and no `extern` block of its own.
 
-2.3 All other crates of `storytold/craft-libs` and all Craft apps keep `unsafe_code = "forbid"`.
+2.3 This RFC grants no `unsafe` permission outside the module of 2.1. It does not change an exception that was reviewed and merged separately (such as the scanning module of RFC-0137). Every other crate of `storytold/craft-libs`, and every Craft app without such an exception, keeps `unsafe_code = "forbid"`.
 
 2.4 A test in `storytold/craft-libs` reads a metafile written to the clipboard by the same test (Windows only) and checks that the bytes round-trip, that an empty clipboard and a format that is absent both give `None`, and that an object over the limit gives `None`.
 
@@ -61,5 +61,5 @@
 ## 6. References
 
 - `AGENTS.md` rules 2, 9, 10, 13, 23.
-- RFC-0137 (`storytold/craft-contrib#137`, not yet merged): the same shape for Windows scanning.
+- RFC-0137 (`storytold/craft-contrib#137`, merged): the same shape for Windows scanning.
 - CADCRAFT pull requests: an OLE2FRAME shows its bitmap; an OLE2FRAME shows its Enhanced Metafile; paste a clipboard picture as an embedded object.
