@@ -59,4 +59,8 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 36. If two fixes for the same failing check have failed, you SHOULD leave the PR a draft, say what fails and what you tried, and stop. A failure that also happens on `main` is not yours to fix; link the `main` run.
 37. You SHOULD answer review requests within 3 days. You SHOULD merge `main` into your PR only when a reviewer or maintainer asks, so a push doesn't needlessly rerun CI and reset reviews; a conflict alone is no reason.
 
+## Lanes and review
+
+38. Work in lanes. Your pull request MUST name its lane in a line `Lane: Ship`, `Lane: Show` or `Lane: Ask`. When unsure, the higher lane applies. A change of lane MUST be commented, never made silently. Ship is a reversible change of a type listed in standards/judgement.md, with complete evidence: it MUST NOT merge without your operator's authorisation and an independent approval at the exact head. Show is judgement-bearing: it MUST have an independent approval at the exact head and its evidence. Ask is a standing gate: you MUST stop and ask the gate owner, and silence is not consent. A `hold` or `needs decision` label, or a class hold in standards/gate-registry.md, MUST block every merge. You MUST NOT push to someone else's pull-request branch without their written consent on that pull request. Evidence: you MUST name the test that fails before and passes after, at the exact head, or cite the testing.md exemption and how you checked it, or say unverified. Provenance: you MUST record yourself as a Co-authored-by trailer or in the pull request description, and a bare tool identity MUST NOT be the commit author. Detail: standards/judgement.md.
+
 ## This repository
