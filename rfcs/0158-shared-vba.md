@@ -28,13 +28,13 @@
 
 ## 4. Review and integration sequence
 
-4.1. Review the [Windows wrappers](https://github.com/storytold/craft-libs/pull/12224), then the [bridge move](https://github.com/Matheus-TestUser1/craft-libs/pull/1), [runtime move](https://github.com/Matheus-TestUser1/craft-libs/pull/3) and [runtime regression fixes](https://github.com/Matheus-TestUser1/craft-libs/pull/2). Dependent stages currently target community-fork branches so their diffs remain separate; move/recreate the next upstream unit after its prerequisite is accepted. Moving code and behaviour corrections remain distinct review units.
+4.1. Review the [Windows wrappers](https://github.com/storytold/craft-libs/pull/12224), [process bridge](https://github.com/storytold/craft-libs/pull/12267) and [interpreter](https://github.com/storytold/craft-libs/pull/12268) as separate upstream drafts. The bridge can be reviewed independently. The interpreter needs the Windows wrappers for that platform. Reconcile the lockfile additions when integrating the second crate. The [initial bridge move](https://github.com/Matheus-TestUser1/craft-libs/pull/1), [interpreter move](https://github.com/Matheus-TestUser1/craft-libs/pull/3) and [behaviour fixes](https://github.com/Matheus-TestUser1/craft-libs/pull/2) remain available for historical comparison.
 
 4.2. Review the [GridCraft workbook host](https://github.com/Matheus-TestUser1/gridcraft/pull/1), [editor/debugger](https://github.com/Matheus-TestUser1/gridcraft/pull/2), [documentation](https://github.com/Matheus-TestUser1/gridcraft/pull/4) and [host regression fix](https://github.com/Matheus-TestUser1/gridcraft/pull/3) separately. The original #5892 remains draft as the integration checkpoint.
 
 4.3. Keep [CI setup](https://github.com/storytold/gridcraft/pull/6030) and [translations](https://github.com/storytold/craft-i18n/pull/1081) separate. Feature UI uses English keys and fallback. Translation availability does not imply language/accessibility acceptance.
 
-4.4. The original import added six clock allowances; one unused allowance was removed. The five remaining native exceptions cover bridge execution/cancellation budgets, bridge request deadline excluding explicit UI/debug waits, broker receive deadline, starting the broker request deadline and the SQLite progress-handler budget. Each remains disclosed; maintainers must accept the exceptions or choose a shared clock API. This proposal does not approve them or disguise them behind a facade.
+4.4. The import originally introduced six native clock lint allowances. The unused allowance was removed, followed by four redundant allowances for bridge and broker deadlines under the craft-libs lint policy. The deadlines still apply. One native exception remains in the GridCraft SQLite progress handler to limit execution time. Maintainers must decide whether to accept this exception or select a shared clock API.
 
 ## 5. Verification and acceptance gates
 
