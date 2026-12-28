@@ -34,7 +34,7 @@
 
 4.3. Keep [CI setup](https://github.com/storytold/gridcraft/pull/6030) and [translations](https://github.com/storytold/craft-i18n/pull/1081) separate. Feature UI uses English keys and fallback. Translation availability does not imply language/accessibility acceptance.
 
-4.4. The import originally introduced six native clock lint allowances. The unused allowance was removed, followed by four redundant allowances for bridge and broker deadlines under the craft-libs lint policy. The deadlines still apply. One native exception remains in the GridCraft SQLite progress handler to limit execution time. Maintainers must decide whether to accept this exception or select a shared clock API.
+4.4. The import originally introduced six native clock lint allowances. The unused allowance was removed, followed by four redundant allowances for bridge and broker deadlines under the craft-libs lint policy. The deadlines still apply. GridCraft now uses its existing native macro stopwatch in the SQLite progress handler. This preserves the time limit and removes the last of the six new allowances.
 
 ## 5. Verification and acceptance gates
 
@@ -52,7 +52,7 @@
 
 6.2. Confirm the refusal policy for agent-origin execution and whether any separate amendment to existing standards is required for normal-user execution.
 
-6.3. Agree the review/dependency sequence, native-clock decision and acceptance gates. Each intermediate submitted source must state what ran and what did not; the combined final-source results cannot certify every intermediate stage.
+6.3. Agree the review sequence, dependency integration and acceptance gates. Each intermediate submitted source must state what ran and what did not; the combined final-source results cannot certify every intermediate stage.
 
 6.4. Follow RFC-0000: a maintainer starts the applicable comment period, requests affected-maintainer reviews and makes the decision after the required period and approvals. This draft records no maintainer approval, resolved objection, comment-period start or accepted release.
 
