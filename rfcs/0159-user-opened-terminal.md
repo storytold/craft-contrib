@@ -1,4 +1,4 @@
-# RFC-NNNN: A terminal panel the user opens may run PowerShell
+# RFC-0159: A terminal panel the user opens may run PowerShell
 
 Updates: [RFC-0102](0102-no-script-hosts.md), [RFC-0072](0072-shared-agents-md.md)
 

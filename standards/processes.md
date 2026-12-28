@@ -2,7 +2,7 @@
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 
-The rules for code that starts another program, from [RFC-0102](../rfcs/0102-no-script-hosts.md) and [RFC-NNNN](../rfcs/NNNN-user-opened-terminal.md), in short form. They apply to apps, the launcher, installers (MSI custom actions, package scripts) and helpers in every Craft repository; the shared `AGENTS.md` links this file. They don't apply to CI workflows, test scripts, test code or developer tooling such as `xtask`, which never ship. A wording fix is an ordinary pull request. Changing a rule needs an RFC that updates RFC-0102.
+The rules for code that starts another program, from [RFC-0102](../rfcs/0102-no-script-hosts.md) and [RFC-0159](../rfcs/0159-user-opened-terminal.md), in short form. They apply to apps, the launcher, installers (MSI custom actions, package scripts) and helpers in every Craft repository; the shared `AGENTS.md` links this file. They don't apply to CI workflows, test scripts, test code or developer tooling such as `xtask`, which never ship. A wording fix is an ordinary pull request. Changing a rule needs an RFC that updates RFC-0102.
 
 ## Rules
 
@@ -11,7 +11,7 @@ The rules for code that starts another program, from [RFC-0102](../rfcs/0102-no-
 3. **Elevation.** On Windows, only these MAY run elevated: `msiexec.exe`, `winget.exe` from the App Installer package (its Microsoft signature checked, never resolved from `PATH`), and a signed helper of our own that `## This repository` names. On every platform, an app or launcher MUST NOT elevate itself. Elevation on macOS and Linux is RFC-0102's open question 2.
 4. **Programs by full path.** On Windows, a system program SHOULD be started by the path from the system directory API, not by name through `PATH`.
 5. **Windows without a window.** A console program MAY be started without a console window (`CREATE_NO_WINDOW`) when the user sees its result in our UI. A window hidden on purpose is never a reason to break rules 1–3.
-6. **A terminal the user opens.** On Windows, an app whose `## This repository` names its terminal panel MAY start PowerShell in that panel, under all the conditions in [RFC-NNNN](../rfcs/NNNN-user-opened-terminal.md) §2. In short: the user starts each session and sees it; it is never elevated and is started by full path; the command line is constant and at most carries one plain-text setup command; only the user types into it; it ends with the app; and it is checked against Microsoft Defender before release.
+6. **A terminal the user opens.** On Windows, an app whose `## This repository` names its terminal panel MAY start PowerShell in that panel, under all the conditions in [RFC-0159](../rfcs/0159-user-opened-terminal.md) §2. In short: the user starts each session and sees it; it is never elevated and is started by full path; the command line is constant and at most carries one plain-text setup command; only the user types into it; it ends with the app; and it is checked against Microsoft Defender before release.
 
 ## Existing code
 
