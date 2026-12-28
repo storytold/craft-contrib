@@ -38,7 +38,7 @@ Each repository's `AGENTS.md` starts with a copy of [standards/app-agents.md](st
 
 ## How a decision is made (the short version)
 
-1. Anyone opens a pull request that adds a file like `rfcs/0159-short-title.md`, called an **RFC** (Request for Comments), or that edits an accepted RFC or standard, called an **amendment**.
+1. Anyone opens a pull request that adds a file like `rfcs/NNNN-short-title.md`, called an **RFC** (Request for Comments), or that edits an accepted RFC or standard, called an **amendment**.
 2. A maintainer starts a **comment period** by posting its end date on the pull request: usually **3 days**, or **7 days** for big decisions (adding or removing an app, or changing the process itself).
 3. Everyone comments. This is where the real work happens.
 4. After the period, the pull request merges when a maintainer (not the author) approves it and no maintainer's objection is left unresolved.
@@ -59,7 +59,7 @@ See the [open pull requests](https://github.com/storytold/craft-contrib/pulls) f
 
 Questions are comments too. If an RFC is hard to understand, saying so is valuable — it means the text needs work.
 
-**Open an RFC.** If you want to make a new decision, add `rfcs/0159-short-title.md` in a pull request. Its number is the pull request's number: once the PR is open, rename the file and set `RFC-0159` in its heading and the PR title. If the author doesn't, the maintainer who merges it does. Describe the problem first and the solution second, say which apps it affects, and number the sections and paragraphs as [RFC-0000](rfcs/0000-decision-process.md) does.
+**Open an RFC.** If you want to make a new decision, add `rfcs/NNNN-short-title.md` in a pull request. Its number is the pull request's number: once the PR is open, rename the file and set `RFC-NNNN` in its heading and the PR title. If the author doesn't, the maintainer who merges it does. Describe the problem first and the solution second, say which apps it affects, and number the sections and paragraphs as [RFC-0000](rfcs/0000-decision-process.md) does.
 
 **Amend an RFC or standard.** To change an accepted rule, edit its RFC or standard in place in a pull request, and say in the description what changes and why. It is decided the same way as an RFC ([RFC-0000](rfcs/0000-decision-process.md) §1.2).
 
