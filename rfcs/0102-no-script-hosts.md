@@ -2,6 +2,8 @@
 
 Updates: [RFC-0072](0072-shared-agents-md.md)
 
+Updated by: [RFC-NNNN](NNNN-user-opened-terminal.md)
+
 Related: [craft-libs#565](https://github.com/storytold/craft-libs/issues/565), [pdfcraft#8791](https://github.com/storytold/pdfcraft/pull/8791), [craft-launcher#1737](https://github.com/storytold/craft-launcher/pull/1737)
 
 ## Summary
