@@ -38,7 +38,8 @@ labels, so they need a written meaning.
      installer);
    - `support`: not a development issue (how-to, installation, account);
    - `in progress`: an open PR already works on this problem, and it is
-     linked. Check it before starting (RFC-0003, RFC-0004);
+     linked. Check it before starting (RFC-0003 and
+     [standards/claims.md](../standards/claims.md));
    - `spam`, `no action needed`: as named;
    - `fixed`: the problem no longer happens on `main`; the fixing PR or commit
      is linked in a comment, which also says whether it is in a release yet;
@@ -48,10 +49,13 @@ labels, so they need a written meaning.
      merges, closes or replaces the item until a maintainer removes the label;
    - `security`: a real security hole is fixed or reported, or the item is
      security hardening. A crash or hang on a malformed file is a bug, not
-     `security`;
-   - `ignored claim`: set on a PR that ignored a live claim, with a warning
-     (RFC-0004). It is added to every repository with the first claim warning,
-     so one search finds it.
+     `security`. A suspected vulnerability that is not fixed yet is reported
+     privately, not worked through on a public issue with this label;
+     [RFC-0133](https://github.com/storytold/craft-contrib/pull/133) is
+     settling that process;
+   - `ignored claim`: set by a maintainer on a PR, with a warning, as
+     [standards/claims.md](../standards/claims.md) describes. It is added to
+     every repository with the first claim warning, so one search finds it.
 2. **Type** (set by AutoCraft, one per item): `bugfix`, `performance`,
    `missing feature`, `small extra`, `plugin candidate`, `infra`, with the
    meanings in AutoCraft's rules. On apps where AutoCraft sets the type,
@@ -129,14 +133,15 @@ labels, so they need a written meaning.
      fixed on `main` (the comment links the fix and says whether a release has
      it), and anything the bot didn't close. Someone with the Triage role may
      do these simple closes; anything disputed or security-related goes to a
-     maintainer (RFC-0009 defines the roles). AutoCraft closes only when a
-     maintainer with write access tells it to, and then acts as that person.
+     maintainer (the [glossary](../README.md#glossary) defines both roles).
+     AutoCraft closes only when a maintainer with write access tells it to, and
+     then acts as that person.
    - Every close comment says why.
 
 ## Alternatives
 
 - **Priority only from maintainers.** Accurate, but maintainers are the
-  bottleneck already (RFC-0009).
+  bottleneck already.
 - **No difficulty label.** Then every contributor re-reads the same issues to
   find something they can do.
 - **The bot only suggests every close.** Safest against a wrong close, but
