@@ -49,6 +49,10 @@ You SHOULD also build the app on your own machine, run the tests that cover the 
 
 You SHOULD open a pull request as a draft only while the work is unfinished, and SHOULD mark it ready as soon as it is done and the checks pass. Reviewers do not look at drafts.
 
+## Maintainer approval
+
+A pull request needs a maintainer's approval. Pull requests authored by a maintainer SHOULD be approved by at least one other maintainer when the pull request is large or contains breaking changes.
+
 ## After opening
 
 1. **Review responses.** You SHOULD respond within 3 days to an actionable review request. A reminder comes at 7 days, and a maintainer MAY close the pull request at 14.

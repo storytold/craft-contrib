@@ -58,5 +58,6 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 35. You SHOULD NOT commit scratch files or your agent tool's own files (`.claude/`, `.cursor/`), or pass `--no-verify`.
 36. If two fixes for the same failing check have failed, you SHOULD leave the PR a draft, say what fails and what you tried, and stop. A failure that also happens on `main` is not yours to fix; link the `main` run.
 37. You SHOULD answer review requests within 3 days. You SHOULD merge `main` into your PR only when a reviewer or maintainer asks, so a push doesn't needlessly rerun CI and reset reviews; a conflict alone is no reason.
+38. A PR needs a maintainer's approval. PRs authored by a maintainer SHOULD be approved by at least one other maintainer when the PR is large or contains breaking changes.
 
 ## This repository
