@@ -28,7 +28,7 @@ The description SHOULD be short, in this order:
 4. The cause.
 5. What changed and why. If there is more than one part, what each part contains and how to review it.
 6. The test: its name and what it checks.
-7. Verification: what ran and where (CI, a test run, a check in the app), and what did not run. A check that did not run MUST NOT be reported as passed.
+7. Verification: what was built and run, and where (your machine or CI); whether a person tried the change in the app, and on which platform; and what was not done. A check that did not run MUST NOT be reported as passed, and an agent's check MUST NOT be reported as a person's.
 
 Reviewers check the description against this list, and a maintainer MAY ask for a missing section; no CI check enforces it.
 
@@ -42,6 +42,8 @@ You SHOULD review the diff against the issue:
 - the test (if one is required) fails with the fix reverted (run it once that way);
 - nothing unrelated changed;
 - the description is true.
+
+You SHOULD also build the app on your own machine, run the tests that cover the change, and use the change in the app by hand, above all if you are new to the project. CI confirms a result you have already seen; it is not the first build. If you could not do part of this, open the pull request anyway and say which part.
 
 ## Drafts
 
