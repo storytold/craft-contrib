@@ -19,7 +19,7 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 
 ## Changing code
 
-8. A PR SHOULD cover one issue and change nothing the fix does not need, except refactors; open an issue for other bugs found. Moving code and changing behaviour SHOULD be separate PRs so a move reviews as a move.
+8. A PR SHOULD be easy to review. Related changes SHOULD go together, not in a PR each; a large PR is fine when a reviewer can take it one part at a time and its description says how. Unrelated changes SHOULD stay out; open an issue for unrelated bugs you find.
 9. Reusable parsers, codecs, protocols and widgets SHOULD live in storytold/craft-libs: extend it, don't add an app copy. A move is its own PR keeping behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
 10. Git dependencies SHOULD come only from storytold, with every storytold/craft-libs crate at one `rev` merged on its `main`; a `rev` move is its own PR.
 11. Apps SHOULD be Rust only: no handwritten JavaScript or TypeScript, Tauri, Electron or webview.
