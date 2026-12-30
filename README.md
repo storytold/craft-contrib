@@ -4,6 +4,8 @@
 
 The Craft apps — PhotoCraft, WordCraft, EffectCraft, VectorCraft and the rest — share one set of rules and one way to make decisions together. This repository holds both. It contains no application code.
 
+**Craft Conventions has moved.** The engineering guides from [`storytold/craft-conventions`](https://github.com/storytold/craft-conventions) now live in [`craft-contrib/conventions/`](conventions/README.md). Please propose updates here.
+
 **Anyone can take part.** You do not need a special role, an invitation, or a merged pull request. Comments from users, developers and newcomers are all welcome — they are the point of this repository.
 
 ## What are the Craft apps?
@@ -17,6 +19,7 @@ The Craft apps are a suite of independent creative applications for desktop and 
 | `rfcs/` | Decision documents. Each one proposes a change and records why it was accepted. |
 | `AGENTS.md` | Notes for agents working in this repository. |
 | `standards/` | `app-agents.md` and `app-accessibility.md`, copied into Craft repositories, and the longer rules they link. |
+| [`conventions/`](conventions/README.md) | Engineering defaults for [language choices](conventions/language_preference.md), [Rust](conventions/rust.md), [Craft IDs](conventions/craft_id.md) and [secrets](conventions/secrets.md). |
 
 The most important documents:
 
