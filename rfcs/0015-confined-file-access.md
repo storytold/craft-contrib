@@ -65,7 +65,7 @@ The copies already disagree, and the gaps show up in the same places:
 2. An agent entry point (`<app>-cli mcp`, and any other headless automation
    entry point) is confined. It refuses to start unless both a read root and
    a write root are set. An unset root is a refusal of the feature, not
-   unrestricted access.
+   unrestricted access. Item 9 has the one exception.
 3. A desktop launch that is not an agent entry point is unchanged when
    neither flag is present. If either flag is present, that process is
    confined, and an access whose root was not set is refused.
@@ -122,6 +122,15 @@ The copies already disagree, and the gaps show up in the same places:
    This covers links that exist when the file is opened. It doesn't cover a
    link that another process adds to an open file, so a root must not be
    writable by anyone the boundary protects against.
+9. An app may offer one setting that lets its agent entry points start with
+   neither root. The setting is off by default, and only a person can turn it
+   on: an agent, a script, a plug-in, a command or an imported settings file
+   can't. While it is on, an entry point started with neither root is not
+   confined. An entry point started with either root still follows item 2, so
+   it needs both and is confined to them. While the setting is off, item 2
+   applies to every entry point. Turning it off also ends unconfined access
+   for entry points that are already running. In connected mode, the setting
+   of the app that receives the connection counts (RFC-0090 §2.4).
 
 ### 2. What is checked
 

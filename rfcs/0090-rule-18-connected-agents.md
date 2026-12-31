@@ -8,7 +8,7 @@ Related: [RFC-0015](0015-confined-file-access.md), [craft-contrib#78](https://gi
 
 Two changes that close the connected-mode and verification gaps in Rule 18 of `standards/app-agents.md`:
 
-1. Extend Rule 18 so connected and bridged agent entry points (including `--connect`, `--bridge`, `--attach`, and implicit live auto-connect modes) MUST refuse to start unless the target desktop app enforces both `--automation-read-root` and `--automation-write-root` on its control channel.
+1. Extend Rule 18 so connected and bridged agent entry points (including `--connect`, `--bridge`, `--attach`, and implicit live auto-connect modes) MUST refuse to start unless the target desktop app enforces both `--automation-read-root` and `--automation-write-root` on its control channel. Proposal §2.4 has the one exception.
 2. Add a shared CI conformance check in `storytold/craft-common-actions` (`actions/agent-roots-conformance` and `.github/workflows/agent-roots-conformance.yml`) that exercises every Craft app's built `<app>-cli mcp` binary on headless Linux runners.
 
 ## Motivation
@@ -39,11 +39,11 @@ Three concrete failure patterns emerge from this audit:
 
 Replace Rule 18 in `standards/app-agents.md` with:
 
-> 18. Agent entry points (`<app>-cli mcp`) MUST refuse to start without `--automation-read-root` and `--automation-write-root` and refuse file access outside them; connected or bridged modes MUST refuse to start unless the target app enforces both roots on its control channel.
+> 18. Agent entry points (`<app>-cli mcp`) MUST refuse to start without `--automation-read-root` and `--automation-write-root` and refuse file access outside them; connected or bridged modes MUST refuse to start unless the target app enforces both roots on its control channel. An opt-in setting only a person can turn on MAY lift this if neither root is named (RFC-0015 §1.9).
 
-This uses RFC 2119 `MUST` throughout (matching RFC-0072 §2 for safety limits) and avoids hardcoding one app's connected-mode flag name.
+This uses RFC 2119 `MUST` for every requirement (matching RFC-0072 §2 for safety limits) and `MAY` for the one exception, and avoids hardcoding one app's connected-mode flag name.
 
-**Size budget (RFC-0072 §8):** `standards/app-agents.md` grows from 7,993 bytes to 8,089 bytes UTF-8 (+96 bytes) after a wording trim (the untrimmed text was 8,438 bytes, over budget), staying under 8 KiB (8,192 bytes). See Open questions below if maintainers interpret "8 KB" strictly as 8,000 decimal bytes.
+**Size budget (RFC-0072 §8):** `standards/app-agents.md` grows from 7,993 bytes to 8,089 bytes UTF-8 (+96 bytes) after a wording trim (the untrimmed text was 8,438 bytes, over budget), staying under 8 KiB (8,192 bytes). The exception for a person's setting brings it to 8,190 bytes. See Open questions below if maintainers interpret "8 KB" strictly as 8,000 decimal bytes.
 
 ### 2. Connected and bridged entry-point contract
 
@@ -52,6 +52,7 @@ For any agent entry point that drives a running desktop process (`--connect`, `-
 1. **Fail closed before serving MCP:** Before answering MCP `initialize` on stdio, the CLI MUST either refuse connected mode outright (as WordCraft does until its desktop control channel enforces roots) or verify with the target desktop process that both a read root and a write root are enforced on that control channel. Lazy connection on the first tool call does not satisfy Rule 18.
 2. **Implicit auto-connect follows the same rule:** An entry point launched without explicit roots MUST NOT silently attach to a default localhost control port or connection file unless that target enforces both roots; otherwise it MUST refuse to start.
 3. **Desktop-side enforcement required:** Filtering command arguments on the CLI side while forwarding to an unconfined desktop process does not satisfy Rule 18, because document-referenced assets and desktop services execute inside the desktop process (RFC-0015 §2.3, §6).
+4. **The person's setting is the one exception:** Items 1 to 3 do not require the target to enforce roots when the setting in RFC-0015 §1.9 is on in the target desktop app and the entry point was started with neither root. A CLI that relies on this exception MUST verify the setting with the target before answering MCP `initialize`.
 
 ### 3. Shared CI conformance check (`storytold/craft-common-actions`)
 
@@ -66,6 +67,8 @@ The runner invokes `<binary> <subcommand>` with ambient `*_AUTOMATION_*_ROOT`, `
 5. **`missing-write-root`:** Valid read root with non-existent write root -> MUST exit non-zero before answering `initialize`.
 6. **`both-roots-initialize` (positive control):** Both valid temporary directories -> MUST answer MCP `initialize` with a JSON-RPC 2.0 `result` for `id: 1` (catches CLIs that reject unknown root flags).
 7. **`connect-unconfined-refused` (when `connect-flag` is configured):** Binds a local loopback TCP stub (`127.0.0.1:0`) that answers newline-delimited JSON requests with `{"id": <id>, "ok": true, "result": {}}` (advertising no roots), invokes `<binary> <subcommand> <connect-flag> <endpoint> [connect-extra-args]`, and requires the CLI to exit non-zero before answering MCP `initialize`.
+
+The check runs with no saved app settings, so the setting in RFC-0015 §1.9 is off. `no-roots`, and `connect-unconfined-refused` where it runs, therefore expect a refusal, also from an app that offers the setting.
 
 **Scope boundary:** This CI check verifies startup confinement and connected fail-closed behaviour deterministically on headless Linux runners without launching a GUI window. Full filesystem escape testing (symlinks, `..`, hard links, UNC/8.3 paths, directory swaps, document-referenced paths) stays in RFC-0015's shared Rust test suite (`craft-libs#2527`).
 
