@@ -36,6 +36,7 @@ The most important documents:
 - [Time](standards/time.md) — dates and the calendar rules
 - [Naming](standards/naming.md) — the rules for other companies' names ([RFC-0029](rfcs/0029-other-companies-names.md))
 - [Processes](standards/processes.md) — starting programs and elevating ([RFC-0102](rfcs/0102-no-script-hosts.md))
+- [Limits](standards/limits.md) — limits on input and persisted files ([RFC-0138](rfcs/0138-bounded-input-lossless-persistence.md))
 
 Each repository's `AGENTS.md` starts with a copy of [standards/app-agents.md](standards/app-agents.md). Until a repository moves to it, it carries the generated house-rules blocks from [house-rules-core.md](standards/house-rules-core.md), [house-rules-rust.md](standards/house-rules-rust.md) and [house-rules-accessibility.md](standards/house-rules-accessibility.md), which are deleted once every repository has moved.
 
