@@ -123,14 +123,46 @@ The copies already disagree, and the gaps show up in the same places:
    link that another process adds to an open file, so a root must not be
    writable by anyone the boundary protects against.
 9. An app may offer one setting that lets its agent entry points start with
-   neither root. The setting is off by default, and only a person can turn it
-   on: an agent, a script, a plug-in, a command or an imported settings file
-   can't. While it is on, an entry point started with neither root is not
-   confined. An entry point started with either root still follows item 2, so
-   it needs both and is confined to them. While the setting is off, item 2
-   applies to every entry point. Turning it off also ends unconfined access
-   for entry points that are already running. In connected mode, the setting
-   of the app that receives the connection counts (RFC-0090 §2.4).
+   neither root. The setting is off by default. While it is on, an entry point
+   started with neither root is not confined. An entry point started with
+   either root still follows item 2, so it needs both and is confined to them.
+   While the setting is off or has expired, item 2 applies to every entry
+   point. The following safeguards are REQUIRED:
+   a. **Person-only enablement.** The setting MUST be turned on only by a
+      person acting in the running app's GUI, or by an OS-level confirmation
+      that the app presents. It MUST NOT be turned on by editing a settings
+      file, a CLI flag, an environment variable, a registry or plist entry, a
+      sync, an import, a plug-in, a script, an agent or a command. A stored
+      value with no recorded GUI enablement MUST be treated as off.
+   b. **Confirmation naming the scope.** Enabling MUST show a confirmation that
+      states: this app only; agent entry points will start unconfined with
+      access to every file the user account can reach; the setting stays on
+      until it is turned off or expires. The confirmation MUST say that no
+      agent, document or message should ask the person to enable it, and that
+      enabling it at another party's request defeats this boundary. Wording
+      SHOULD be neutral. Enabling MUST be an explicit confirm action, not a
+      bare toggle.
+   c. **Expiry.** The setting MUST expire 30 days after it was enabled. Expiry
+      turns it off. A person MAY renew it in the GUI, through the confirmation
+      in (b). Thirty days is long enough that ordinary use is not interrupted
+      by repeated prompts, and short enough that a forgotten opt-in does not
+      stay live indefinitely.
+   d. **Scope.** The setting is per app. Enabling it in one app MUST NOT enable
+      any other app, and the UI MUST say so.
+   e. **Visibility and audit.** While the setting is on, the app MUST show a
+      persistent indicator in its UI. Each unconfined session MUST state its
+      unconfined status in the MCP `initialize` result or startup output, and
+      MUST log it with the start time and entry point. Enabling, disabling and
+      expiry MUST each write an audit log entry.
+   f. **Revocation.** Turning it off, or expiry, ends unconfined access for
+      running entry points. Their next file-access tool call MUST fail closed
+      with an error that names the setting. The session MAY continue only if
+      roots are then provided under item 2; otherwise it MUST exit or refuse
+      further file access. Turning it off MAY be done by any of the paths in
+      (a), because only enabling needs a person.
+   g. **Connected mode.** In connected mode, the setting of the app that
+      receives the connection counts. The CLI MUST re-check it before each
+      session's `initialize` (RFC-0090 §2.4).
 
 ### 2. What is checked
 
