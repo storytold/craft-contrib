@@ -22,8 +22,9 @@ in a row; this RFC writes the rule down.
    no rule about which of three different situations it served: refusing
    hostile input, bounding the work, and deciding what stays in a file.
 4. The StencilCraft maintainer decided the policy for profiles on
-   storytold/stencilcraft#200 (option A below). This RFC asks whether it is
-   the policy for every app.
+   storytold/stencilcraft#200: a limit guards the entry gates only, and
+   loading and saving never trim. This RFC asks whether it is the policy for
+   every app.
 
 ## 2. What the libraries already do
 

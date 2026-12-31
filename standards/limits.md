@@ -42,12 +42,14 @@ The rules for limits on input and on what a persisted file keeps, from [RFC-0138
 6. **A limit is a named constant with an owner and a reason,** documented
    where it is defined and listed in the pull request. A limit a user can
    reasonably need to raise is a setting, and the warning names it.
-7. **Tests.** Each persisted list has a load-then-save test with more
-   entries than its limit, checking that nothing is lost. Each persisted file
-   has a test one byte over its read ceiling, checking that the file is
-   unchanged after the app runs and saves. A test for a gate follows the keep
-   rule in [testing.md](testing.md): a refusal that is one comparison gets no
-   boundary test, and a gate that interacts with other state does.
+7. **Tests.** Each persisted list under a soft limit has a load-then-save
+   test with more entries than the limit, checking that nothing is lost. Each
+   persisted file has a test one byte over its read ceiling, checking that the
+   file is unchanged after the app runs and saves. Refusing over a format
+   limit (rule 2) and cutting a list that exists to forget (rule 5) are gates.
+   A test for a gate follows the keep rule in [testing.md](testing.md): a
+   refusal that is one comparison gets no boundary test, and a gate that
+   interacts with other state does.
 8. **Cost.** Work at a gate is linear, or near-linear, in the input: identities
    are computed once and indexed. A gate that is quadratic in a hostile input is
    a defect even with a limit, because the limit may be raised.
