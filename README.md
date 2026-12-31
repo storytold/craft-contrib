@@ -4,6 +4,8 @@
 
 The Craft apps — PhotoCraft, WordCraft, EffectCraft, VectorCraft and the rest — share one set of rules and one way to make decisions together. This repository holds both. It contains no application code.
 
+**Craft Conventions has moved.** The engineering guides from [`storytold/craft-conventions`](https://github.com/storytold/craft-conventions) now live in [`craft-contrib/conventions/`](conventions/README.md). Please propose updates here.
+
 **Anyone can take part.** You do not need a special role, an invitation, or a merged pull request. Comments from users, developers and newcomers are all welcome — they are the point of this repository.
 
 ## What are the Craft apps?
@@ -16,7 +18,8 @@ The Craft apps are a suite of independent creative applications for desktop and 
 | --- | --- |
 | `rfcs/` | Decision documents. Each one proposes a change and records why it was accepted. |
 | `AGENTS.md` | Notes for agents working in this repository. |
-| `standards/` | `app-agents.md`, the shared rules copied into every Craft repository's `AGENTS.md`, and the longer rules it links. |
+| `standards/` | `app-agents.md` and `app-accessibility.md`, copied into Craft repositories, and the longer rules they link. |
+| [`conventions/`](conventions/README.md) | Engineering defaults for [language choices](conventions/language_preference.md), [Rust](conventions/rust.md), [Craft IDs](conventions/craft_id.md) and [secrets](conventions/secrets.md). |
 
 The most important documents:
 
@@ -24,10 +27,12 @@ The most important documents:
 - [App agents](standards/app-agents.md) — the shared rules for agents in every Craft repository ([RFC-0072](rfcs/0072-shared-agents-md.md))
 - [Claims](standards/claims.md) — claiming issues and duplicate pull requests
 - [Pull requests](standards/pull-requests.md) — shape, description and review
+- [Releases](standards/releases.md) — stable release handoff, checks and PR template
 - [Testing](standards/testing.md) — the test rules ([RFC-0071](rfcs/0071-test-rules.md))
 - [Clean room](standards/clean-room.md) — where knowledge, assets and fixtures may come from
 - [Licences](standards/licences.md) — the licence allowlist, fonts and vendored code
 - [Accessibility](standards/accessibility.md) — the full accessibility standard
+- [App accessibility](standards/app-accessibility.md) — the shared user-facing statement copied into each Craft application's `ACCESSIBILITY.md` ([RFC-0086](rfcs/0086-accessibility-statements.md))
 - [Time](standards/time.md) — dates and the calendar rules
 - [Naming](standards/naming.md) — the rules for other companies' names ([RFC-0029](rfcs/0029-other-companies-names.md))
 - [Processes](standards/processes.md) — starting programs and elevating ([RFC-0102](rfcs/0102-no-script-hosts.md))
@@ -62,6 +67,14 @@ Questions are comments too. If an RFC is hard to understand, saying so is valuab
 **Amend an RFC or standard.** To change an accepted rule, edit its RFC or standard in place in a pull request, and say in the description what changes and why. It is decided the same way as an RFC ([RFC-0000](rfcs/0000-decision-process.md) §1.2).
 
 **Fix small things.** Typos, broken links and wording clarifications that do not change a rule's meaning can be ordinary pull requests. They still need a maintainer's approval.
+
+## Related projects
+
+Projects outside the Craft suite that follow parts of its rules. They are not Craft apps: they share no code with the suite, and the maintainers take on no work for them.
+
+| Project | What it is |
+| --- | --- |
+| [GuitarCRAFT](https://github.com/walterfr/GuitarCraft) | Guitar tablature and score editor and player for Android and Windows, written in Kotlin with Compose Multiplatform. Opens .gp3–.gp5, .gpx, .gp and MusicXML files. Discussed in [#115](https://github.com/storytold/craft-contrib/pull/115). |
 
 ## Glossary
 
