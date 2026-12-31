@@ -1,4 +1,4 @@
-# RFC-NNNN — Shared style guides, version 1
+# RFC-0163 — Shared style guides, version 1
 
 ## 1. The problem
 
