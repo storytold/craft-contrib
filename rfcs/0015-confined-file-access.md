@@ -107,7 +107,9 @@ The copies already disagree, and the gaps show up in the same places:
    still has to land inside the root.
 6. A relative path is resolved against the first write root, or the first
    read root when there's no write root. (This replaces EffectCraft's
-   "absolute paths only" rule.)
+   "absolute paths only" rule.) While an entry point runs unconfined under
+   item 9, a relative path given to a command is resolved against the entry
+   point's working directory, including in connected mode.
 7. A refusal is an error that names the path, the access (read or write) and
    the roots. It never falls back to a default location.
 8. Hard links are refused, because resolving a path can't reveal them. A hard
@@ -133,7 +135,8 @@ The copies already disagree, and the gaps show up in the same places:
       that the app presents. It MUST NOT be turned on by editing a settings
       file, a CLI flag, an environment variable, a registry or plist entry, a
       sync, an import, a plug-in, a script, an agent or a command. A stored
-      value with no recorded GUI enablement MUST be treated as off.
+      value with no record that a person enabled it in one of these two ways
+      MUST be treated as off.
    b. **Confirmation naming the scope.** Enabling MUST show a confirmation that
       states: this app only; agent entry points will start unconfined with
       access to every file the user account can reach; the setting stays on
@@ -165,6 +168,9 @@ The copies already disagree, and the gaps show up in the same places:
       session's `initialize` (RFC-0090 §2.4).
 
 ### 2. What is checked
+
+This section doesn't apply to an entry point while it runs unconfined under
+item 9 of section 1.
 
 The confined open sits where files are opened. A check that returns a path,
 followed by a later open of that path, is not this contract: the directory
@@ -203,7 +209,8 @@ Under RFC-0010's "security boundaries" exception, `craft-libs` gets a
 `confine` crate. The crate has:
 
 - `Confinement { read, write }`, built from the parsed flags. Building it
-  for an agent entry point fails if either root is unset.
+  for an agent entry point fails if either root is unset. An entry point
+  builds no `Confinement` while it runs unconfined under item 9 of section 1.
 - `open_read(path)`, `open_write(path)` and `create(path)`, each returning
   `Result<OpenFile, Refusal>`. One call resolves, compares and opens or
   creates, and it returns a handle. The caller uses the handle. It does not
