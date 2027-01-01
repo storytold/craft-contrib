@@ -48,6 +48,20 @@ A repository MAY enforce a shorter list in its configuration (`deny.toml`); its 
 - A pull request that adds an MPL-2.0 dependency SHOULD name the crate and the apps that ship it.
 - A package that ships MPL-2.0 code MUST tell users where to get that code's source and MUST keep its licence and notice files.
 
+## LGPL-3.0 CI actions
+
+This section is an exception for one use of `LGPL-3.0`. It does not add `LGPL-3.0` to the allowlist. It covers third-party GitHub Actions, and equivalent CI step programs, that run only in CI and are used unmodified. When this amendment was written, the action it was written for was `SonarSource/sonarqube-auth-action`, whose repository licence is `LGPL-3.0`:
+
+- Such an action MUST run only in CI. It MUST NOT be shipped in a release, MUST NOT be linked into or copied into our code, and MUST NOT be a dependency of any built artefact.
+- Its output MUST be reports, status or tokens. No `LGPL-3.0` code may enter an artefact. An action that embeds its code in a build output or a release artefact is out of scope of this section and MUST NOT be used under it.
+- `LGPL-3.0` remains barred for dependencies, vendored code and shipped components. Nothing in this section permits it there, and no other identifier is allowed because of it.
+- An action used under this section MUST be pinned by its full commit SHA, not by a tag or branch. The consuming repository's `ATTRIBUTION.md` MUST record the action, its version and its licence. The licence MUST be reviewed each time the pin is updated.
+- A modified or forked action MUST NOT be used under this section until a maintainer approves it on the pull request. Its source MUST be published under `LGPL-3.0`. The upstream action SHOULD be used wherever it serves the purpose.
+- A use that existed before this section is grandfathered only once it is recorded in `ATTRIBUTION.md`. A new use MUST cite this section in its pull request.
+- This section does not allow anyone to read an action's source for implementation work. [clean-room.md](clean-room.md) rule 4 still applies.
+
+This section states how Craft reads `LGPL-3.0` for these uses. It is not legal advice.
+
 ## Vendored and ported code
 
 Code copied, vendored or ported from another project MUST keep its upstream copyright and licence notice and MUST get an `ATTRIBUTION.md` row with its source URL, commit and licence. Apache-2.0 code MUST keep its `NOTICE`, and changed files MUST be marked as changed.
