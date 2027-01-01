@@ -77,8 +77,23 @@ to compile into every build by default.
 pattern of storytold/craft-fonts:
 
 - `icons/<category>/<key>.svg`: the icon files;
-- `icons/manifest.json`: each icon's key, title, category, author, SPDX licence
-  identifier, source, upstream path and pin, and SHA-256;
+- `icons/manifest.json`: one row per icon, holding everything the credit
+  record in §3.5 needs, so an app can fill that record from the row alone:
+  - key, title, category and SHA-256;
+  - `author`, as the source names them;
+  - `copyright_notice`, such as "© CSHL, OICR and EBI" or "© 2016 DBCLS
+    TogoTV", or empty for `CC0-1.0` icons, which carry none;
+  - `licence`, the SPDX identifier, and `licence_url`, the licence's own page
+    (https://creativecommons.org/licenses/by/4.0/ or
+    https://creativecommons.org/publicdomain/zero/1.0/). The URL is stored
+    rather than worked out by each app, and a test checks that it matches the
+    identifier;
+  - `source`, the upstream path, the pin (commit, or archive date for DBCLS)
+    and `source_url`, a link to the file at that pin;
+  - `modified`, true or false, and `modification`, a short description when
+    true. For `brain_anatomy.svg` it reads "Converted from UTF-16 to UTF-8;
+    the XML encoding declaration changed to match." Every other icon at the
+    pinned commit is unmodified (§1.3);
 - `ATTRIBUTION.md` and `NOTICE`, carried over from LabCanvas and kept per icon;
 - `tools/`: the catalogue script, changed to fetch from the pinned commits
   rather than from `main`, and a script that writes the attribution rows and
@@ -89,7 +104,10 @@ pattern of storytold/craft-fonts:
   `docs/integration.md`; they read the checkout in `build.rs`;
 - `crates/craft-icons-tests`: tests that check each file's SHA-256, that every
   manifest row has a matching `ATTRIBUTION.md` row, that every licence is on
-  the allowlist, and that every SVG parses with resvg.
+  the allowlist, that every SVG parses with resvg, and that every row has the
+  credit fields above: a `licence_url` matching its identifier, a
+  `copyright_notice` for each `CC-BY-4.0` icon, a `source_url`, and a
+  `modification` whenever `modified` is true.
 
 3.2. **An optional build input, as craft-fonts is.** Apps SHOULD build and run
 with `CRAFT_ICONS_DIR` unset, and then not offer the science icons. Anything
@@ -121,8 +139,10 @@ credit the icons' authors, so the credits have to outlast the library.
 
 - When an app places an icon, it MUST store the artwork and a credit record in the
   document: the icon's key, title, author, copyright notice, source link, SPDX
-  licence identifier, licence link and whether the artwork was changed. The record
-  holds the text itself, not only a key to look up.
+  licence identifier, licence link and whether the artwork was changed, with the
+  description of the change if it was. The app copies these from the icon's
+  manifest row (§3.1), which it compiled in (§3.3). The record holds the text
+  itself, not only a key to look up.
 - "Copy credits", or whatever the app calls its list of credits, MUST be made from
   the records in the document. So it gives the same credits in a build without the
   icons, in one that bundles other icons, and after an icon is renamed or retired.
@@ -165,8 +185,12 @@ sachinharle/labcanvas at commit `db775e87c02bea6f35155fddfb4042c57071958a`
 (v0.1.2), and nothing from a later commit. It leaves out the two icons named in
 §1.6, changes the licence fields to SPDX identifiers and pins the script's
 downloads to the upstream commits in §1.2. For the DBCLS files, which have no
-revisions, the script checks the recorded SHA-256. The pull request lists the
-imported keys, so a reviewer can compare them with the manifest at that commit.
+revisions, the script checks the recorded SHA-256. It also fills the credit
+fields in §3.1: `copyright_notice` from the credit line each source requires
+(§1.2), `licence_url` from the identifier, `source_url` from the pin, and
+`modified` and `modification` from `ATTRIBUTION.md`, which records the one
+changed file. The pull request lists the imported keys, so a reviewer can
+compare them with the manifest at that commit.
 
 4.2. A second pull request adds the `craft-icons` crate and its tests.
 
