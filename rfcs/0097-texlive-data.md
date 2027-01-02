@@ -137,7 +137,8 @@ app, so they are not a dependency, asset or vendored code.
        freely use, modify and/or distribute this file."
      - `generic/hyph-utf8/patterns/txt/hyph-en-{us,gb}.{pat,hyp}.txt`:
        no header; the same patterns as the two `.tex` files, as plain
-       lists.
+       lists. The manifest records them under the terms of the `.tex` file
+       whose patterns and exceptions they hold.
    - latexconfig (2 files):
      - `latex/latexconfig/epstopdf-sys.cfg`: "Public domain."
      - `latex/latexconfig/lualatexiniconfig.tex`: "Manuel
@@ -207,7 +208,8 @@ None of these licences reaches TeXCraft's own code, or retex's.
    - MUST carry each licence's text, and a manifest of each package's
      licences. For a package with no licence in TeX Live's catalogue, the
      manifest gives the terms of each file and where they come from: the
-     file's header or, for a file that states none, a confirmation from
+     file's header or, for a file that states none, the header of the file
+     in the same package whose content it holds, or a confirmation from
      upstream that the manifest cites;
    - MUST carry the complete source of its GPL and LGPL files, and of each
      package whose terms allow distribution only with the source: the
@@ -232,7 +234,7 @@ None of these licences reaches TeXCraft's own code, or retex's.
 5. **Clean room.** `standards/clean-room.md` §1.4 gets one sentence after
    "You MUST NOT link, bundle or ship them.":
 
-   > TeX Live data, as [licences.md](licences.md) defines it, MAY be
+   > TeX Live data, as [licences.md](../standards/licences.md#tex-live-data) defines it, MAY be
    > shipped as a separate file beside an app; you still MUST NOT read its
    > GPL or LGPL files.
 
@@ -241,8 +243,9 @@ None of these licences reaches TeXCraft's own code, or retex's.
    kpathsea's, algorithms). pgf, beamer and translator may be read under
    their LPPL licence.
 6. **Where the rule lives.** `standards/licences.md` gets a "TeX Live
-   data" section with points 1, 2 and 3, after its paragraph on language
-   data, and a link to the clean-room exception.
+   data" section with points 1, 2 and 3 and a link to the clean-room
+   exception, and a sentence after its paragraph on language data that
+   points to it. The pull request of this RFC makes both changes.
 
 ## 6. Shipping beside the app
 
