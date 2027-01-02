@@ -2,7 +2,7 @@
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 
-These rules apply to every test in the Craft repositories, written by a person or an agent. `AGENTS.md` carries the short form and links here. Changing a rule needs an RFC.
+These rules apply to every test in the Craft repositories, written by a person or an agent. `AGENTS.md` carries the short form and links here. Changing a rule follows [RFC-0000](../rfcs/0000-decision-process.md) §1.2.
 
 ## Which sections to read
 

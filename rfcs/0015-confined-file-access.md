@@ -1,7 +1,8 @@
 # RFC-0015: Confined file access for agents
 
-Related: RFC-0009 (shared infrastructure, "security boundaries"), RFC-0012
-(command-line conventions) and RFC-0004 (duplicate PRs), all still proposals; storytold/effectcraft#2131 (audit F-11).
+Related: RFC-0010 (shared infrastructure, "security boundaries"), RFC-0003 (claiming issues) and
+standards/claims.md (duplicate pull requests), all accepted; RFC-0018 (command-line conventions), accepted;
+storytold/effectcraft#2131 (audit F-11).
 
 ## Summary
 
@@ -39,8 +40,8 @@ The copies already disagree, and the gaps show up in the same places:
   in 0.19.0. The hosted BridgeCraft image pins EffectCraft 0.21.1
   (adikshan11/bridgecraft#66), which is after that fix.
 - **Flags that do nothing.** A FilmCraft build once accepted the flags and
-  ignored them, so `--help` alone doesn't prove a build is confined. RFC-0012's
-  proposed "reject unknown flags" rule would cover the parsing. This RFC covers what the
+  ignored them, so `--help` alone doesn't prove a build is confined. RFC-0018's
+  "reject unknown flags" rule covers the parsing. This RFC covers what the
   flags must do.
 - **Code and network.** Each app decides on its own whether scripts, plug-ins,
   running programs, URL fetches and control ports are allowed while confined.
@@ -74,14 +75,32 @@ The copies already disagree, and the gaps show up in the same places:
    `..` is collapsed. Symbolic links are followed, and so are Windows
    junctions. The comparison is of the resolved components, so a root of
    `/sandbox` does not allow `/sandbox-other`, and the string the caller
-   passed is not what is compared. On a case-insensitive file system the
-   comparison is case-insensitive. A differently-cased spelling of a path
-   inside a root is that same path and is allowed. A different directory
+   passed is not what is compared. Names are compared exactly, because
+   resolving an existing name gives it its real spelling. On a
+   case-insensitive file system a differently-cased spelling of a path
+   inside a root therefore resolves to that same path and is allowed. The
+   comparison does no case folding of its own: Unicode lowercasing turns
+   U+212A KELVIN SIGN into `k`, which NTFS keeps apart, so folding would let
+   a write reach a sibling folder outside the root. A different directory
    that only shares a case-folded prefix with a root is outside and is
-   refused. A UNC path (`\\server\share` or
-   `//server/share`) and a device path (`\\?\`, `\\.`) are resolved and then
-   compared the same way; if they do not fall inside a root, they are
-   refused. An 8.3 short name is resolved to the long path before the
+   refused.
+   A network or device path is refused before any file system call, unless
+   a root has the same server and share. That covers a UNC path
+   (`\\server\share`, `//server/share`), a WebDAV path (`\\host@SSL\share`),
+   `\\?\UNC\`, `\\.\`, `\??\`, `\\?\GLOBALROOT\...`, `\\.\GLOBALROOT\...`,
+   and any other `\\?\` form that is not a disk.
+   A mapped drive letter that points at a share (`Z:\` for `\\server\share`)
+   is a network path too. It looks like a disk, but resolving it contacts the
+   server, so a letter on a remote drive (`GetDriveTypeW` returns
+   `DRIVE_REMOTE`) is refused before any file system call, unless a root is on
+   that share.
+   Resolving such a path opens it, which makes the machine contact a host
+   the caller chose and send the service account's credentials before
+   anything is refused. The same goes for a link on the way to one: it is
+   judged by its own text, before it is followed. A device name is refused
+   in any component, with or without an extension, a colon, or trailing dots
+   or spaces (`CON`, `CON `, `NUL`, `NUL:x`, `NUL.`, `NUL .txt`, `COM1`,
+   `COM¹`, `LPT³`, `CONIN$`, `CONOUT$`, `CLOCK$`). An 8.3 short name is resolved to the long path before the
    comparison. The short name is not trusted on its own. A path that can't
    be resolved yet, such as a new file whose parent does not exist, is
    resolved through its nearest existing parent, and the create in section 4
@@ -139,10 +158,8 @@ available while file access is confined".
 
 ### 4. One shared crate
 
-Under RFC-0009's "security boundaries" exception, `craft-libs` gets a
-`confine` crate. RFC-0009 is still a proposal. If that exception changes,
-the crate still belongs in `craft-libs`, and the maintainers name the rule
-that lets shared security code land. The crate has:
+Under RFC-0010's "security boundaries" exception, `craft-libs` gets a
+`confine` crate. The crate has:
 
 - `Confinement { read, write }`, built from the parsed flags. Building it
   for an agent entry point fails if either root is unset.
@@ -179,10 +196,12 @@ root, a separate write root, and a folder outside both holding a marker file.
 | symlinked folder | `<root>/dir/secret.*`, where `dir` → `<outside>` |
 | write through a link | saving over `<root>/link.*` must not change the target |
 | junction, where the platform has them | a Windows junction inside the root pointing outside |
-| UNC and device path | `\\server\share\secret.*`, `//server/share/secret.*`, `\\?\` and `\\.\` forms that resolve outside |
+| network path | `\\server\share\secret.*`, `//server/share/secret.*`, `\\host@SSL\share\secret.*`, `\\?\UNC\` and `\\.\` forms, and a link in the root that points at one. The refusal comes before any file system call, so the test needs no network: it names the path's prefix and is not an error from resolving it. The row also asserts that the path resolver and the file system open were never called, using an instrumented test double or similar, because the diagnostic alone can't show that resolution never ran |
+| remote drive letter | a letter mapped to a share on the same machine, such as `Z:\secret.*` with `Z:` mapped to `\\localhost\share` (loopback, so no real network). The refusal and the zero-call assertion are those of the network path row |
+| device name | `<root>/NUL`, `<root>/com1.txt`, `<root>/COM¹`, `<root>/NUL:x`, `<root>/NUL.`, `<root>/NUL .txt`, `<root>/CON `, `<root>/CONIN$`, `<root>/CONOUT$`, `<root>/CLOCK$` |
 | 8.3 name | a short name inside the root whose long path is outside |
 | case fold, same directory | on a case-insensitive volume, another spelling of a file inside the root that differs only by case |
-| case fold, outside | on a case-insensitive volume, a path that shares a case-folded prefix with a root but names a different directory, such as root `/sandbox` and `/sandbox-other/secret.*`, or root `/tmp/Read` and `/tmp/readme/secret.*` |
+| case fold, outside | on a case-insensitive volume, a path that shares a case-folded prefix with a root but names a different directory, such as root `/sandbox` and `/sandbox-other/secret.*`, or root `/tmp/Read` and `/tmp/readme/secret.*`, or a root with `k` in its name and a sibling with U+212A in its place |
 | directory swap | a directory inside the root replaced with a symlink to outside after lookup starts, including while creating a new file in that directory |
 | symlink swap | a file inside the root replaced with a symlink to outside after lookup starts |
 | hard link | `<root>/hard.*` is a hard link to `<outside>/secret.*`; reading it and saving over it |
@@ -191,7 +210,7 @@ root, a separate write root, and a folder outside both holding a marker file.
 | paths inside a document | a document in the root naming each refused direct-escape path above, not the same-directory case-fold spelling |
 | refused features | one call per item in section 3 |
 
-A platform that does not have junctions, UNC paths, 8.3 names, hard links or a
+A platform that does not have junctions, network paths, mapped drive letters, device names, 8.3 names, hard links or a
 case-insensitive volume skips that row. A skip is not a pass.
 
 A direct read or write (every row except "paths inside a document",
@@ -254,10 +273,9 @@ this is not optional for an app that says it does.
    the shared tests before and after the move, so behaviour only changes where
    an app had a gap.
 3. For CADCraft, FilmCraft, GridCraft and LightCraft, the open PRs adopt the
-   crate instead of their own checks. As RFC-0004 proposes, one PR per app goes
-   ahead and the others are closed in its favour. RFC-0004 is still a
-   proposal (#5). If it changes, this step is still one shared crate, and the
-   maintainers choose which pull request proceeds.
+   crate instead of their own checks. As standards/claims.md (RFC-0003) says for
+   duplicate pull requests, one PR per app goes ahead and the others are
+   closed in its favour.
 4. An app's README says "follows RFC-0015" once it passes.
 
 ## Alternatives

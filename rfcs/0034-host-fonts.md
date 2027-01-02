@@ -184,5 +184,5 @@ composite-font rule came out of that review.
 ## References
 
 - Adobe, Preview, add, or replace missing fonts (Illustrator User Guide): https://helpx.adobe.com/illustrator/desktop/design-with-text/fonts-and-scripts/preview-add-or-replace-missing-fonts.html
-- craft-font-index format: https://github.com/aiongg/craft-font-index
+- craft-font-index format: https://github.com/storytold/craft-font-index
 - `craft-font-store`: https://github.com/storytold/craft-libs/tree/main/crates/font-store

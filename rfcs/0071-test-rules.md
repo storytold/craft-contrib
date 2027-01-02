@@ -2,7 +2,7 @@
 
 ## Summary
 
-Adopt `standards/testing.md` as the rules for every test in the Craft repositories, written by a person or an agent. The document is a living document under [RFC-0013](0013-amending-rfcs.md) point 5. It says what a test is for, which tests to write and which to cut, how to judge an existing test, and where tests go. The shared agent instructions carry a short form that links to it.
+Adopt `standards/testing.md` as the rules for every test in the Craft repositories, written by a person or an agent. The document is a living document under [RFC-0000](0000-decision-process.md) §1.2. It says what a test is for, which tests to write and which to cut, how to judge an existing test, and where tests go. The shared agent instructions carry a short form that links to it.
 
 ## Motivation
 
@@ -23,7 +23,7 @@ The rules were applied to every test in three craft-libs crates ([craft-libs#214
 ## Proposal
 
 1. Adopt `standards/testing.md`, added by this RFC's PR, as the rules for every test.
-2. It is a living document under RFC-0013 point 5. Wording fixes are ordinary PRs. Adding, removing or changing a rule needs an RFC that updates this one.
+2. It is a living document. Changes to it follow RFC-0000 §1.2.
 3. Three rules use MUST or MUST NOT:
    - A test is never deleted, weakened, ignored or skipped to make a check pass. A quarantine of a flaky test, as `testing.md` describes, is the only exception.
    - A pull request that cuts or quarantines tests lists every removed test. Such a pull request SHOULD contain no other change.
