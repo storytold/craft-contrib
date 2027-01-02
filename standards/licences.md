@@ -48,6 +48,16 @@ A repository MAY enforce a shorter list in its configuration (`deny.toml`); its 
 - A pull request that adds an MPL-2.0 dependency SHOULD name the crate and the apps that ship it.
 - A package that ships MPL-2.0 code MUST tell users where to get that code's source and MUST keep its licence and notice files.
 
+## The AppImage runtime
+
+An AppImage begins with a small program that starts it. The AppImage project's own, [type2-runtime](https://github.com/AppImage/type2-runtime), contains libfuse under `LGPL-2.1` and small parts of libgcc under `GPL-3.0-or-later WITH GCC-exception-3.1`. Neither is on the list. The runtime is allowed for that one purpose:
+
+1. An app MAY ship an AppImage that begins with an unmodified release of type2-runtime. This adds no identifier to the list: no crate, asset, font or vendored code may use either licence because of it.
+2. The package script MUST name the release and check the file's SHA-256. A newer release MUST have its parts and licences read again first.
+3. The AppImage MUST carry a notice that names the runtime's parts and their licences, and the text of each licence, `LGPL-2.1` among them. `ATTRIBUTION.md` MUST have a row for the runtime.
+4. The source of the runtime and of its libfuse, with the runtime's changes and build scripts, MUST be offered for download at the same place as the AppImage, for as long as the AppImage is.
+5. Our own code MUST NOT be linked with the runtime.
+
 ## Vendored and ported code
 
 Code copied, vendored or ported from another project MUST keep its upstream copyright and licence notice and MUST get an `ATTRIBUTION.md` row with its source URL, commit and licence. Apache-2.0 code MUST keep its `NOTICE`, and changed files MUST be marked as changed.
