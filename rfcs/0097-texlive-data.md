@@ -226,9 +226,8 @@ None of these licences reaches TeXCraft's own code, or retex's.
    does not enable retex's `bundled` feature, which compiles the archive
    in. retex already finds the file beside the app (§6.1), so retex needs
    no change. TeXCraft has already made this move (§6.5). `retex-data`
-   2026.4.0 meets points 1 and 3, and TeXCraft moves to it from 2026.3.0,
-   which has the two fonts of §3.2 and records the six files of
-   hyphen-base under `LICENSE.TL`. A new version of
+   2026.4.0, which TeXCraft ships since 0.45.2, meets points 1 and 3. A new
+   version of
    `retex-data` is a dependency update, reviewed as any other: its
    manifest must still meet points 1 and 3.
 5. **Clean room.** `standards/clean-room.md` §1.4 gets one sentence after
@@ -295,8 +294,7 @@ None of these licences reaches TeXCraft's own code, or retex's.
    from 0.23.0. Since this review they ship it beside the app as above,
    which also made each program about 9.7 MB smaller (`texcraft` 118.6 to
    108.9 MB, `texcraft-cli` 69.8 to 60.0 MB, measured with `retex-data`
-   2026.1.0). They ship 2026.3.0 today and move to
-   2026.4.0 (§5.4).
+   2026.1.0). Since 0.45.2 they ship 2026.4.0.
 
 ## 7. Alternatives
 

@@ -57,7 +57,7 @@ Files of TeX Live's packages MAY ship with an app as TeX Live data, under the co
 1. **What it is.** A file is TeX Live data when both of these hold:
    - It is byte-identical to the file in TeX Live's package archive at a locked revision, or generated from such files as TeX Live's installer generates them (file indexes, hyphenation and font map configuration, an extract of its package database).
    - Only a TeX engine reads it, as its input, or nothing reads it. The app MUST NOT run it as a program of its own.
-2. **Licences.** Besides the allowlist's, TeX Live data MAY be under `LPPL-1.3c`, `LPPL-1.3a`, `LPPL-1.2`, `LPPL-1.0` (or later), `LicenseRef-GUST-Font-License`, `LicenseRef-Knuth`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `LGPL-2.1-only`, `FSFAP`, and the header terms that RFC-0097 §3.3 quotes. These identifiers are not on the allowlist: they MUST NOT be used for code, other assets or fonts.
+2. **Licences.** Besides the allowlist's, TeX Live data MAY be under `LPPL-1.3c`, `LPPL-1.3a`, `LPPL-1.2`, `LPPL-1.0` (or later), `LicenseRef-GUST-Font-License`, `LicenseRef-Knuth`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `LGPL-2.1-only`, `FSFAP`, and the header terms that RFC-0097 §3.3 quotes. These identifiers are not on the allowlist: they MUST NOT be used for code, or for assets or fonts that are not TeX Live data.
 3. **Beside the app.** TeX Live data MUST ship as a separate, unchanged file in the app's package, or as a file the app's site serves. It MUST NOT be compiled into a program, a library or a WebAssembly module.
 4. **What ships with it.** The archive of TeX Live data:
    - MUST come with a lock of each package's revision and checksum, and the archive's own checksum.
