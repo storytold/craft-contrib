@@ -107,16 +107,25 @@ app, so they are not a dependency, asset or vendored code.
        own configuration (the `.def` files: "It is explicitly permitted to
        augment this file by adding additional \addlanguage ... commands");
        the last two are a dummy and an empty pattern file of 15 and 13
-       lines, by B. Gaulle (1991 and 1997). No notice that covers these
-       six files is known: TeX Live's package `hyphen-base` has no licence
-       field or licence file, CTAN has no entry for it, and the "Public
-       domain" line of `language.us` speaks of that file only.
+       lines, by B. Gaulle (1991 and 1997). No notice was found in
+       TeX Live 2026 that covers these six files: the package
+       `hyphen-base` has no licence field or licence file, CTAN has no
+       entry for it, and the "Public domain" line of `language.us` speaks
+       of that file only.
        `LICENSE.TL` says that, to the best of its editors' knowledge, all
        software in TeX Live is freely redistributable, but refers to each
        package for the terms, so it does not supply them.
-       `retex-data`'s manifest records the six files under the identifier
-       `tex-live`, with the basis "the file states no terms; TeX Live's
-       general statement". Their terms are an open condition (§5.4).
+       Karl Berry, for TeX Live, answered the question on the public
+       tex-live list in January 2027
+       (<https://tug.org/pipermail/tex-live/2027-January/052906.html>).
+       `language.def` and `language.dat.lua` are derived files, and the
+       others are "the trivial headers for those derived files, and the two
+       tiny stub pattern files. To my eyes, there's no "creative" work in
+       any of those that can be copyrighted. So, yes, I'll add pd
+       statements at some point." The six files are taken as public domain
+       on that answer. `retex-data` 2026.3.0's manifest still records
+       them under the identifier `tex-live`, with the basis "the file
+       states no terms; TeX Live's general statement" (§5.4).
    - hyphen-english (8 files):
      - `generic/hyph-utf8/patterns/tex/hyph-en-us.tex`: "Copying and
        distribution of this file, with or without modification, are
@@ -166,7 +175,7 @@ app, so they are not a dependency, asset or vendored code.
    later, Knuth-style terms, the TeX Users Group's "freely use, modify
    and/or distribute" and ulem's terms. All allow copying and distributing
    unchanged files. The six files of hyphen-base with no stated terms are
-   not covered by this point (§5.4).
+   taken as public domain on the answer of TeX Live's maintainer (§3.3).
 
 None of these licences reaches TeXCraft's own code, or retex's.
 
@@ -213,12 +222,11 @@ None of these licences reaches TeXCraft's own code, or retex's.
    does not enable retex's `bundled` feature, which compiles the archive
    in. retex already finds the file beside the app (§6.1), so retex needs
    no change. TeXCraft has already made this move (§6.5). `retex-data`
-   2026.3.0 meets points 1 and 3, except for one **open condition**: the
-   terms of the six files of hyphen-base that state none (§3.3). It is met
-   when this RFC cites a package notice or a confirmation from upstream
-   that covers them, or when a version of the archive leaves them out or
-   replaces them with files under a licence of the allowlist. A record of
-   `LICENSE.TL` in the manifest does not meet it. A new version of
+   2026.3.0 meets points 1 and 3. The terms of the six files of
+   hyphen-base that state none come from the upstream confirmation cited
+   in §3.3. The next version of `retex-data` records that confirmation as
+   their basis in its manifest, in place of `LICENSE.TL`, or the files' own
+   statements once TeX Live has added them. A new version of
    `retex-data` is a dependency update, reviewed as any other: its
    manifest must still meet points 1 and 3.
 5. **Clean room.** `standards/clean-room.md` §1.4 gets one sentence after
@@ -314,8 +322,6 @@ None of these licences reaches TeXCraft's own code, or retex's.
 
 - **Name and boundary.** Is "TeX Live data" the right name, and "unchanged
   files, read only by a TeX engine" the right boundary?
-- **Six files of hyphen-base.** Which notice, or whose confirmation, gives
-  their terms (§3.3, §5.4)?
 
 ## 9. References
 
@@ -324,6 +330,8 @@ None of these licences reaches TeXCraft's own code, or retex's.
 - retex 2.15.1: `src/bundles.rs` (where retex looks for a bundle) and
   `Retex::bundle`.
 - TeX Live's licensing: <https://tug.org/texlive/LICENSE.TL>.
+- Karl Berry on the six files of hyphen-base, tex-live list, January 2027:
+  <https://tug.org/pipermail/tex-live/2027-January/052906.html>.
 - TeXCraft: `docs/ROADMAP.md` W14.
 - craft-i18n [ADR 0004](https://github.com/storytold/craft-i18n/blob/main/docs/adr/0004-third-party-language-data.md)
   (licence classes of language data).
