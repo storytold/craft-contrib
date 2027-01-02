@@ -1,6 +1,6 @@
 # RFC-0011: Language data comes from craft-i18n
 
-Updated by: [RFC-0093](0093-hyphenation-through-craft-proof.md)
+Updated by: [RFC-0093](0093-hyphenation-through-craft-proof.md), [RFC-0120](0120-thesaurus-language-data.md)
 
 Spelling and hyphenation work for English and little else, and each app
 does it differently. WordCraft and DesignCraft embed Moby, PhotoCraft
@@ -18,22 +18,26 @@ it, the first Language packs are published, and WordCraft has cut over
 ## Decision
 
 - craft-i18n holds the suite's **Language data**: spelling dictionaries
-  (Hunspell `.aff`/`.dic`), hyphenation patterns (TeX) and the suite word
-  list. Upstream files are unchanged, pinned by commit and sha256, and
-  checked by CI. The code that reads them stays in craft-libs:
-  craft-proof for spelling, craft-text for hyphenation
-  (craft-i18n ADR 0002, 0005).
+  (Hunspell `.aff`/`.dic`), hyphenation patterns (TeX), thesauri (MyThes
+  `.dat`) and the suite word list. Upstream files are unchanged, pinned by
+  commit and sha256, and checked by CI. The code that reads them stays in
+  craft-libs: craft-proof for spelling and thesauri, craft-text for
+  hyphenation (craft-i18n ADR 0002, 0005).
 - English (en-US, en-GB, en-CA, en-AU from SCOWL, plus the Moby
   hyphenation list and our own supplements) is committed and embedded
   from `CRAFT_I18N_DIR`, the same input as the catalogs. A build without
   it still builds, with no embedded Language data. `CRAFT_I18N_REQUIRED=1`,
-  which releases set, makes a missing checkout an error.
+  which releases set, makes a missing checkout an error. The English
+  thesaurus is committed too, but only a build that opts in embeds it
+  ([RFC-0120](0120-thesaurus-language-data.md) §3.3).
 - Other languages are **Language packs**, one per locale. craft-i18n's
   manifest pins each upstream file; CI fetches, checks and publishes the
   packs as `language-packs-<n>` release assets with an `index.json`. An
   app pins that index by URL and sha256 and downloads a pack through the
   font store, only after the user opts in: their own click turns on the
-  font store's single download setting. Agents can't turn it on.
+  font store's single download setting. Agents can't turn it on. A
+  locale's thesaurus is a separate pack with its own index, under the same
+  setting (RFC-0120 §3.7).
 - A build chooses its embedded languages at compile time. A **Language
   build** names them in `CRAFT_PROOF_EMBED` (`de,pl`, `all`, or `en` for
   English only), read by craft-proof's `build.rs`. This is how a web
@@ -66,7 +70,8 @@ it, the first Language packs are published, and WordCraft has cut over
 
 ## What this asks of each app
 
-- Read spelling through craft-proof and hyphenation through craft-text.
+- Read spelling and thesauri through craft-proof and hyphenation through
+  craft-text.
 - Set `CRAFT_I18N_DIR` at a pin that has `language-data/`, and
   `CRAFT_I18N_REQUIRED=1` in releases.
 - Add no new dictionary, word list or pattern file of its own. Fixes go
@@ -87,7 +92,7 @@ it, the first Language packs are published, and WordCraft has cut over
 
 ## Not in this RFC
 
-Thesaurus, grammar, autocorrect, the shared User word store, the Fonts
+Grammar, autocorrect, the shared User word store, the Fonts
 tab and the rest of the font store (craft-libs#223) and ICU4X
 segmentation data.
 
@@ -105,12 +110,8 @@ segmentation data.
   assets); the issue should record that.
 - Whether craft-common-actions' release workflow sets `CRAFT_I18N_DIR`
   and `CRAFT_I18N_REQUIRED=1` (craft-i18n `docs/integration.md`).
-- Should any of "Not in this RFC" be included? The thesaurus is the
-  likeliest candidate. Including it means a format (e.g. MyThes
-  `.dat`/`.idx`), its licences (many are LGPL or GPL), and a reader in
-  craft-libs, which doesn't exist yet. It also means updating craft-i18n's
-  glossary and ADR 0005, which exclude it today. Each item can instead
-  come back as its own RFC.
+- Should any of "Not in this RFC" be included? Each item can come back as
+  its own RFC, as the thesaurus did in RFC-0120.
 
 ## References
 
