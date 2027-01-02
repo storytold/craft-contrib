@@ -21,7 +21,7 @@ files.
 
 retex, the TeX engine TeXCraft is built on, can typeset with a bundle of
 TeX Live packages (since retex 2.6). The bundle is the crate `retex-data`
-2026.3.0, whose archive `retex-core-2026.tar.xz` (10.27 MB) holds 129 TeX
+2026.4.0, whose archive `retex-core-2026.tar.xz` (10.26 MB) holds 129 TeX
 Live 2026 packages: the LaTeX kernel, the AMS packages, graphics, hyperref,
 babel's English, TikZ, fontspec and unicode-math with Latin Modern,
 KOMA-Script, beamer, and common packages of books and articles (microtype,
@@ -43,7 +43,7 @@ app, so they are not a dependency, asset or vendored code.
 
 ## 3. What the archive holds
 
-1. **Packages.** From `retex-data` 2026.3.0's `MANIFEST.toml`:
+1. **Packages.** From `retex-data` 2026.4.0's `MANIFEST.toml`:
 
    | Licence (TeX Live's catalogue) | Packages | Examples |
    |---|---|---|
@@ -75,17 +75,16 @@ app, so they are not a dependency, asset or vendored code.
    TeX Live's package database for these packages (`tlpkg/texlive.tlpdb`).
 
    The GPL and LGPL files are TeX and Lua files the engine reads (LGPL:
-   algorithms' two LaTeX packages), TCX and
-   configuration files, and from pdftex two small Type 1 fonts
-   (`dummy-space.pfb`, `pdftexspace.pfb`). kpathsea also brings three
-   shell scripts (`web2c/mktexdir`, `mktexnam`, `mktexupd`) that retex
-   never runs. The archive carries each licence's text in `LICENSES/`, and
-   in `sources/` the TeX Live source containers of luaotfload, preview and
-   algorithms, and those of float and natbib, whose files may be
-   distributed only with their source.
-   TeX Live has no source container for pdftex, mptopdf or kpathsea; the
-   files the archive takes from them are text, and so their own source,
-   except the two fonts, which are shipped as TeX Live ships them.
+   algorithms' two LaTeX packages), and TCX and configuration files.
+   kpathsea also brings three shell scripts (`web2c/mktexdir`, `mktexnam`,
+   `mktexupd`) that retex never runs. The archive carries each licence's
+   text in `LICENSES/`, and in `sources/` the TeX Live source containers of
+   luaotfload, preview and algorithms, and those of float and natbib, whose
+   files may be distributed only with their source. TeX Live has no source
+   container for pdftex, mptopdf or kpathsea. The files the archive takes
+   from them are text, and so their own source. The archive leaves out the
+   two small fonts of pdftex, which retex doesn't read: 2026.3.0 had them,
+   and no source is published for one of them (`dummy-space.pfb`).
 
 3. **Terms in the files' headers.** ulem has terms of its own. TeX Live's
    catalogue gives no licence for three other packages. Their files say,
@@ -123,9 +122,8 @@ app, so they are not a dependency, asset or vendored code.
        tiny stub pattern files. To my eyes, there's no "creative" work in
        any of those that can be copyrighted. So, yes, I'll add pd
        statements at some point." The six files are taken as public domain
-       on that answer. `retex-data` 2026.3.0's manifest still records
-       them under the identifier `tex-live`, with the basis "the file
-       states no terms; TeX Live's general statement" (§5.4).
+       on that answer, which `retex-data` 2026.4.0's manifest gives
+       as their basis and `LICENSES/Public-Domain.txt` quotes.
    - hyphen-english (8 files):
      - `generic/hyph-utf8/patterns/tex/hyph-en-us.tex`: "Copying and
        distribution of this file, with or without modification, are
@@ -187,8 +185,9 @@ None of these licences reaches TeXCraft's own code, or retex's.
      revision, or generated from such files as TeX Live's installer
      generates them (file indexes, hyphenation and font map
      configuration, an extract of its package database);
-   - read only by a TeX engine, as its input. The app runs none of them
-     as a program of its own.
+   - read only by a TeX engine, as its input, or not read at all, as the
+     shell scripts of §3.2. The app runs none of them as a program of its
+     own.
 
    They may be under these licences, as well as the allowlist's:
    `LPPL-1.3c`, `LPPL-1.3a`, `LPPL-1.2`, `LPPL-1.0` (or later),
@@ -206,11 +205,14 @@ None of these licences reaches TeXCraft's own code, or retex's.
    - MUST come with a lock of each package's revision and checksum, and
      the archive's own checksum;
    - MUST carry each licence's text, and a manifest of each package's
-     licences; for a package with no catalogue entry, the manifest or the
-     crate's licensing notes say that its files' headers carry its terms;
-   - MUST carry the TeX Live source container of each GPL and LGPL
-     package that has one, and of each package whose terms allow
-     distribution only with the source.
+     licences. For a package with no licence in TeX Live's catalogue, the
+     manifest gives the terms of each file and where they come from: the
+     file's header or, for a file that states none, a confirmation from
+     upstream that the manifest cites;
+   - MUST carry the complete source of its GPL and LGPL files, and of each
+     package whose terms allow distribution only with the source: the
+     TeX Live source container, or the files themselves when they are their
+     own source. A file whose source is not available is left out.
 
    Its files MUST NOT be changed: fixes go upstream, and the pin moves. The
    app records the archive in `ATTRIBUTION.md` and `NOTICE`: the crate,
@@ -222,11 +224,9 @@ None of these licences reaches TeXCraft's own code, or retex's.
    does not enable retex's `bundled` feature, which compiles the archive
    in. retex already finds the file beside the app (§6.1), so retex needs
    no change. TeXCraft has already made this move (§6.5). `retex-data`
-   2026.3.0 meets points 1 and 3. The terms of the six files of
-   hyphen-base that state none come from the upstream confirmation cited
-   in §3.3. The next version of `retex-data` records that confirmation as
-   their basis in its manifest, in place of `LICENSE.TL`, or the files' own
-   statements once TeX Live has added them. A new version of
+   2026.4.0 meets points 1 and 3, and TeXCraft moves to it from 2026.3.0,
+   which has the two fonts of §3.2 and records the six files of
+   hyphen-base under `LICENSE.TL`. A new version of
    `retex-data` is a dependency update, reviewed as any other: its
    manifest must still meet points 1 and 3.
 5. **Clean room.** `standards/clean-room.md` §1.4 gets one sentence after
@@ -259,8 +259,8 @@ None of these licences reaches TeXCraft's own code, or retex's.
    from there.
 2. **Desktop.** TeXCraft's programs are built without retex's `bundled`
    feature, so no TeX Live data is compiled into them. One file,
-   `retex-core-2026.tar.xz` from `retex-data` 2026.3.0 (129 TeX Live
-   2026 packages, 10.27 MB), with `retex-core-2026.tar.xz.sha256` beside it,
+   `retex-core-2026.tar.xz` from `retex-data` 2026.4.0 (129 TeX Live
+   2026 packages, 10.26 MB), with `retex-core-2026.tar.xz.sha256` beside it,
    serves both `texcraft` and `texcraft-cli`. `cargo xtask texlive-bundle`
    copies it from the crate that `Cargo.lock` pins after checking it
    against the crate's `core.lock`, and a CI check fails if a program
@@ -283,7 +283,7 @@ None of these licences reaches TeXCraft's own code, or retex's.
 4. **Web.** The browser build ships no TeX Live files: its engine
    downloads the packages a document needs at run time (out of scope). A
    web build that ships the bundle serves it as a separate file beside the
-   engine's module: a separate 10.27 MB download, which the server can't
+   engine's module: a separate 10.26 MB download, which the server can't
    compress further (it is xz already), fetched once and kept by the
    browser. retex can read it through `RETEX_BUNDLE` in the module's file
    system. Compiled into the module, it would be downloaded again with
@@ -292,7 +292,8 @@ None of these licences reaches TeXCraft's own code, or retex's.
    from 0.23.0. Since this review they ship it beside the app as above,
    which also made each program about 9.7 MB smaller (`texcraft` 118.6 to
    108.9 MB, `texcraft-cli` 69.8 to 60.0 MB, measured with `retex-data`
-   2026.1.0). They ship 2026.3.0 today.
+   2026.1.0). They ship 2026.3.0 today and move to
+   2026.4.0 (§5.4).
 
 ## 7. Alternatives
 
@@ -325,7 +326,7 @@ None of these licences reaches TeXCraft's own code, or retex's.
 
 ## 9. References
 
-- retex-data 2026.3.0 (crates.io): `README.md`, `LICENSING.md`,
+- retex-data 2026.4.0 (crates.io): `README.md`, `LICENSING.md`,
   `core.txt`, `core.lock`, and the archive's `MANIFEST.toml`.
 - retex 2.15.1: `src/bundles.rs` (where retex looks for a bundle) and
   `Retex::bundle`.
