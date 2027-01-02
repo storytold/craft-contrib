@@ -24,7 +24,7 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 10. Git dependencies SHOULD come only from storytold, with every storytold/craft-libs crate at one `rev` merged on its `main`; a `rev` move is its own PR.
 11. Apps SHOULD be Rust only: no handwritten JavaScript or TypeScript, Tauri, Electron or webview.
 12. Calendar dates SHOULD use `chrono`; code SHOULD NOT hand-roll calendar or UTC math.
-13. Fix what a lint reports; you SHOULD NOT silence it with an `allow` attribute or a lint-config edit. Non-test code SHOULD NOT panic. `unsafe` and its `allow(unsafe_code)` belong only in modules `## This repository` names, each block with a `// SAFETY:` comment.
+13. Fix what a lint reports; you SHOULD NOT silence it with an `allow` attribute or a lint-config edit. Non-test code SHOULD NOT panic. `unsafe` and its `allow(unsafe_code)` belong only in modules `## This repository` names, each block with a `// SAFETY:` comment. A limit SHOULD bound what the app processes, never what the user saved; before adding a limit or changing what a persisted file keeps, read standards/limits.md.
 14. Panels SHOULD change engine state only through registered commands, so the automation interface can do all a panel does. Colours, sizes and fonts SHOULD come from theme tokens, so every theme applies. Every feature SHOULD also work without the GUI, via the automation interface.
 15. You SHOULD NOT present unsupported, partial or placeholder behaviour as success: tell the user in GUI, CLI and automation results.
 16. User-facing text SHOULD use the translation system, keyed on English. Feature PRs SHOULD add English only; translations go in storytold/craft-i18n. A missing translation shows English and SHOULD NOT block a PR or release.
