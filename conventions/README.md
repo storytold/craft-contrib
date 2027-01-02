@@ -1,14 +1,7 @@
-# Craft Conventions
+# Engineering conventions
 
-Engineering defaults for people and agents working on Craft projects. Start with the decision in front of you.
+For native Craft apps and libraries, start with the [shared agent rules](../standards/app-agents.md), [standards](../standards/) and [accepted RFCs](../rfcs/). Propose changes here through [RFC-0000](../rfcs/0000-decision-process.md).
 
-Use these defaults where the project leaves a choice. For Craft apps and libraries, the [accepted RFCs](../rfcs/), [standards](../standards/) and [shared agent rules](../standards/app-agents.md) take precedence.
+The shared web team maintains the language, Rust, identifier and credential guides in [craft-ecosystem](https://github.com/storytold/craft-ecosystem/blob/main/conventions/README.md) (private). Native contributors can work entirely from the public standards.
 
-| When you need to… | Read |
-| --- | --- |
-| Choose a repository or language for a feature | [Repository and language choices](language_preference.md) |
-| Structure a Rust module or pick a crate | [Rust style guide](rust.md) |
-| Give a database row or API resource a stable identifier | [Craft IDs](craft_id.md) |
-| Issue a credential that a user can copy and revoke | [Secrets](secrets.md) |
-
-For an existing project, check its README, agent instructions and nearby code before applying a default. Preserve published formats that clients already depend on.
+The [last public edition](https://github.com/storytold/craft-contrib/tree/2f517150b1fac751163c0834873a75efd80e1b5d/conventions) is available for historical reference.
