@@ -6,9 +6,12 @@ These rules apply to every pull request in the Craft repositories, by a person o
 
 ## Shape
 
-1. A pull request SHOULD fix only what the issue describes, where the bug is, and SHOULD fix the same bug on other paths in the same pull request. For a different bug, open an issue unless one exists. It SHOULD NOT change code the fix does not need: no refactors, no formatting.
-2. Moving code (to craft-libs, or switching an app onto a shared crate) and changing behaviour SHOULD be separate pull requests.
-   - A move SHOULD keep behaviour. Its description SHOULD list the tests that pass and that skip before and after, with counts.
+1. A pull request SHOULD be easy to review, whatever its size.
+   - Related changes SHOULD go together, not in a pull request each. A bug SHOULD be fixed on every path it affects in the same pull request.
+   - The author chooses the structure that suits the work. Organised commits, stacked pull requests, and one pull request that integrates several smaller ones all work, alone or combined. Commits MAY be reorganised before review.
+   - Unrelated changes SHOULD stay out, including refactors and formatting the work does not need. For an unrelated bug, open an issue unless one exists.
+2. Moving code (to craft-libs, or switching an app onto a shared crate) and changing behaviour SHOULD be separate commits or pull requests, so that a move reviews as a move.
+   - A move SHOULD keep behaviour, limits, attribution and tests. Its description SHOULD list the tests that pass and that skip before and after, with counts.
    - A behaviour change SHOULD add a test that fails without it, unless testing.md's C1 exemption applies, and SHOULD list the tests whose result changes.
 3. Title and commits SHOULD follow the style of the last commits on `main`.
 4. A pull request that waits for another SHOULD link it in its description.
@@ -23,9 +26,9 @@ The description SHOULD be short, in this order:
 2. `Fixes #N.` only when the pull request fixes the whole issue; otherwise `Part of #N.` and what is left.
 3. What the user saw.
 4. The cause.
-5. What changed, and why the change is this wide and no wider.
+5. What changed and why. If there is more than one part, what each part contains and how to review it.
 6. The test: its name and what it checks.
-7. Verification: what ran and where (CI, a test run, a check in the app), and what did not run. A check that did not run MUST NOT be reported as passed.
+7. Verification: what was built and run, and where (your machine or CI); whether a person tried the change in the app, and on which platform; and what was not done. A check that did not run MUST NOT be reported as passed, and an agent's check MUST NOT be reported as a person's.
 
 Reviewers check the description against this list, and a maintainer MAY ask for a missing section; no CI check enforces it.
 
@@ -37,12 +40,18 @@ You SHOULD review the diff against the issue:
 
 - every identifier exists as used;
 - the test (if one is required) fails with the fix reverted (run it once that way);
-- nothing outside the bug changed;
+- nothing unrelated changed;
 - the description is true.
+
+You SHOULD also build the app on your own machine, run the tests that cover the change, and use the change in the app by hand, above all if you are new to the project. CI confirms a result you have already seen; it is not the first build. If you could not do part of this, open the pull request anyway and say which part.
 
 ## Drafts
 
 You SHOULD open a pull request as a draft only while the work is unfinished, and SHOULD mark it ready as soon as it is done and the checks pass. Reviewers do not look at drafts.
+
+## Maintainer approval
+
+A pull request needs a maintainer's approval. Pull requests authored by a maintainer SHOULD be approved by at least one other maintainer when the pull request is large or contains breaking changes.
 
 ## After opening
 

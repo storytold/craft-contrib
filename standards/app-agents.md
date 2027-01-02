@@ -19,7 +19,7 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 
 ## Changing code
 
-8. A PR SHOULD cover one issue and change nothing the fix does not need, except refactors; open an issue for other bugs found. Moving code and changing behaviour SHOULD be separate PRs so a move reviews as a move.
+8. A PR SHOULD be easy to review. Related changes SHOULD go together, not in a PR each; a large PR is fine when a reviewer can take it one part at a time and its description says how. Unrelated changes SHOULD stay out; open an issue for unrelated bugs you find.
 9. Reusable parsers, codecs, protocols and widgets SHOULD live in storytold/craft-libs: extend it, don't add an app copy. A move is its own PR keeping behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
 10. Git dependencies SHOULD come only from storytold, with every storytold/craft-libs crate at one `rev` merged on its `main`; a `rev` move is its own PR.
 11. Apps SHOULD be Rust only: no handwritten JavaScript or TypeScript, Tauri, Electron or webview.
@@ -53,10 +53,11 @@ Key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are as in RFC 2119 and RFC 
 
 ## Pull requests
 
-33. You SHOULD run the checks `## This repository` lists, and say in the PR what ran and what did not; you MUST NOT report a check that did not run as passed.
+33. Before opening a PR, you SHOULD build the change and run the checks from `## This repository` that cover it, not leave the first run to CI, and SHOULD ask your operator to try it by hand in the running app. Say in the PR what was built, run and tried by hand, and what was not; you MUST NOT report anything as done that was not.
 34. You SHOULD NOT open a duplicate of an equal or better PR (standards/claims.md). Before writing the description, read standards/pull-requests.md.
 35. You SHOULD NOT commit scratch files or your agent tool's own files (`.claude/`, `.cursor/`), or pass `--no-verify`.
 36. If two fixes for the same failing check have failed, you SHOULD leave the PR a draft, say what fails and what you tried, and stop. A failure that also happens on `main` is not yours to fix; link the `main` run.
 37. You SHOULD answer review requests within 3 days. You SHOULD merge `main` into your PR only when a reviewer or maintainer asks, so a push doesn't needlessly rerun CI and reset reviews; a conflict alone is no reason.
+38. A PR needs a maintainer's approval. PRs authored by a maintainer SHOULD be approved by at least one other maintainer when the PR is large or contains breaking changes.
 
 ## This repository
