@@ -36,6 +36,8 @@ Each keeps its notice: you MUST record it in `ATTRIBUTION.md` and `NOTICE`. For 
 
 Language data in storytold/craft-i18n under `LicenseRef-SCOWL`, `LicenseRef-BSD-Lebedev` and `LicenseRef-hyph-bg` is outside this list until its own RFC decides; it stays as it is until then.
 
+TeX Live data is outside this list and has its own rules, [below](#tex-live-data).
+
 A repository MAY enforce a shorter list in its configuration (`deny.toml`); its `## This repository` section states that. A repository SHOULD NOT add an identifier.
 
 ## MPL-2.0
@@ -47,6 +49,23 @@ A repository MAY enforce a shorter list in its configuration (`deny.toml`); its 
 - A patched MPL-2.0 file's source MUST be published under MPL-2.0. Keep the patch in a public repository and link it in the pull request.
 - A pull request that adds an MPL-2.0 dependency SHOULD name the crate and the apps that ship it.
 - A package that ships MPL-2.0 code MUST tell users where to get that code's source and MUST keep its licence and notice files.
+
+## TeX Live data
+
+Files of TeX Live's packages MAY ship with an app as TeX Live data, under the conditions of this section ([RFC-0097](../rfcs/0097-texlive-data.md)).
+
+1. **What it is.** A file is TeX Live data when both of these hold:
+   - It is byte-identical to the file in TeX Live's package archive at a locked revision, or generated from such files as TeX Live's installer generates them (file indexes, hyphenation and font map configuration, an extract of its package database).
+   - Only a TeX engine reads it, as its input, or nothing reads it. The app MUST NOT run it as a program of its own.
+2. **Licences.** Besides the allowlist's, TeX Live data MAY be under `LPPL-1.3c`, `LPPL-1.3a`, `LPPL-1.2`, `LPPL-1.0` (or later), `LicenseRef-GUST-Font-License`, `LicenseRef-Knuth`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `LGPL-2.1-only`, `FSFAP`, and the header terms that RFC-0097 §3.3 quotes. These identifiers are not on the allowlist: they MUST NOT be used for code, or for assets or fonts that are not TeX Live data.
+3. **Beside the app.** TeX Live data MUST ship as a separate, unchanged file in the app's package, or as a file the app's site serves. It MUST NOT be compiled into a program, a library or a WebAssembly module.
+4. **What ships with it.** The archive of TeX Live data:
+   - MUST come with a lock of each package's revision and checksum, and the archive's own checksum.
+   - MUST carry each licence's text, and a manifest of each package's licences. For a package with no licence in TeX Live's catalogue, the manifest MUST give the terms of each file and where they come from: the file's header or, for a file that states none, the header of the file in the same package whose content it holds, or a confirmation from upstream that the manifest cites.
+   - MUST carry the complete source of its GPL and LGPL files, and of each package whose terms allow distribution only with the source: the TeX Live source container, or the files themselves when they are their own source. A file whose source is not available MUST be left out.
+5. **No changes.** Its files MUST NOT be changed: fixes go upstream, and the pin moves.
+6. **Record.** The app MUST record the archive in `ATTRIBUTION.md` and `NOTICE`: where it comes from, its version, TeX Live's year, the archive's checksum, and a pointer to the manifest.
+7. **Clean room.** Agents MUST NOT read its GPL or LGPL files ([clean-room.md](clean-room.md)).
 
 ## Vendored and ported code
 
